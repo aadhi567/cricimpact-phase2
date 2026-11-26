@@ -2,13 +2,36 @@
  * CricImpact Phase 2 — API Configuration & Constants
  */
 
-// Optional backend origin override for split frontend (Vercel) / backend (Render) deployments.
-// Defaults to '' (same-origin relative /api/* paths) so local FastAPI & proxied deploys work unchanged.
-const _rawApiOrigin =
-  typeof window !== 'undefined' && typeof window.__CRICIMPACT_API_BASE__ === 'string'
-    ? window.__CRICIMPACT_API_BASE__.trim()
-    : '';
-export const API_ORIGIN = _rawApiOrigin.replace(/\/+$/, '');
+const DEFAULT_VERCEL_API_ORIGIN = 'https://cricimpact-phase2.onrender.com';
+
+/**
+ * Resolve the backend API origin.
+ * Precedence:
+ *  1. Explicit `window.__CRICIMPACT_API_BASE__` override
+ *  2. Vercel deployments (*.vercel.app) -> Render production backend
+ *  3. Same-origin (`''`) for local development and direct Render access
+ */
+export function resolveApiOrigin(win = typeof window !== 'undefined' ? window : undefined) {
+  const override =
+    win && typeof win.__CRICIMPACT_API_BASE__ === 'string'
+      ? win.__CRICIMPACT_API_BASE__.trim()
+      : '';
+  if (override) {
+    return override.replace(/\/+$/, '');
+  }
+
+  const hostname =
+    win && win.location && typeof win.location.hostname === 'string'
+      ? win.location.hostname.trim().toLowerCase()
+      : '';
+  if (hostname === 'cricimpact-phase2-pied.vercel.app' || hostname.endsWith('.vercel.app')) {
+    return DEFAULT_VERCEL_API_ORIGIN;
+  }
+
+  return '';
+}
+
+export const API_ORIGIN = resolveApiOrigin();
 
 export const API_BASE = `${API_ORIGIN}/api/bowling`;
 export const PCS_BASE = `${API_ORIGIN}/api/pcs`;
