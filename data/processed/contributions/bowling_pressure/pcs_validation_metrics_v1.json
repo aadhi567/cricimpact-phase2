@@ -1,0 +1,141 @@
+{
+  "all_passed": true,
+  "total_scenarios": 20,
+  "passed_count": 20,
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "Dangerous stand broken",
+      "passed": true,
+      "rpe": 23.38,
+      "pcs": 74.22,
+      "details": "SWI: 18.38, PTI: 84.74"
+    },
+    {
+      "id": 2,
+      "name": "Rapid stand broken",
+      "passed": true,
+      "rpe": 19.0,
+      "pcs": 71.56
+    },
+    {
+      "id": 3,
+      "name": "Struggling star dismissed",
+      "passed": true,
+      "rpe": 9.69,
+      "pcs": 61.55
+    },
+    {
+      "id": 4,
+      "name": "Tailender in dangerous stand",
+      "passed": true,
+      "swi": 13.07,
+      "pcs": 65.36
+    },
+    {
+      "id": 5,
+      "name": "Two wickets in one over",
+      "passed": true,
+      "total_rpe": 38.27,
+      "pcs": 84.95
+    },
+    {
+      "id": 6,
+      "name": "Three wickets in one over",
+      "passed": true,
+      "total_rpe": 49.29,
+      "pcs": 91.64
+    },
+    {
+      "id": 7,
+      "name": "Run-out between bowler wickets",
+      "passed": true,
+      "ro_rpe": 0.0,
+      "w2_swi": 14.41
+    },
+    {
+      "id": 8,
+      "name": "Economical wicketless spell",
+      "passed": true,
+      "total_rpe": 30.22,
+      "pcs": 79.68
+    },
+    {
+      "id": 9,
+      "name": "Expensive wicket-taking spell",
+      "passed": true,
+      "total_rpe": -40.11,
+      "pcs": 14.02
+    },
+    {
+      "id": 10,
+      "name": "Successful chase ends early",
+      "passed": true,
+      "swi": 0.0
+    },
+    {
+      "id": 11,
+      "name": "Wicket near chase end",
+      "passed": true,
+      "swi": 12.39
+    },
+    {
+      "id": 12,
+      "name": "Cross-innings comparability",
+      "passed": true,
+      "pcs_inn1": 70.06,
+      "pcs_inn2": 70.06
+    },
+    {
+      "id": 13,
+      "name": "Negative pressure performance",
+      "passed": true,
+      "total_rpe": -15.38,
+      "pcs": 32.15
+    },
+    {
+      "id": 14,
+      "name": "Neutral pressure performance",
+      "passed": true,
+      "pcs": 50.0
+    },
+    {
+      "id": 15,
+      "name": "Positive pressure performance",
+      "passed": true,
+      "pcs": 77.11
+    },
+    {
+      "id": 16,
+      "name": "Insufficient acc window",
+      "passed": true,
+      "phi_acc": 1.0
+    },
+    {
+      "id": 17,
+      "name": "Wide and no-ball",
+      "passed": true,
+      "dci": 0.0
+    },
+    {
+      "id": 18,
+      "name": "Byes and leg-byes",
+      "passed": true,
+      "alpha_attr": 0.0,
+      "leakage": 0.0
+    },
+    {
+      "id": 19,
+      "name": "Wicket plus runs",
+      "passed": true,
+      "rpe": 11.13
+    },
+    {
+      "id": 20,
+      "name": "Non-bowler dismissal",
+      "passed": true,
+      "rpe": 0.0,
+      "alpha_attr": 0.0
+    }
+  ]
+}

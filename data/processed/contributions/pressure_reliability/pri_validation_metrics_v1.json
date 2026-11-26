@@ -1,0 +1,2020 @@
+{
+  "batting_validation": {
+    "partitions": {
+      "train_2022_2024": {
+        "matches": 477,
+        "batted_stints": 7704,
+        "t10_pressure_innings": 2930,
+        "t10_qualification_rate_pct": 38.03,
+        "positive_hpc_innings": 777,
+        "negative_hpc_innings": 2152,
+        "neutral_hpc_innings": 1,
+        "positive_hpc_pct": 26.52,
+        "avg_hpc_under_pressure": -0.9284,
+        "total_hpc_under_pressure": -2720.17,
+        "mean_pressure": 65.93,
+        "mean_peak_pressure": 73.06
+      },
+      "validation_2025": {
+        "matches": 190,
+        "batted_stints": 3102,
+        "t10_pressure_innings": 1150,
+        "t10_qualification_rate_pct": 37.07,
+        "positive_hpc_innings": 303,
+        "negative_hpc_innings": 845,
+        "neutral_hpc_innings": 2,
+        "positive_hpc_pct": 26.35,
+        "avg_hpc_under_pressure": -1.1069,
+        "total_hpc_under_pressure": -1272.99,
+        "mean_pressure": 66.88,
+        "mean_peak_pressure": 73.54
+      },
+      "holdout_test_2026": {
+        "matches": 131,
+        "batted_stints": 2082,
+        "t10_pressure_innings": 777,
+        "t10_qualification_rate_pct": 37.32,
+        "positive_hpc_innings": 228,
+        "negative_hpc_innings": 548,
+        "neutral_hpc_innings": 1,
+        "positive_hpc_pct": 29.34,
+        "avg_hpc_under_pressure": -0.5606,
+        "total_hpc_under_pressure": -435.58,
+        "mean_pressure": 65.88,
+        "mean_peak_pressure": 72.54
+      }
+    },
+    "seasons": [
+      {
+        "season": "2022",
+        "matches": 168,
+        "batted_stints": 2655,
+        "pressure_innings": 1033,
+        "qualification_rate_pct": 38.91,
+        "positive_hpc_pct": 26.14,
+        "avg_hpc_under_pressure": -1.2269
+      },
+      {
+        "season": "2023",
+        "matches": 127,
+        "batted_stints": 2055,
+        "pressure_innings": 773,
+        "qualification_rate_pct": 37.62,
+        "positive_hpc_pct": 25.23,
+        "avg_hpc_under_pressure": -0.854
+      },
+      {
+        "season": "2024",
+        "matches": 182,
+        "batted_stints": 2994,
+        "pressure_innings": 1124,
+        "qualification_rate_pct": 37.54,
+        "positive_hpc_pct": 27.76,
+        "avg_hpc_under_pressure": -0.7051
+      },
+      {
+        "season": "2025",
+        "matches": 190,
+        "batted_stints": 3102,
+        "pressure_innings": 1150,
+        "qualification_rate_pct": 37.07,
+        "positive_hpc_pct": 26.35,
+        "avg_hpc_under_pressure": -1.1069
+      },
+      {
+        "season": "2026",
+        "matches": 131,
+        "batted_stints": 2082,
+        "pressure_innings": 777,
+        "qualification_rate_pct": 37.32,
+        "positive_hpc_pct": 29.34,
+        "avg_hpc_under_pressure": -0.5606
+      }
+    ],
+    "tournament_coverage": {
+      "total_competitions": 137,
+      "competitions_with_pressure_innings": 136,
+      "tournament_player_rows": 4263,
+      "tournament_player_rows_with_pressure": 2676,
+      "top_10_tournaments": [
+        {
+          "comp_id": 1715,
+          "comp_name": "IPL 2023",
+          "season": "2023",
+          "matches": 71,
+          "batted_stints": 1134,
+          "pressure_innings": 438,
+          "unique_batters": 176
+        },
+        {
+          "comp_id": 1358,
+          "comp_name": "IPL 2022",
+          "season": "2022",
+          "matches": 72,
+          "batted_stints": 1124,
+          "pressure_innings": 434,
+          "unique_batters": 173
+        },
+        {
+          "comp_id": 2193,
+          "comp_name": "IPL 2024",
+          "season": "2024",
+          "matches": 70,
+          "batted_stints": 1096,
+          "pressure_innings": 422,
+          "unique_batters": 169
+        },
+        {
+          "comp_id": 3298,
+          "comp_name": "IPL 2026",
+          "season": "2026",
+          "matches": 70,
+          "batted_stints": 1078,
+          "pressure_innings": 378,
+          "unique_batters": 174
+        },
+        {
+          "comp_id": 2725,
+          "comp_name": "IPL 2025",
+          "season": "2025",
+          "matches": 68,
+          "batted_stints": 1053,
+          "pressure_innings": 369,
+          "unique_batters": 163
+        },
+        {
+          "comp_id": 3133,
+          "comp_name": "Asia Cup 2025",
+          "season": "2025",
+          "matches": 18,
+          "batted_stints": 298,
+          "pressure_innings": 109,
+          "unique_batters": 100
+        },
+        {
+          "comp_id": 1533,
+          "comp_name": "Mens Twenty20 Asia Cup 2022",
+          "season": "2022",
+          "matches": 13,
+          "batted_stints": 205,
+          "pressure_innings": 86,
+          "unique_batters": 72
+        },
+        {
+          "comp_id": 3289,
+          "comp_name": "Asia Cup Rising Stars 2025",
+          "season": "2025",
+          "matches": 13,
+          "batted_stints": 212,
+          "pressure_innings": 82,
+          "unique_batters": 95
+        },
+        {
+          "comp_id": 2670,
+          "comp_name": "Mens T20 Emerging Teams Asia Cup 2024",
+          "season": "2024",
+          "matches": 15,
+          "batted_stints": 244,
+          "pressure_innings": 76,
+          "unique_batters": 95
+        },
+        {
+          "comp_id": 3159,
+          "comp_name": "United Arab Emirates T20I Tri-Series 2025",
+          "season": "2025",
+          "matches": 7,
+          "batted_stints": 121,
+          "pressure_innings": 50,
+          "unique_batters": 39
+        }
+      ]
+    },
+    "ranking_stability": {
+      "train_to_val": {
+        "min_3_each": {
+          "reliability_rate": {
+            "n_players": 111,
+            "spearman_rho": 0.1714,
+            "spearman_p": 0.072051,
+            "pearson_r": 0.1745,
+            "pearson_p": 0.066916
+          },
+          "contribution_quality": {
+            "n_players": 111,
+            "spearman_rho": 0.1582,
+            "spearman_p": 0.097229,
+            "pearson_r": 0.1562,
+            "pearson_p": 0.101528
+          }
+        },
+        "min_5_each": {
+          "reliability_rate": {
+            "n_players": 45,
+            "spearman_rho": 0.1196,
+            "spearman_p": 0.433758,
+            "pearson_r": 0.1377,
+            "pearson_p": 0.36694
+          },
+          "contribution_quality": {
+            "n_players": 45,
+            "spearman_rho": 0.2154,
+            "spearman_p": 0.155279,
+            "pearson_r": 0.1425,
+            "pearson_p": 0.350374
+          }
+        },
+        "min_10_each": {
+          "reliability_rate": {
+            "n_players": 6,
+            "spearman_rho": 0.0294,
+            "spearman_p": 0.955876,
+            "pearson_r": 0.4236,
+            "pearson_p": 0.402599
+          },
+          "contribution_quality": {
+            "n_players": 6,
+            "spearman_rho": 0.8286,
+            "spearman_p": 0.041563,
+            "pearson_r": 0.9428,
+            "pearson_p": 0.00482
+          }
+        }
+      },
+      "trainval_to_holdout_2026": {
+        "min_3_each": {
+          "reliability_rate": {
+            "n_players": 87,
+            "spearman_rho": 0.2104,
+            "spearman_p": 0.050414,
+            "pearson_r": 0.2869,
+            "pearson_p": 0.007046
+          },
+          "contribution_quality": {
+            "n_players": 87,
+            "spearman_rho": 0.0572,
+            "spearman_p": 0.59883,
+            "pearson_r": 0.1268,
+            "pearson_p": 0.241874
+          }
+        },
+        "min_5_each": {
+          "reliability_rate": {
+            "n_players": 35,
+            "spearman_rho": 0.2457,
+            "spearman_p": 0.15487,
+            "pearson_r": 0.3485,
+            "pearson_p": 0.040221
+          },
+          "contribution_quality": {
+            "n_players": 35,
+            "spearman_rho": 0.207,
+            "spearman_p": 0.232812,
+            "pearson_r": 0.2508,
+            "pearson_p": 0.146125
+          }
+        },
+        "min_10_each": {
+          "reliability_rate": {
+            "n_players": 4,
+            "spearman_rho": 0.0,
+            "spearman_p": 1.0,
+            "pearson_r": -0.1202,
+            "pearson_p": 0.87985
+          },
+          "contribution_quality": {
+            "n_players": 4,
+            "spearman_rho": -0.8,
+            "spearman_p": 0.2,
+            "pearson_r": -0.457,
+            "pearson_p": 0.54297
+          }
+        }
+      },
+      "season_2024_to_2025": {
+        "min_3_each": {
+          "reliability_rate": {
+            "n_players": 80,
+            "spearman_rho": 0.0813,
+            "spearman_p": 0.473569,
+            "pearson_r": 0.1267,
+            "pearson_p": 0.262736
+          },
+          "contribution_quality": {
+            "n_players": 80,
+            "spearman_rho": 0.1099,
+            "spearman_p": 0.331858,
+            "pearson_r": 0.0626,
+            "pearson_p": 0.581461
+          }
+        },
+        "min_5_each": {
+          "reliability_rate": {
+            "n_players": 28,
+            "spearman_rho": -0.2909,
+            "spearman_p": 0.133209,
+            "pearson_r": -0.2711,
+            "pearson_p": 0.162822
+          },
+          "contribution_quality": {
+            "n_players": 28,
+            "spearman_rho": -0.0361,
+            "spearman_p": 0.855191,
+            "pearson_r": -0.1769,
+            "pearson_p": 0.367752
+          }
+        }
+      }
+    },
+    "min_opportunity_sensitivity": [
+      {
+        "min_pressure_innings": 0,
+        "eligible_all_batters": 749,
+        "eligible_default_leaderboard_batters": 701,
+        "median_wilson_ci95_width": 65.38,
+        "top_3_default_by_reliability": [
+          {
+            "batter_name": "Aaron Finch",
+            "pressure_innings": 2,
+            "positive_hpc_pct": 100.0,
+            "avg_hpc_under_pressure": 8.135,
+            "wilson_ci95_width": 65.76
+          },
+          {
+            "batter_name": "Dilon Heyliger",
+            "pressure_innings": 2,
+            "positive_hpc_pct": 100.0,
+            "avg_hpc_under_pressure": 4.88,
+            "wilson_ci95_width": 65.76
+          },
+          {
+            "batter_name": "Jitenkumar Ramanandi",
+            "pressure_innings": 2,
+            "positive_hpc_pct": 100.0,
+            "avg_hpc_under_pressure": 2.48,
+            "wilson_ci95_width": 65.76
+          }
+        ]
+      },
+      {
+        "min_pressure_innings": 1,
+        "eligible_all_batters": 749,
+        "eligible_default_leaderboard_batters": 701,
+        "median_wilson_ci95_width": 65.38,
+        "top_3_default_by_reliability": [
+          {
+            "batter_name": "Aaron Finch",
+            "pressure_innings": 2,
+            "positive_hpc_pct": 100.0,
+            "avg_hpc_under_pressure": 8.135,
+            "wilson_ci95_width": 65.76
+          },
+          {
+            "batter_name": "Dilon Heyliger",
+            "pressure_innings": 2,
+            "positive_hpc_pct": 100.0,
+            "avg_hpc_under_pressure": 4.88,
+            "wilson_ci95_width": 65.76
+          },
+          {
+            "batter_name": "Jitenkumar Ramanandi",
+            "pressure_innings": 2,
+            "positive_hpc_pct": 100.0,
+            "avg_hpc_under_pressure": 2.48,
+            "wilson_ci95_width": 65.76
+          }
+        ]
+      },
+      {
+        "min_pressure_innings": 5,
+        "eligible_all_batters": 304,
+        "eligible_default_leaderboard_batters": 286,
+        "median_wilson_ci95_width": 43.45,
+        "top_3_default_by_reliability": [
+          {
+            "batter_name": "Vipraj Nigam",
+            "pressure_innings": 6,
+            "positive_hpc_pct": 83.33,
+            "avg_hpc_under_pressure": 6.1317,
+            "wilson_ci95_width": 53.34
+          },
+          {
+            "batter_name": "Sanju Samson",
+            "pressure_innings": 11,
+            "positive_hpc_pct": 81.82,
+            "avg_hpc_under_pressure": 5.6291,
+            "wilson_ci95_width": 42.56
+          },
+          {
+            "batter_name": "Jos Buttler",
+            "pressure_innings": 11,
+            "positive_hpc_pct": 72.73,
+            "avg_hpc_under_pressure": 5.2264,
+            "wilson_ci95_width": 46.82
+          }
+        ]
+      },
+      {
+        "min_pressure_innings": 10,
+        "eligible_all_batters": 163,
+        "eligible_default_leaderboard_batters": 153,
+        "median_wilson_ci95_width": 38.37,
+        "top_3_default_by_reliability": [
+          {
+            "batter_name": "Sanju Samson",
+            "pressure_innings": 11,
+            "positive_hpc_pct": 81.82,
+            "avg_hpc_under_pressure": 5.6291,
+            "wilson_ci95_width": 42.56
+          },
+          {
+            "batter_name": "Jos Buttler",
+            "pressure_innings": 11,
+            "positive_hpc_pct": 72.73,
+            "avg_hpc_under_pressure": 5.2264,
+            "wilson_ci95_width": 46.82
+          },
+          {
+            "batter_name": "Rishabh Pant",
+            "pressure_innings": 12,
+            "positive_hpc_pct": 66.67,
+            "avg_hpc_under_pressure": 3.8367,
+            "wilson_ci95_width": 47.13
+          }
+        ]
+      },
+      {
+        "min_pressure_innings": 15,
+        "eligible_all_batters": 93,
+        "eligible_default_leaderboard_batters": 90,
+        "median_wilson_ci95_width": 35.55,
+        "top_3_default_by_reliability": [
+          {
+            "batter_name": "Suryakumar Yadav",
+            "pressure_innings": 23,
+            "positive_hpc_pct": 56.52,
+            "avg_hpc_under_pressure": 5.453,
+            "wilson_ci95_width": 37.55
+          },
+          {
+            "batter_name": "Nitish Rana",
+            "pressure_innings": 16,
+            "positive_hpc_pct": 56.25,
+            "avg_hpc_under_pressure": 1.0462,
+            "wilson_ci95_width": 43.72
+          },
+          {
+            "batter_name": "M Shahrukh Khan",
+            "pressure_innings": 20,
+            "positive_hpc_pct": 55.0,
+            "avg_hpc_under_pressure": 0.4425,
+            "wilson_ci95_width": 39.97
+          }
+        ]
+      },
+      {
+        "min_pressure_innings": 20,
+        "eligible_all_batters": 59,
+        "eligible_default_leaderboard_batters": 56,
+        "median_wilson_ci95_width": 32.9,
+        "top_3_default_by_reliability": [
+          {
+            "batter_name": "Suryakumar Yadav",
+            "pressure_innings": 23,
+            "positive_hpc_pct": 56.52,
+            "avg_hpc_under_pressure": 5.453,
+            "wilson_ci95_width": 37.55
+          },
+          {
+            "batter_name": "M Shahrukh Khan",
+            "pressure_innings": 20,
+            "positive_hpc_pct": 55.0,
+            "avg_hpc_under_pressure": 0.4425,
+            "wilson_ci95_width": 39.97
+          },
+          {
+            "batter_name": "Tim David",
+            "pressure_innings": 35,
+            "positive_hpc_pct": 54.29,
+            "avg_hpc_under_pressure": 2.8486,
+            "wilson_ci95_width": 31.34
+          }
+        ]
+      },
+      {
+        "min_pressure_innings": 25,
+        "eligible_all_batters": 30,
+        "eligible_default_leaderboard_batters": 29,
+        "median_wilson_ci95_width": 30.03,
+        "top_3_default_by_reliability": [
+          {
+            "batter_name": "Tim David",
+            "pressure_innings": 35,
+            "positive_hpc_pct": 54.29,
+            "avg_hpc_under_pressure": 2.8486,
+            "wilson_ci95_width": 31.34
+          },
+          {
+            "batter_name": "Heinrich Klaasen",
+            "pressure_innings": 26,
+            "positive_hpc_pct": 46.15,
+            "avg_hpc_under_pressure": 0.9473,
+            "wilson_ci95_width": 35.79
+          },
+          {
+            "batter_name": "Rovman Powell",
+            "pressure_innings": 50,
+            "positive_hpc_pct": 46.0,
+            "avg_hpc_under_pressure": 0.812,
+            "wilson_ci95_width": 26.63
+          }
+        ]
+      },
+      {
+        "min_pressure_innings": 30,
+        "eligible_all_batters": 18,
+        "eligible_default_leaderboard_batters": 18,
+        "median_wilson_ci95_width": 27.88,
+        "top_3_default_by_reliability": [
+          {
+            "batter_name": "Tim David",
+            "pressure_innings": 35,
+            "positive_hpc_pct": 54.29,
+            "avg_hpc_under_pressure": 2.8486,
+            "wilson_ci95_width": 31.34
+          },
+          {
+            "batter_name": "Rovman Powell",
+            "pressure_innings": 50,
+            "positive_hpc_pct": 46.0,
+            "avg_hpc_under_pressure": 0.812,
+            "wilson_ci95_width": 26.63
+          },
+          {
+            "batter_name": "Nicholas Pooran",
+            "pressure_innings": 30,
+            "positive_hpc_pct": 43.33,
+            "avg_hpc_under_pressure": 2.828,
+            "wilson_ci95_width": 33.43
+          }
+        ]
+      }
+    ],
+    "t10_vs_entry_p_sensitivity": {
+      "t10_count": 4857,
+      "entry_p_ge40_count": 4468,
+      "overlap_both_count": 4214,
+      "t10_only_count": 643,
+      "entry_p_only_count": 254,
+      "jaccard_similarity": 0.8245,
+      "positive_hpc_pct_both": 27.03,
+      "positive_hpc_pct_t10_only": 26.28,
+      "positive_hpc_pct_entry_p_only": 57.09,
+      "avg_hpc_t10_only": -3.4194,
+      "avg_hpc_both": -0.5292,
+      "player_career_corr_min10": {
+        "reliability_rate": {
+          "n_players": 148,
+          "spearman_rho": 0.9504,
+          "spearman_p": 0.0,
+          "pearson_r": 0.9516,
+          "pearson_p": 0.0
+        },
+        "contribution_quality": {
+          "n_players": 148,
+          "spearman_rho": 0.9166,
+          "spearman_p": 0.0,
+          "pearson_r": 0.9359,
+          "pearson_p": 0.0
+        }
+      }
+    },
+    "reconciliation": {
+      "career_pressure_innings_sum": 4857,
+      "season_pressure_innings_sum": 4857,
+      "tournament_pressure_innings_sum": 4857,
+      "source_pressure_innings_count": 4857,
+      "exact_count_reconciliation_pass": true,
+      "career_total_hpc": -4428.74,
+      "source_total_hpc": -4428.74,
+      "dnb_in_pressure_innings": 0,
+      "neutral_hpc_counted_positive": 0,
+      "zero_opp_batters_count": 131,
+      "zero_opp_batters_with_non_null_pct": 0,
+      "max_unshrunk_pct_deviation": 0.004839,
+      "max_unshrunk_avg_deviation": 5e-05,
+      "no_shrinkage_verified": true,
+      "pakistan_batters_in_full_career": 61,
+      "pakistan_batters_with_pressure_opps": 48,
+      "pakistan_batters_in_default_overall_leaderboard": 0,
+      "pakistan_visibility_policy_pass": true
+    }
+  },
+  "bowling_validation": {
+    "partitions": {
+      "train_2022_2024": {
+        "matches": 477,
+        "total_spells": 5696,
+        "exo2_pressure_spells": 2947,
+        "exo2_qualification_rate_pct": 51.74,
+        "positive_pcs_spells": 1547,
+        "negative_pcs_spells": 1400,
+        "neutral_pcs_spells": 0,
+        "positive_pcs_pct": 52.49,
+        "avg_pcs_under_pressure": 51.94,
+        "total_rpe_under_pressure": 5850.765,
+        "avg_max_over_entry_pti": 104.23
+      },
+      "validation_2025": {
+        "matches": 190,
+        "total_spells": 2250,
+        "exo2_pressure_spells": 1188,
+        "exo2_qualification_rate_pct": 52.8,
+        "positive_pcs_spells": 610,
+        "negative_pcs_spells": 578,
+        "neutral_pcs_spells": 0,
+        "positive_pcs_pct": 51.35,
+        "avg_pcs_under_pressure": 51.39,
+        "total_rpe_under_pressure": 1726.5585,
+        "avg_max_over_entry_pti": 103.92
+      },
+      "holdout_test_2026": {
+        "matches": 131,
+        "total_spells": 1536,
+        "exo2_pressure_spells": 892,
+        "exo2_qualification_rate_pct": 58.07,
+        "positive_pcs_spells": 401,
+        "negative_pcs_spells": 490,
+        "neutral_pcs_spells": 1,
+        "positive_pcs_pct": 44.96,
+        "avg_pcs_under_pressure": 48.77,
+        "total_rpe_under_pressure": -926.0813,
+        "avg_max_over_entry_pti": 125.58
+      }
+    },
+    "seasons": [
+      {
+        "season": "2022",
+        "matches": 168,
+        "total_spells": 1970,
+        "pressure_spells": 998,
+        "qualification_rate_pct": 50.66,
+        "positive_pcs_pct": 53.21,
+        "avg_pcs_under_pressure": 52.35,
+        "total_rpe_under_pressure": 2285.4727
+      },
+      {
+        "season": "2023",
+        "matches": 127,
+        "total_spells": 1545,
+        "pressure_spells": 819,
+        "qualification_rate_pct": 53.01,
+        "positive_pcs_pct": 53.72,
+        "avg_pcs_under_pressure": 51.75,
+        "total_rpe_under_pressure": 1484.973
+      },
+      {
+        "season": "2024",
+        "matches": 182,
+        "total_spells": 2181,
+        "pressure_spells": 1130,
+        "qualification_rate_pct": 51.81,
+        "positive_pcs_pct": 50.97,
+        "avg_pcs_under_pressure": 51.73,
+        "total_rpe_under_pressure": 2080.3192
+      },
+      {
+        "season": "2025",
+        "matches": 190,
+        "total_spells": 2250,
+        "pressure_spells": 1188,
+        "qualification_rate_pct": 52.8,
+        "positive_pcs_pct": 51.35,
+        "avg_pcs_under_pressure": 51.39,
+        "total_rpe_under_pressure": 1726.5585
+      },
+      {
+        "season": "2026",
+        "matches": 131,
+        "total_spells": 1536,
+        "pressure_spells": 892,
+        "qualification_rate_pct": 58.07,
+        "positive_pcs_pct": 44.96,
+        "avg_pcs_under_pressure": 48.77,
+        "total_rpe_under_pressure": -926.0813
+      }
+    ],
+    "tournament_coverage": {
+      "total_competitions": 137,
+      "competitions_with_pressure_spells": 137,
+      "tournament_player_rows": 3035,
+      "tournament_player_rows_with_pressure": 2126,
+      "top_10_tournaments": [
+        {
+          "comp_id": 3298,
+          "comp_name": "IPL 2026",
+          "season": "2026",
+          "matches": 70,
+          "total_spells": 818,
+          "pressure_spells": 515,
+          "unique_bowlers": 125
+        },
+        {
+          "comp_id": 2725,
+          "comp_name": "IPL 2025",
+          "season": "2025",
+          "matches": 68,
+          "total_spells": 813,
+          "pressure_spells": 514,
+          "unique_bowlers": 126
+        },
+        {
+          "comp_id": 1715,
+          "comp_name": "IPL 2023",
+          "season": "2023",
+          "matches": 71,
+          "total_spells": 869,
+          "pressure_spells": 488,
+          "unique_bowlers": 136
+        },
+        {
+          "comp_id": 2193,
+          "comp_name": "IPL 2024",
+          "season": "2024",
+          "matches": 70,
+          "total_spells": 846,
+          "pressure_spells": 487,
+          "unique_bowlers": 137
+        },
+        {
+          "comp_id": 1358,
+          "comp_name": "IPL 2022",
+          "season": "2022",
+          "matches": 72,
+          "total_spells": 834,
+          "pressure_spells": 453,
+          "unique_bowlers": 125
+        },
+        {
+          "comp_id": 3133,
+          "comp_name": "Asia Cup 2025",
+          "season": "2025",
+          "matches": 18,
+          "total_spells": 214,
+          "pressure_spells": 86,
+          "unique_bowlers": 70
+        },
+        {
+          "comp_id": 2670,
+          "comp_name": "Mens T20 Emerging Teams Asia Cup 2024",
+          "season": "2024",
+          "matches": 15,
+          "total_spells": 189,
+          "pressure_spells": 80,
+          "unique_bowlers": 72
+        },
+        {
+          "comp_id": 1533,
+          "comp_name": "Mens Twenty20 Asia Cup 2022",
+          "season": "2022",
+          "matches": 13,
+          "total_spells": 149,
+          "pressure_spells": 64,
+          "unique_bowlers": 53
+        },
+        {
+          "comp_id": 3289,
+          "comp_name": "Asia Cup Rising Stars 2025",
+          "season": "2025",
+          "matches": 13,
+          "total_spells": 150,
+          "pressure_spells": 58,
+          "unique_bowlers": 69
+        },
+        {
+          "comp_id": 1608,
+          "comp_name": "New Zealand T20I Tri Series 2022/23",
+          "season": "2022",
+          "matches": 7,
+          "total_spells": 81,
+          "pressure_spells": 48,
+          "unique_bowlers": 28
+        }
+      ]
+    },
+    "ranking_stability": {
+      "train_to_val": {
+        "min_3_each": {
+          "reliability_rate": {
+            "n_players": 109,
+            "spearman_rho": 0.0746,
+            "spearman_p": 0.440509,
+            "pearson_r": -0.0035,
+            "pearson_p": 0.971309
+          },
+          "contribution_quality": {
+            "n_players": 109,
+            "spearman_rho": 0.0502,
+            "spearman_p": 0.604273,
+            "pearson_r": -0.0185,
+            "pearson_p": 0.848953
+          }
+        },
+        "min_5_each": {
+          "reliability_rate": {
+            "n_players": 73,
+            "spearman_rho": 0.0826,
+            "spearman_p": 0.487256,
+            "pearson_r": 0.1049,
+            "pearson_p": 0.377256
+          },
+          "contribution_quality": {
+            "n_players": 73,
+            "spearman_rho": 0.0964,
+            "spearman_p": 0.417032,
+            "pearson_r": 0.0793,
+            "pearson_p": 0.504921
+          }
+        },
+        "min_10_each": {
+          "reliability_rate": {
+            "n_players": 23,
+            "spearman_rho": -0.0965,
+            "spearman_p": 0.661313,
+            "pearson_r": -0.0738,
+            "pearson_p": 0.737817
+          },
+          "contribution_quality": {
+            "n_players": 23,
+            "spearman_rho": 0.002,
+            "spearman_p": 0.99286,
+            "pearson_r": 0.0862,
+            "pearson_p": 0.695795
+          }
+        }
+      },
+      "trainval_to_holdout_2026": {
+        "min_3_each": {
+          "reliability_rate": {
+            "n_players": 95,
+            "spearman_rho": 0.0933,
+            "spearman_p": 0.368293,
+            "pearson_r": 0.0755,
+            "pearson_p": 0.467212
+          },
+          "contribution_quality": {
+            "n_players": 95,
+            "spearman_rho": 0.1649,
+            "spearman_p": 0.11036,
+            "pearson_r": 0.0615,
+            "pearson_p": 0.553862
+          }
+        },
+        "min_5_each": {
+          "reliability_rate": {
+            "n_players": 62,
+            "spearman_rho": 0.2073,
+            "spearman_p": 0.105923,
+            "pearson_r": 0.1368,
+            "pearson_p": 0.288906
+          },
+          "contribution_quality": {
+            "n_players": 62,
+            "spearman_rho": 0.2197,
+            "spearman_p": 0.086193,
+            "pearson_r": 0.1853,
+            "pearson_p": 0.149366
+          }
+        },
+        "min_10_each": {
+          "reliability_rate": {
+            "n_players": 18,
+            "spearman_rho": 0.127,
+            "spearman_p": 0.615669,
+            "pearson_r": 0.2125,
+            "pearson_p": 0.397235
+          },
+          "contribution_quality": {
+            "n_players": 18,
+            "spearman_rho": 0.1683,
+            "spearman_p": 0.504409,
+            "pearson_r": 0.3309,
+            "pearson_p": 0.179792
+          }
+        }
+      },
+      "season_2024_to_2025": {
+        "min_3_each": {
+          "reliability_rate": {
+            "n_players": 81,
+            "spearman_rho": 0.0645,
+            "spearman_p": 0.567066,
+            "pearson_r": -0.0201,
+            "pearson_p": 0.858711
+          },
+          "contribution_quality": {
+            "n_players": 81,
+            "spearman_rho": 0.1082,
+            "spearman_p": 0.336315,
+            "pearson_r": 0.0652,
+            "pearson_p": 0.563026
+          }
+        },
+        "min_5_each": {
+          "reliability_rate": {
+            "n_players": 53,
+            "spearman_rho": 0.2647,
+            "spearman_p": 0.055484,
+            "pearson_r": 0.2248,
+            "pearson_p": 0.105534
+          },
+          "contribution_quality": {
+            "n_players": 53,
+            "spearman_rho": 0.1998,
+            "spearman_p": 0.151447,
+            "pearson_r": 0.2132,
+            "pearson_p": 0.125381
+          }
+        }
+      }
+    },
+    "min_opportunity_sensitivity": [
+      {
+        "min_pressure_spells": 0,
+        "eligible_all_bowlers": 522,
+        "eligible_default_leaderboard_bowlers": 485,
+        "median_wilson_ci95_width": 65.17,
+        "top_3_default_by_reliability": [
+          {
+            "bowler_name": "Ashton Agar",
+            "pressure_spells": 5,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 66.0,
+            "wilson_ci95_width": 43.45
+          },
+          {
+            "bowler_name": "DT Doram",
+            "pressure_spells": 5,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 65.28,
+            "wilson_ci95_width": 43.45
+          },
+          {
+            "bowler_name": "Dushan Hemantha",
+            "pressure_spells": 5,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 61.71,
+            "wilson_ci95_width": 43.45
+          }
+        ]
+      },
+      {
+        "min_pressure_spells": 1,
+        "eligible_all_bowlers": 522,
+        "eligible_default_leaderboard_bowlers": 485,
+        "median_wilson_ci95_width": 65.17,
+        "top_3_default_by_reliability": [
+          {
+            "bowler_name": "Ashton Agar",
+            "pressure_spells": 5,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 66.0,
+            "wilson_ci95_width": 43.45
+          },
+          {
+            "bowler_name": "DT Doram",
+            "pressure_spells": 5,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 65.28,
+            "wilson_ci95_width": 43.45
+          },
+          {
+            "bowler_name": "Dushan Hemantha",
+            "pressure_spells": 5,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 61.71,
+            "wilson_ci95_width": 43.45
+          }
+        ]
+      },
+      {
+        "min_pressure_spells": 5,
+        "eligible_all_bowlers": 254,
+        "eligible_default_leaderboard_bowlers": 239,
+        "median_wilson_ci95_width": 45.07,
+        "top_3_default_by_reliability": [
+          {
+            "bowler_name": "Ashton Agar",
+            "pressure_spells": 5,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 66.0,
+            "wilson_ci95_width": 43.45
+          },
+          {
+            "bowler_name": "DT Doram",
+            "pressure_spells": 5,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 65.28,
+            "wilson_ci95_width": 43.45
+          },
+          {
+            "bowler_name": "Dushan Hemantha",
+            "pressure_spells": 5,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 61.71,
+            "wilson_ci95_width": 43.45
+          }
+        ]
+      },
+      {
+        "min_pressure_spells": 10,
+        "eligible_all_bowlers": 153,
+        "eligible_default_leaderboard_bowlers": 145,
+        "median_wilson_ci95_width": 39.32,
+        "top_3_default_by_reliability": [
+          {
+            "bowler_name": "Liam Dawson",
+            "pressure_spells": 12,
+            "positive_pcs_pct": 83.33,
+            "avg_pcs_under_pressure": 55.87,
+            "wilson_ci95_width": 40.11
+          },
+          {
+            "bowler_name": "Craig Young",
+            "pressure_spells": 15,
+            "positive_pcs_pct": 80.0,
+            "avg_pcs_under_pressure": 54.86,
+            "wilson_ci95_width": 38.14
+          },
+          {
+            "bowler_name": "Blessing Muzarabani",
+            "pressure_spells": 24,
+            "positive_pcs_pct": 79.17,
+            "avg_pcs_under_pressure": 61.45,
+            "wilson_ci95_width": 31.23
+          }
+        ]
+      },
+      {
+        "min_pressure_spells": 15,
+        "eligible_all_bowlers": 116,
+        "eligible_default_leaderboard_bowlers": 110,
+        "median_wilson_ci95_width": 35.3,
+        "top_3_default_by_reliability": [
+          {
+            "bowler_name": "Craig Young",
+            "pressure_spells": 15,
+            "positive_pcs_pct": 80.0,
+            "avg_pcs_under_pressure": 54.86,
+            "wilson_ci95_width": 38.14
+          },
+          {
+            "bowler_name": "Blessing Muzarabani",
+            "pressure_spells": 24,
+            "positive_pcs_pct": 79.17,
+            "avg_pcs_under_pressure": 61.45,
+            "wilson_ci95_width": 31.23
+          },
+          {
+            "bowler_name": "Mujeeb Ur Rahman",
+            "pressure_spells": 16,
+            "positive_pcs_pct": 75.0,
+            "avg_pcs_under_pressure": 58.73,
+            "wilson_ci95_width": 39.32
+          }
+        ]
+      },
+      {
+        "min_pressure_spells": 20,
+        "eligible_all_bowlers": 79,
+        "eligible_default_leaderboard_bowlers": 76,
+        "median_wilson_ci95_width": 31.91,
+        "top_3_default_by_reliability": [
+          {
+            "bowler_name": "Blessing Muzarabani",
+            "pressure_spells": 24,
+            "positive_pcs_pct": 79.17,
+            "avg_pcs_under_pressure": 61.45,
+            "wilson_ci95_width": 31.23
+          },
+          {
+            "bowler_name": "Sikandar Raza",
+            "pressure_spells": 25,
+            "positive_pcs_pct": 72.0,
+            "avg_pcs_under_pressure": 53.88,
+            "wilson_ci95_width": 33.29
+          },
+          {
+            "bowler_name": "Piyush Chawla",
+            "pressure_spells": 20,
+            "positive_pcs_pct": 70.0,
+            "avg_pcs_under_pressure": 55.8,
+            "wilson_ci95_width": 37.35
+          }
+        ]
+      },
+      {
+        "min_pressure_spells": 25,
+        "eligible_all_bowlers": 56,
+        "eligible_default_leaderboard_bowlers": 55,
+        "median_wilson_ci95_width": 29.72,
+        "top_3_default_by_reliability": [
+          {
+            "bowler_name": "Sikandar Raza",
+            "pressure_spells": 25,
+            "positive_pcs_pct": 72.0,
+            "avg_pcs_under_pressure": 53.88,
+            "wilson_ci95_width": 33.29
+          },
+          {
+            "bowler_name": "Roston Chase",
+            "pressure_spells": 26,
+            "positive_pcs_pct": 69.23,
+            "avg_pcs_under_pressure": 56.2,
+            "wilson_ci95_width": 33.49
+          },
+          {
+            "bowler_name": "Khaleel Ahmed",
+            "pressure_spells": 27,
+            "positive_pcs_pct": 66.67,
+            "avg_pcs_under_pressure": 54.67,
+            "wilson_ci95_width": 33.53
+          }
+        ]
+      },
+      {
+        "min_pressure_spells": 30,
+        "eligible_all_bowlers": 40,
+        "eligible_default_leaderboard_bowlers": 40,
+        "median_wilson_ci95_width": 27.87,
+        "top_3_default_by_reliability": [
+          {
+            "bowler_name": "Sunil Narine",
+            "pressure_spells": 44,
+            "positive_pcs_pct": 65.91,
+            "avg_pcs_under_pressure": 57.84,
+            "wilson_ci95_width": 26.99
+          },
+          {
+            "bowler_name": "Kagiso Rabada",
+            "pressure_spells": 37,
+            "positive_pcs_pct": 64.86,
+            "avg_pcs_under_pressure": 54.58,
+            "wilson_ci95_width": 29.42
+          },
+          {
+            "bowler_name": "Adil Rashid",
+            "pressure_spells": 36,
+            "positive_pcs_pct": 63.89,
+            "avg_pcs_under_pressure": 55.79,
+            "wilson_ci95_width": 29.95
+          }
+        ]
+      }
+    ],
+    "exo2_vs_exo5_sensitivity": {
+      "exo2_count": 5027,
+      "exo5_count": 3496,
+      "overlap_both_count": 3469,
+      "exo2_only_count": 1558,
+      "exo5_only_count": 27,
+      "jaccard_similarity": 0.6864,
+      "positive_pcs_pct_exo2": 50.89,
+      "positive_pcs_pct_exo5": 46.22,
+      "positive_pcs_pct_exo2_only": 61.04,
+      "stand_break_spells_at_pti35_total": 2310,
+      "stand_break_retained_by_exo2": 2310,
+      "stand_break_retained_by_exo5": 1654,
+      "stand_break_retained_by_endogenous_mean25": 1449,
+      "stand_break_rescued_vs_endogenous": 861,
+      "player_career_corr_min10": {
+        "reliability_rate": {
+          "n_players": 115,
+          "spearman_rho": 0.8349,
+          "spearman_p": 0.0,
+          "pearson_r": 0.834,
+          "pearson_p": 0.0
+        },
+        "contribution_quality": {
+          "n_players": 115,
+          "spearman_rho": 0.7943,
+          "spearman_p": 0.0,
+          "pearson_r": 0.8181,
+          "pearson_p": 0.0
+        }
+      }
+    },
+    "reconciliation": {
+      "career_pressure_spells_sum": 5027,
+      "season_pressure_spells_sum": 5027,
+      "tournament_pressure_spells_sum": 5027,
+      "source_pressure_spells_count": 5027,
+      "exact_count_reconciliation_pass": true,
+      "career_total_rpe": 6651.24,
+      "source_total_rpe": 6651.2421,
+      "neutral_pcs_counted_positive": 0,
+      "zero_opp_bowlers_count": 116,
+      "zero_opp_bowlers_with_non_null_pct": 0,
+      "max_unshrunk_pct_deviation": 0.005,
+      "max_unshrunk_avg_deviation": 0.005,
+      "no_shrinkage_verified": true,
+      "pakistan_bowlers_in_full_career": 42,
+      "pakistan_bowlers_with_pressure_opps": 37,
+      "pakistan_bowlers_in_default_overall_leaderboard": 0,
+      "pakistan_visibility_policy_pass": true
+    }
+  },
+  "scenario_stress_tests": {
+    "all_10_scenarios_passed": true,
+    "scenarios": {
+      "scenario_1_high_reliability_large_sample": {
+        "passed": true,
+        "batting_examples": [
+          {
+            "player_id": 1699,
+            "batter_name": "Suryakumar Yadav",
+            "pressure_innings": 23,
+            "positive_hpc_pct": 56.52,
+            "avg_hpc_under_pressure": 5.453,
+            "wilson_ci95_low": 36.81,
+            "wilson_ci95_high": 74.37,
+            "sample_confidence_tier": "High"
+          },
+          {
+            "player_id": 3782,
+            "batter_name": "M Shahrukh Khan",
+            "pressure_innings": 20,
+            "positive_hpc_pct": 55.0,
+            "avg_hpc_under_pressure": 0.4425,
+            "wilson_ci95_low": 34.21,
+            "wilson_ci95_high": 74.18,
+            "sample_confidence_tier": "High"
+          },
+          {
+            "player_id": 6396,
+            "batter_name": "Tim David",
+            "pressure_innings": 35,
+            "positive_hpc_pct": 54.29,
+            "avg_hpc_under_pressure": 2.8486,
+            "wilson_ci95_low": 38.19,
+            "wilson_ci95_high": 69.53,
+            "sample_confidence_tier": "High"
+          },
+          {
+            "player_id": 143,
+            "batter_name": "Dinesh Karthik",
+            "pressure_innings": 22,
+            "positive_hpc_pct": 50.0,
+            "avg_hpc_under_pressure": 4.295,
+            "wilson_ci95_low": 30.72,
+            "wilson_ci95_high": 69.28,
+            "sample_confidence_tier": "High"
+          },
+          {
+            "player_id": 4391,
+            "batter_name": "Liam Livingstone",
+            "pressure_innings": 21,
+            "positive_hpc_pct": 47.62,
+            "avg_hpc_under_pressure": -0.1762,
+            "wilson_ci95_low": 28.34,
+            "wilson_ci95_high": 67.63,
+            "sample_confidence_tier": "High"
+          }
+        ],
+        "bowling_examples": [
+          {
+            "bowler_id": 6523,
+            "bowler_name": "Blessing Muzarabani",
+            "pressure_spells": 24,
+            "positive_pcs_pct": 79.17,
+            "avg_pcs_under_pressure": 61.45,
+            "wilson_ci95_low": 59.53,
+            "wilson_ci95_high": 90.76,
+            "sample_confidence_tier": "High"
+          },
+          {
+            "bowler_id": 7364,
+            "bowler_name": "Haris Rauf",
+            "pressure_spells": 29,
+            "positive_pcs_pct": 72.41,
+            "avg_pcs_under_pressure": 58.23,
+            "wilson_ci95_low": 54.28,
+            "wilson_ci95_high": 85.3,
+            "sample_confidence_tier": "High"
+          },
+          {
+            "bowler_id": 2984,
+            "bowler_name": "Sikandar Raza",
+            "pressure_spells": 25,
+            "positive_pcs_pct": 72.0,
+            "avg_pcs_under_pressure": 53.88,
+            "wilson_ci95_low": 52.42,
+            "wilson_ci95_high": 85.72,
+            "sample_confidence_tier": "High"
+          },
+          {
+            "bowler_id": 23,
+            "bowler_name": "Piyush Chawla",
+            "pressure_spells": 20,
+            "positive_pcs_pct": 70.0,
+            "avg_pcs_under_pressure": 55.8,
+            "wilson_ci95_low": 48.1,
+            "wilson_ci95_high": 85.45,
+            "sample_confidence_tier": "High"
+          },
+          {
+            "bowler_id": 2687,
+            "bowler_name": "Roston Chase",
+            "pressure_spells": 26,
+            "positive_pcs_pct": 69.23,
+            "avg_pcs_under_pressure": 56.2,
+            "wilson_ci95_low": 50.01,
+            "wilson_ci95_high": 83.5,
+            "sample_confidence_tier": "High"
+          }
+        ]
+      },
+      "scenario_2_perfect_across_2_opps_unshrunk_wide_ci": {
+        "passed": true,
+        "batting_count": 6,
+        "bowling_count": 18,
+        "batting_examples": [
+          {
+            "player_id": 250,
+            "batter_name": "Aaron Finch",
+            "pressure_innings": 2,
+            "positive_hpc_pct": 100.0,
+            "avg_hpc_under_pressure": 8.135,
+            "wilson_ci95_low": 34.24,
+            "wilson_ci95_high": 100.0,
+            "wilson_ci95_width": 65.76,
+            "sample_confidence_tier": "Very Low (Provisional)"
+          },
+          {
+            "player_id": 20310,
+            "batter_name": "Ahmed Daniyal",
+            "pressure_innings": 2,
+            "positive_hpc_pct": 100.0,
+            "avg_hpc_under_pressure": 6.385,
+            "wilson_ci95_low": 34.24,
+            "wilson_ci95_high": 100.0,
+            "wilson_ci95_width": 65.76,
+            "sample_confidence_tier": "Very Low (Provisional)"
+          },
+          {
+            "player_id": 7001,
+            "batter_name": "Dilon Heyliger",
+            "pressure_innings": 2,
+            "positive_hpc_pct": 100.0,
+            "avg_hpc_under_pressure": 4.88,
+            "wilson_ci95_low": 34.24,
+            "wilson_ci95_high": 100.0,
+            "wilson_ci95_width": 65.76,
+            "sample_confidence_tier": "Very Low (Provisional)"
+          }
+        ],
+        "bowling_examples": [
+          {
+            "bowler_id": 24473,
+            "bowler_name": "Sonny Baker",
+            "pressure_spells": 2,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 77.76,
+            "wilson_ci95_low": 34.24,
+            "wilson_ci95_high": 100.0,
+            "wilson_ci95_width": 65.76,
+            "sample_confidence_tier": "Very Low (Provisional)"
+          },
+          {
+            "bowler_id": 4812,
+            "bowler_name": "Harry Tector",
+            "pressure_spells": 2,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 73.79,
+            "wilson_ci95_low": 34.24,
+            "wilson_ci95_high": 100.0,
+            "wilson_ci95_width": 65.76,
+            "sample_confidence_tier": "Very Low (Provisional)"
+          },
+          {
+            "bowler_id": 39991,
+            "bowler_name": "Parveen Kumar",
+            "pressure_spells": 2,
+            "positive_pcs_pct": 100.0,
+            "avg_pcs_under_pressure": 73.33,
+            "wilson_ci95_low": 34.24,
+            "wilson_ci95_high": 100.0,
+            "wilson_ci95_width": 65.76,
+            "sample_confidence_tier": "Very Low (Provisional)"
+          }
+        ]
+      },
+      "scenario_3_high_quality_low_consistency": {
+        "passed": true,
+        "batting_examples": [
+          {
+            "player_id": 143,
+            "batter_name": "Dinesh Karthik",
+            "pressure_innings": 22,
+            "positive_hpc_pct": 50.0,
+            "avg_hpc_under_pressure": 4.295,
+            "highest_hpc": 40.88,
+            "lowest_hpc": -11.96
+          },
+          {
+            "player_id": 4369,
+            "batter_name": "Shai Hope",
+            "pressure_innings": 8,
+            "positive_hpc_pct": 50.0,
+            "avg_hpc_under_pressure": 3.3025,
+            "highest_hpc": 36.0,
+            "lowest_hpc": -14.0
+          },
+          {
+            "player_id": 8301,
+            "batter_name": "Asif Khan",
+            "pressure_innings": 8,
+            "positive_hpc_pct": 37.5,
+            "avg_hpc_under_pressure": 3.295,
+            "highest_hpc": 31.81,
+            "lowest_hpc": -6.39
+          },
+          {
+            "player_id": 7216,
+            "batter_name": "Prabhsimran Singh",
+            "pressure_innings": 9,
+            "positive_hpc_pct": 44.44,
+            "avg_hpc_under_pressure": 2.9433,
+            "highest_hpc": 26.83,
+            "lowest_hpc": -10.61
+          },
+          {
+            "player_id": 3125,
+            "batter_name": "Nicholas Pooran",
+            "pressure_innings": 30,
+            "positive_hpc_pct": 43.33,
+            "avg_hpc_under_pressure": 2.828,
+            "highest_hpc": 35.49,
+            "lowest_hpc": -13.15
+          }
+        ],
+        "bowling_examples": [
+          {
+            "bowler_id": 403,
+            "bowler_name": "Umesh Yadav",
+            "pressure_spells": 8,
+            "positive_pcs_pct": 50.0,
+            "avg_pcs_under_pressure": 54.46,
+            "highest_pcs_spell": 82.06,
+            "lowest_pcs_spell": 39.38
+          },
+          {
+            "bowler_id": 6676,
+            "bowler_name": "Azmatullah Omarzai",
+            "pressure_spells": 18,
+            "positive_pcs_pct": 50.0,
+            "avg_pcs_under_pressure": 53.2,
+            "highest_pcs_spell": 91.16,
+            "lowest_pcs_spell": 36.95
+          },
+          {
+            "bowler_id": 19312,
+            "bowler_name": "Nuwan Thushara",
+            "pressure_spells": 20,
+            "positive_pcs_pct": 45.0,
+            "avg_pcs_under_pressure": 53.03,
+            "highest_pcs_spell": 90.88,
+            "lowest_pcs_spell": 24.53
+          },
+          {
+            "bowler_id": 2636,
+            "bowler_name": "Adam Zampa",
+            "pressure_spells": 34,
+            "positive_pcs_pct": 50.0,
+            "avg_pcs_under_pressure": 52.82,
+            "highest_pcs_spell": 80.66,
+            "lowest_pcs_spell": 22.74
+          },
+          {
+            "bowler_id": 4639,
+            "bowler_name": "Wellington Masakadza",
+            "pressure_spells": 14,
+            "positive_pcs_pct": 50.0,
+            "avg_pcs_under_pressure": 52.81,
+            "highest_pcs_spell": 71.52,
+            "lowest_pcs_spell": 38.76
+          }
+        ]
+      },
+      "scenario_4_high_consistency_moderate_quality": {
+        "passed": true,
+        "batting_examples": [
+          {
+            "player_id": 4703,
+            "batter_name": "Rishabh Pant",
+            "pressure_innings": 12,
+            "positive_hpc_pct": 66.67,
+            "avg_hpc_under_pressure": 3.8367,
+            "total_hpc_under_pressure": 46.04
+          }
+        ],
+        "bowling_examples": [
+          {
+            "bowler_id": 2984,
+            "bowler_name": "Sikandar Raza",
+            "pressure_spells": 25,
+            "positive_pcs_pct": 72.0,
+            "avg_pcs_under_pressure": 53.88,
+            "total_pressure_contribution_rpe": 85.5022
+          },
+          {
+            "bowler_id": 5837,
+            "bowler_name": "Mahedi Hasan",
+            "pressure_spells": 12,
+            "positive_pcs_pct": 66.67,
+            "avg_pcs_under_pressure": 50.71,
+            "total_pressure_contribution_rpe": 2.7057
+          },
+          {
+            "bowler_id": 4926,
+            "bowler_name": "Shadab Khan",
+            "pressure_spells": 20,
+            "positive_pcs_pct": 65.0,
+            "avg_pcs_under_pressure": 50.2,
+            "total_pressure_contribution_rpe": -1.3757
+          },
+          {
+            "bowler_id": 7690,
+            "bowler_name": "Saim Ayub",
+            "pressure_spells": 11,
+            "positive_pcs_pct": 63.64,
+            "avg_pcs_under_pressure": 54.24,
+            "total_pressure_contribution_rpe": 40.5208
+          },
+          {
+            "bowler_id": 3644,
+            "bowler_name": "Kuldeep Yadav",
+            "pressure_spells": 52,
+            "positive_pcs_pct": 63.46,
+            "avg_pcs_under_pressure": 54.02,
+            "total_pressure_contribution_rpe": 203.987
+          }
+        ]
+      },
+      "scenario_5_negative_pressure_despite_high_raw_stats": {
+        "passed": true,
+        "batting_examples": [
+          {
+            "player_id": 2876,
+            "batter_name": "Axar Patel",
+            "pressure_innings": 54,
+            "total_runs_under_pressure": 974,
+            "total_balls_under_pressure": 715,
+            "positive_hpc_pct": 33.33,
+            "avg_hpc_under_pressure": -1.2226,
+            "total_hpc_under_pressure": -66.02
+          },
+          {
+            "player_id": 3297,
+            "batter_name": "Shimron Hetmyer",
+            "pressure_innings": 40,
+            "total_runs_under_pressure": 764,
+            "total_balls_under_pressure": 530,
+            "positive_hpc_pct": 40.0,
+            "avg_hpc_under_pressure": -0.0885,
+            "total_hpc_under_pressure": -3.54
+          },
+          {
+            "player_id": 152,
+            "batter_name": "Ravindra Jadeja",
+            "pressure_innings": 28,
+            "total_runs_under_pressure": 675,
+            "total_balls_under_pressure": 480,
+            "positive_hpc_pct": 28.57,
+            "avg_hpc_under_pressure": -1.9586,
+            "total_hpc_under_pressure": -54.84
+          },
+          {
+            "player_id": 3330,
+            "batter_name": "Hardik Pandya",
+            "pressure_innings": 29,
+            "total_runs_under_pressure": 663,
+            "total_balls_under_pressure": 520,
+            "positive_hpc_pct": 27.59,
+            "avg_hpc_under_pressure": -3.069,
+            "total_hpc_under_pressure": -89.0
+          },
+          {
+            "player_id": 3605,
+            "batter_name": "Aiden Markram",
+            "pressure_innings": 23,
+            "total_runs_under_pressure": 620,
+            "total_balls_under_pressure": 439,
+            "positive_hpc_pct": 39.13,
+            "avg_hpc_under_pressure": -1.1274,
+            "total_hpc_under_pressure": -25.93
+          }
+        ],
+        "bowling_examples": [
+          {
+            "bowler_id": 2261,
+            "bowler_name": "Harshal Patel",
+            "pressure_spells": 56,
+            "total_wickets_pressure": 69,
+            "economy_under_pressure": 9.61,
+            "positive_pcs_pct": 48.21,
+            "avg_pcs_under_pressure": 49.3,
+            "total_pressure_contribution_rpe": -22.5077
+          },
+          {
+            "bowler_id": 6726,
+            "bowler_name": "Romario Shepherd",
+            "pressure_spells": 55,
+            "total_wickets_pressure": 55,
+            "economy_under_pressure": 10.55,
+            "positive_pcs_pct": 36.36,
+            "avg_pcs_under_pressure": 46.89,
+            "total_pressure_contribution_rpe": -151.5329
+          },
+          {
+            "bowler_id": 3653,
+            "bowler_name": "Avesh Khan",
+            "pressure_spells": 44,
+            "total_wickets_pressure": 50,
+            "economy_under_pressure": 9.95,
+            "positive_pcs_pct": 38.64,
+            "avg_pcs_under_pressure": 47.95,
+            "total_pressure_contribution_rpe": -76.9768
+          },
+          {
+            "bowler_id": 3275,
+            "bowler_name": "Alzarri Joseph",
+            "pressure_spells": 35,
+            "total_wickets_pressure": 41,
+            "economy_under_pressure": 10.18,
+            "positive_pcs_pct": 40.0,
+            "avg_pcs_under_pressure": 47.1,
+            "total_pressure_contribution_rpe": -89.2948
+          },
+          {
+            "bowler_id": 5944,
+            "bowler_name": "Mohammed Siraj",
+            "pressure_spells": 42,
+            "total_wickets_pressure": 39,
+            "economy_under_pressure": 9.75,
+            "positive_pcs_pct": 35.71,
+            "avg_pcs_under_pressure": 48.48,
+            "total_pressure_contribution_rpe": -35.5985
+          }
+        ]
+      },
+      "scenario_6_positive_pcs_wicketless_economical_spells": {
+        "passed": true,
+        "total_wicketless_positive_pressure_spells": 289,
+        "pct_of_all_positive_pressure_spells": 11.3,
+        "examples": [
+          {
+            "match_id": 40723,
+            "match_date": "2025-04-14",
+            "bowler_name": "Noor Ahmad",
+            "team_name": "Chennai Super Kings",
+            "opponent_name": "Lucknow Super Giants",
+            "legal_balls": 24,
+            "bowler_runs": 13,
+            "wickets": 0,
+            "max_over_entry_pti": 65.01657463524128,
+            "pcs_spell": 71.8,
+            "total_sup": 6.559034288775785,
+            "total_dci": 13.303831385350628
+          },
+          {
+            "match_id": 51385,
+            "match_date": "2026-07-19",
+            "bowler_name": "Taskin Ahmed",
+            "team_name": "Bangladesh",
+            "opponent_name": "Zimbabwe",
+            "legal_balls": 24,
+            "bowler_runs": 16,
+            "wickets": 0,
+            "max_over_entry_pti": 48.63625630711547,
+            "pcs_spell": 68.51,
+            "total_sup": 7.074872756496118,
+            "total_dci": 15.894684443391528
+          },
+          {
+            "match_id": 32136,
+            "match_date": "2024-05-12",
+            "bowler_name": "Shakib Al Hasan",
+            "team_name": "Bangladesh",
+            "opponent_name": "Zimbabwe",
+            "legal_balls": 24,
+            "bowler_runs": 9,
+            "wickets": 0,
+            "max_over_entry_pti": 69.53163400444446,
+            "pcs_spell": 68.23,
+            "total_sup": 0.4114394208953504,
+            "total_dci": 18.722733626487933
+          },
+          {
+            "match_id": 37554,
+            "match_date": "2024-10-15",
+            "bowler_name": "Gudakesh Motie",
+            "team_name": "West Indies",
+            "opponent_name": "Sri Lanka",
+            "legal_balls": 24,
+            "bowler_runs": 13,
+            "wickets": 0,
+            "max_over_entry_pti": 74.60702029679511,
+            "pcs_spell": 67.97,
+            "total_sup": 6.234261987677472,
+            "total_dci": 14.005917563415487
+          },
+          {
+            "match_id": 46940,
+            "match_date": "2025-10-27",
+            "bowler_name": "Nasum Ahmed",
+            "team_name": "Bangladesh",
+            "opponent_name": "West Indies",
+            "legal_balls": 24,
+            "bowler_runs": 15,
+            "wickets": 0,
+            "max_over_entry_pti": 45.521180631344556,
+            "pcs_spell": 67.05,
+            "total_sup": 6.010346905973749,
+            "total_dci": 12.319829531723657
+          }
+        ]
+      },
+      "scenario_7_high_avg_pcs_inconsistent_performance": {
+        "passed": true,
+        "examples": [
+          {
+            "bowler_id": 2382,
+            "bowler_name": "Jamie Overton",
+            "pressure_spells": 13,
+            "positive_pcs_pct": 53.85,
+            "avg_pcs_under_pressure": 54.69,
+            "pcs_spell_std": 20.82,
+            "highest_pcs_spell": 85.53,
+            "lowest_pcs_spell": 27.66
+          },
+          {
+            "bowler_id": 8295,
+            "bowler_name": "Matthew Forde",
+            "pressure_spells": 12,
+            "positive_pcs_pct": 50.0,
+            "avg_pcs_under_pressure": 52.25,
+            "pcs_spell_std": 19.94,
+            "highest_pcs_spell": 78.89,
+            "lowest_pcs_spell": 21.02
+          },
+          {
+            "bowler_id": 22920,
+            "bowler_name": "Jacob Duffy",
+            "pressure_spells": 20,
+            "positive_pcs_pct": 55.0,
+            "avg_pcs_under_pressure": 53.95,
+            "pcs_spell_std": 19.18,
+            "highest_pcs_spell": 86.52,
+            "lowest_pcs_spell": 21.88
+          },
+          {
+            "bowler_id": 3323,
+            "bowler_name": "Jimmy Neesham",
+            "pressure_spells": 13,
+            "positive_pcs_pct": 30.77,
+            "avg_pcs_under_pressure": 52.08,
+            "pcs_spell_std": 19.1,
+            "highest_pcs_spell": 87.23,
+            "lowest_pcs_spell": 25.09
+          },
+          {
+            "bowler_id": 6256,
+            "bowler_name": "Varun Chakravarthy",
+            "pressure_spells": 59,
+            "positive_pcs_pct": 54.24,
+            "avg_pcs_under_pressure": 55.24,
+            "pcs_spell_std": 18.34,
+            "highest_pcs_spell": 91.59,
+            "lowest_pcs_spell": 18.23
+          }
+        ]
+      },
+      "scenario_8_early_wicket_breaks_dangerous_partnership_exo2_preservation": {
+        "passed": true,
+        "total_rescued_positive_stand_break_spells": 750,
+        "examples": [
+          {
+            "match_id": 30728,
+            "match_date": "2024-03-15",
+            "bowler_name": "Benjamin White",
+            "opponent_name": "Afghanistan",
+            "legal_balls": 24,
+            "wickets": 4,
+            "stand_breaks_count": 1,
+            "max_over_entry_pti": 40.8,
+            "within_spell_mean_pti": 9.12,
+            "pcs_spell": 98.02,
+            "total_swi": 76.59
+          },
+          {
+            "match_id": 20194,
+            "match_date": "2023-04-09",
+            "bowler_name": "Mayank Markande",
+            "opponent_name": "Punjab Kings",
+            "legal_balls": 24,
+            "wickets": 4,
+            "stand_breaks_count": 1,
+            "max_over_entry_pti": 45.35,
+            "within_spell_mean_pti": 8.49,
+            "pcs_spell": 94.72,
+            "total_swi": 43.54
+          },
+          {
+            "match_id": 20239,
+            "match_date": "2023-05-13",
+            "bowler_name": "Harpreet Brar",
+            "opponent_name": "Delhi Capitals",
+            "legal_balls": 24,
+            "wickets": 4,
+            "stand_breaks_count": 1,
+            "max_over_entry_pti": 136.06,
+            "within_spell_mean_pti": 19.34,
+            "pcs_spell": 94.04,
+            "total_swi": 61.57
+          },
+          {
+            "match_id": 44265,
+            "match_date": "2025-07-20",
+            "bowler_name": "Mustafizur Rahman",
+            "opponent_name": "Pakistan",
+            "legal_balls": 24,
+            "wickets": 2,
+            "stand_breaks_count": 1,
+            "max_over_entry_pti": 39.9,
+            "within_spell_mean_pti": 5.71,
+            "pcs_spell": 94.03,
+            "total_swi": 23.12
+          },
+          {
+            "match_id": 33803,
+            "match_date": "2024-07-06",
+            "bowler_name": "Ravi Bishnoi",
+            "opponent_name": "Zimbabwe",
+            "legal_balls": 24,
+            "wickets": 4,
+            "stand_breaks_count": 1,
+            "max_over_entry_pti": 48.64,
+            "within_spell_mean_pti": 3.48,
+            "pcs_spell": 93.46,
+            "total_swi": 32.78
+          }
+        ]
+      },
+      "scenario_9_multi_wicket_over_under_pressure": {
+        "passed": true,
+        "total_pressure_spells_with_multi_wicket_over": 499,
+        "positive_pcs_pct_in_multi_wicket_over_spells": 84.97,
+        "avg_pcs_in_multi_wicket_over_spells": 65.16,
+        "examples": [
+          {
+            "match_id": 30728,
+            "match_date": "2024-03-15",
+            "bowler_name": "Benjamin White",
+            "opponent_name": "Afghanistan",
+            "legal_balls": 24,
+            "bowler_runs": 20,
+            "wickets": 4,
+            "multi_wicket_overs_in_spell": 1,
+            "max_over_entry_pti": 40.8,
+            "pcs_spell": 98.02,
+            "total_rpe": 86.34
+          },
+          {
+            "match_id": 31251,
+            "match_date": "2024-04-18",
+            "bowler_name": "Jasprit Bumrah",
+            "opponent_name": "Punjab Kings",
+            "legal_balls": 24,
+            "bowler_runs": 21,
+            "wickets": 3,
+            "multi_wicket_overs_in_spell": 1,
+            "max_over_entry_pti": 157.0,
+            "pcs_spell": 96.16,
+            "total_rpe": 71.24
+          },
+          {
+            "match_id": 20239,
+            "match_date": "2023-05-13",
+            "bowler_name": "Harpreet Brar",
+            "opponent_name": "Delhi Capitals",
+            "legal_balls": 24,
+            "bowler_runs": 30,
+            "wickets": 4,
+            "multi_wicket_overs_in_spell": 1,
+            "max_over_entry_pti": 136.06,
+            "pcs_spell": 94.04,
+            "total_rpe": 61.02
+          },
+          {
+            "match_id": 33803,
+            "match_date": "2024-07-06",
+            "bowler_name": "Ravi Bishnoi",
+            "opponent_name": "Zimbabwe",
+            "legal_balls": 24,
+            "bowler_runs": 13,
+            "wickets": 4,
+            "multi_wicket_overs_in_spell": 1,
+            "max_over_entry_pti": 48.64,
+            "pcs_spell": 93.46,
+            "total_rpe": 54.75
+          },
+          {
+            "match_id": 31271,
+            "match_date": "2024-05-05",
+            "bowler_name": "Ravindra Jadeja",
+            "opponent_name": "Punjab Kings",
+            "legal_balls": 24,
+            "bowler_runs": 20,
+            "wickets": 3,
+            "multi_wicket_overs_in_spell": 1,
+            "max_over_entry_pti": 82.71,
+            "pcs_spell": 93.0,
+            "total_rpe": 57.21
+          }
+        ]
+      },
+      "scenario_10_neutral_observations_not_counted_positive": {
+        "passed": true,
+        "batting_neutral_in_pressure_innings": 4,
+        "batting_neutral_in_all_batted_stints": 8,
+        "bowling_neutral_in_pressure_spells": 1,
+        "bowling_neutral_in_all_spells": 9,
+        "any_neutral_counted_positive": false,
+        "batting_neutral_examples": [
+          {
+            "match_id": 31283,
+            "match_date": "2024-05-15",
+            "batter_name": "Ravichandran Ashwin",
+            "runs": 28.0,
+            "balls": 19.0,
+            "mean_p": 42.5,
+            "peak_p": 44.8,
+            "hpc": 0.0,
+            "hpc_outcome": "neutral",
+            "is_positive_hpc": false
+          },
+          {
+            "match_id": 43171,
+            "match_date": "2025-05-21",
+            "batter_name": "Jaker Ali Anik",
+            "runs": 41.0,
+            "balls": 34.0,
+            "mean_p": 67.6,
+            "peak_p": 86.5,
+            "hpc": -0.0,
+            "hpc_outcome": "neutral",
+            "is_positive_hpc": false
+          },
+          {
+            "match_id": 36201,
+            "match_date": "2025-06-10",
+            "batter_name": "Evin Lewis",
+            "runs": 9.0,
+            "balls": 6.0,
+            "mean_p": 47.1,
+            "peak_p": 53.1,
+            "hpc": -0.0,
+            "hpc_outcome": "neutral",
+            "is_positive_hpc": false
+          },
+          {
+            "match_id": 50406,
+            "match_date": "2026-10-11",
+            "batter_name": "Sherfane Rutherford",
+            "runs": 32.0,
+            "balls": 20.0,
+            "mean_p": 75.1,
+            "peak_p": 88.8,
+            "hpc": 0.0,
+            "hpc_outcome": "neutral",
+            "is_positive_hpc": false
+          }
+        ],
+        "bowling_neutral_examples": [
+          {
+            "match_id": 50361,
+            "match_date": "2026-04-28",
+            "bowler_name": "Harpreet Brar",
+            "legal_balls": 24,
+            "bowler_runs": 25,
+            "wickets": 0,
+            "max_over_entry_pti": 40.28810312729465,
+            "pcs_spell": 50.0,
+            "pcs_outcome": "neutral",
+            "is_positive_pcs": false
+          }
+        ]
+      }
+    }
+  }
+}

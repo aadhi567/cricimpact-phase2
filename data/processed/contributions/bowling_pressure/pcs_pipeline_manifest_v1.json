@@ -1,0 +1,256 @@
+{
+  "pipeline_name": "CricImpact_Phase2_BPCM_PCS",
+  "stage": "B7.5",
+  "version": "1.0.0",
+  "created_at_utc": "2026-11-17T08:07:03Z",
+  "input_records": {
+    "total_deliveries": 190575,
+    "total_spells": 9482,
+    "total_seasons": 1587,
+    "total_career_bowlers": 638
+  },
+  "partitions": {
+    "train_2022_2024": {
+      "deliveries": 110778,
+      "pcs_mean": 50.18569905576919,
+      "pcs_std": 3.102568703969759,
+      "rpe_mean": 0.16587513095762904,
+      "rpe_std": 2.7153114875209154
+    },
+    "val_2025": {
+      "deliveries": 44589,
+      "pcs_mean": 50.19154769113458,
+      "pcs_std": 3.2190776149510745,
+      "rpe_mean": 0.1709747441330484,
+      "rpe_std": 2.8151967730510967
+    },
+    "test_2026_holdout": {
+      "deliveries": 31056,
+      "pcs_mean": 50.07234672849047,
+      "pcs_std": 3.2425347027218416,
+      "rpe_mean": 0.06896800488364081,
+      "rpe_std": 2.831836117132823
+    }
+  },
+  "distributions": {
+    "delivery_rpe": {
+      "count": 190575,
+      "mean": 0.151,
+      "std": 2.753,
+      "min": -11.278,
+      "q25": 0.0,
+      "median": 0.12,
+      "q75": 1.071,
+      "max": 33.388,
+      "iqr": 1.071
+    },
+    "delivery_pcs": {
+      "count": 190575,
+      "mean": 50.169,
+      "std": 3.148,
+      "min": 37.52,
+      "q25": 50.0,
+      "median": 50.15,
+      "q75": 51.26,
+      "max": 81.9,
+      "iqr": 1.26
+    },
+    "spell_rpe": {
+      "count": 9482,
+      "mean": 3.038,
+      "std": 14.614,
+      "min": -46.86,
+      "q25": -6.45,
+      "median": 1.155,
+      "q75": 10.944,
+      "max": 86.339,
+      "iqr": 17.395
+    },
+    "spell_pcs": {
+      "count": 9482,
+      "mean": 52.956,
+      "std": 14.904,
+      "min": 9.31,
+      "q25": 42.572,
+      "median": 51.35,
+      "q75": 62.56,
+      "max": 98.02,
+      "iqr": 19.988
+    },
+    "season_pcs_raw": {
+      "count": 1587,
+      "mean": 52.45,
+      "std": 9.236,
+      "min": 12.08,
+      "q25": 46.815,
+      "median": 52.38,
+      "q75": 57.87,
+      "max": 96.67,
+      "iqr": 11.055
+    },
+    "season_pcs_shrunk": {
+      "count": 1587,
+      "mean": 51.893,
+      "std": 4.708,
+      "min": 37.36,
+      "q25": 48.71,
+      "median": 51.24,
+      "q75": 54.91,
+      "max": 70.18,
+      "iqr": 6.2
+    },
+    "career_pcs_raw": {
+      "count": 638,
+      "mean": 52.696,
+      "std": 7.979,
+      "min": 29.88,
+      "q25": 48.59,
+      "median": 52.935,
+      "q75": 56.695,
+      "max": 86.63,
+      "iqr": 8.105
+    },
+    "career_pcs_shrunk": {
+      "count": 638,
+      "mean": 52.22,
+      "std": 4.238,
+      "min": 41.38,
+      "q25": 49.252,
+      "median": 51.865,
+      "q75": 54.918,
+      "max": 68.32,
+      "iqr": 5.665
+    }
+  },
+  "correlations": {
+    "delivery_level": {
+      "rpe": {
+        "rpe": 1.0,
+        "pcs_delivery": 0.9988435849866085,
+        "bcs": 0.9749069564759753,
+        "bwpa": 0.05483306712133541,
+        "erp": 0.6977587088744142,
+        "WQM": -0.06698804000856932
+      },
+      "pcs_delivery": {
+        "rpe": 0.9988435849866085,
+        "pcs_delivery": 1.0,
+        "bcs": 0.9721662451953953,
+        "bwpa": 0.05739103316011256,
+        "erp": 0.7115621637944665,
+        "WQM": -0.0685510081326265
+      },
+      "bcs": {
+        "rpe": 0.9749069564759753,
+        "pcs_delivery": 0.9721662451953953,
+        "bcs": 1.0,
+        "bwpa": 0.04984414670804105,
+        "erp": 0.6656445983610428,
+        "WQM": -0.03970563988426229
+      },
+      "bwpa": {
+        "rpe": 0.05483306712133541,
+        "pcs_delivery": 0.05739103316011256,
+        "bcs": 0.04984414670804105,
+        "bwpa": 1.0,
+        "erp": 0.07995750462720799,
+        "WQM": 3.574099037865431e-05
+      },
+      "erp": {
+        "rpe": 0.6977587088744142,
+        "pcs_delivery": 0.7115621637944665,
+        "bcs": 0.6656445983610428,
+        "bwpa": 0.07995750462720799,
+        "erp": 1.0,
+        "WQM": -0.08770599878371475
+      },
+      "WQM": {
+        "rpe": -0.06698804000856932,
+        "pcs_delivery": -0.0685510081326265,
+        "bcs": -0.03970563988426229,
+        "bwpa": 3.574099037865431e-05,
+        "erp": -0.08770599878371475,
+        "WQM": 1.0
+      }
+    },
+    "spell_level": {
+      "total_rpe": {
+        "total_rpe": 1.0,
+        "pcs_spell": 0.9907789449820669,
+        "total_bcs": 0.9595534125125659,
+        "total_bwpa": 0.2879067062347656,
+        "total_erp": 0.719816490663955,
+        "mean_wqm": 0.16251252612942924
+      },
+      "pcs_spell": {
+        "total_rpe": 0.9907789449820669,
+        "pcs_spell": 1.0,
+        "total_bcs": 0.9482619401377658,
+        "total_bwpa": 0.28660327761310794,
+        "total_erp": 0.7406249086347289,
+        "mean_wqm": 0.18082042835537798
+      },
+      "total_bcs": {
+        "total_rpe": 0.9595534125125659,
+        "pcs_spell": 0.9482619401377658,
+        "total_bcs": 1.0,
+        "total_bwpa": 0.3051208868370015,
+        "total_erp": 0.7223782029733586,
+        "mean_wqm": 0.21890407997198683
+      },
+      "total_bwpa": {
+        "total_rpe": 0.2879067062347656,
+        "pcs_spell": 0.28660327761310794,
+        "total_bcs": 0.3051208868370015,
+        "total_bwpa": 1.0,
+        "total_erp": 0.2474502750695012,
+        "mean_wqm": 0.03148138454532838
+      },
+      "total_erp": {
+        "total_rpe": 0.719816490663955,
+        "pcs_spell": 0.7406249086347289,
+        "total_bcs": 0.7223782029733586,
+        "total_bwpa": 0.2474502750695012,
+        "total_erp": 1.0,
+        "mean_wqm": 0.01298505056414423
+      },
+      "mean_wqm": {
+        "total_rpe": 0.16251252612942924,
+        "pcs_spell": 0.18082042835537798,
+        "total_bcs": 0.21890407997198683,
+        "total_bwpa": 0.03148138454532838,
+        "total_erp": 0.01298505056414423,
+        "mean_wqm": 1.0
+      }
+    },
+    "vif_pcs_vs_bcs_bwpa": 9.9215
+  },
+  "artifacts": {
+    "pcs_delivery_contributions": {
+      "path": "data/processed/contributions/bowling_pressure/pcs_delivery_contributions_v1.pkl.gz",
+      "sha256": "eaf50fcaa8eb232710d6473a3552ffee9a1012e3e3f1ef71f0059fbe7e37b488",
+      "records": 190575
+    },
+    "pcs_match_spells": {
+      "path": "data/processed/contributions/bowling_pressure/pcs_match_spells_v1.pkl.gz",
+      "sha256": "0d5288a62ef7695fc1fffff65e63a49681ba23ddd649da75af409c918dfbb533",
+      "records": 9482
+    },
+    "pcs_season_summary": {
+      "path": "data/processed/contributions/bowling_pressure/pcs_season_summary_v1.pkl.gz",
+      "sha256": "a13cd24ddaf5cedd0dc02897e19ce1ad8fab16ee9d44d997b710f8e190a1f904",
+      "records": 1587
+    },
+    "pcs_career_summary": {
+      "path": "data/processed/contributions/bowling_pressure/pcs_career_summary_v1.pkl.gz",
+      "sha256": "59176ce7ee19e7f7af79ddbb86fc9957576d88696b4ec7e4cea2c3b59372511c",
+      "records": 638
+    },
+    "pcs_validation_metrics": {
+      "path": "data/processed/contributions/bowling_pressure/pcs_validation_metrics_v1.json",
+      "sha256": "8bdea6151b26845557b6e801e814fd2177fe117d34759236a8677670b21b2fde",
+      "scenarios_passed": "20/20"
+    }
+  },
+  "validation_testbench_status": "PASS"
+}

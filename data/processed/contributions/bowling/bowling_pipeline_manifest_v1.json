@@ -1,0 +1,39 @@
+{
+  "pipeline_version": "v1.0",
+  "stage": "Stage B4",
+  "completed_at": "2026-11-16T13:49:10Z",
+  "elapsed_seconds": 13.92,
+  "dataset_summary": {
+    "matches": 798,
+    "deliveries": 190575,
+    "bowler_credited_wickets": 9662,
+    "total_wickets_in_corpus": 10237,
+    "match_spells": 9482,
+    "career_bowlers": 638,
+    "season_bowler_records": 1587
+  },
+  "metrics_summary": {
+    "total_bcs_mean": 7.68,
+    "total_bcs_std": 15.99,
+    "total_erp_mean": -1.09,
+    "total_bwpa_mean": 0.033,
+    "mean_leverage": 1.0138,
+    "mean_wqm_on_wickets": 1.2904
+  },
+  "safeguards_verified": {
+    "leverage_bounds_0_5_to_2_0": true,
+    "wqm_bounds_0_4_to_2_5": true,
+    "vwkt_non_negative": true,
+    "non_bowler_extras_zero_erp": true,
+    "non_bowler_extras_zero_bwpa": true,
+    "run_outs_zero_vwkt": true,
+    "run_outs_zero_bwpa": true,
+    "bcs_bwpa_strict_isolation": true
+  },
+  "artifacts_generated": [
+    "data\\processed\\contributions\\bowling\\bowling_delivery_contributions_v1.pkl.gz",
+    "data\\processed\\contributions\\bowling\\bowling_match_spells_v1.pkl.gz",
+    "data\\processed\\contributions\\bowling\\bowling_career_summary_v1.pkl.gz",
+    "data\\processed\\contributions\\bowling\\bowling_season_summary_v1.pkl.gz"
+  ]
+}

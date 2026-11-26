@@ -33,6 +33,26 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Datasets & generated trajectory data excluded for frontend-only GitHub publish (Option B — handled separately for Render)
-data/
-docs/worm_graph/
+# Datasets: ignore everything under data/ except the 24 mandatory backend runtime files
+data/*
+!data/raw/
+data/raw/*
+!data/raw/competition_team_player_mapping.csv
+!data/raw/competitions.csv
+!data/raw/matches.csv
+!data/processed/
+data/processed/*
+!data/processed/contributions/
+data/processed/contributions/*
+!data/processed/contributions/bowling/
+!data/processed/contributions/bowling_pressure/
+!data/processed/contributions/pressure_reliability/
+
+# Batting HPP / worm_graph: exclude standalone HTMLs, keep only the 3 root JSONs & 798 trajectory JSONs
+docs/worm_graph/*
+!docs/worm_graph/hpp_leaderboards.json
+!docs/worm_graph/hpp_match_data.json
+!docs/worm_graph/match_index.json
+!docs/worm_graph/trajectories/
+docs/worm_graph/trajectories/*
+!docs/worm_graph/trajectories/*.json
