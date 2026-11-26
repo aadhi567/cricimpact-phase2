@@ -3,6 +3,7 @@
 
 pandas>=2.2.3,<3.0.0
 numpy>=2.1.0,<3.0.0
+pyarrow>=20.0.0,<28.0.0
 scikit-learn>=1.5.2,<2.0.0
 matplotlib>=3.9.2,<4.0.0
 seaborn>=0.13.2,<0.14.0

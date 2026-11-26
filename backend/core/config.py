@@ -37,6 +37,7 @@ class Settings(BaseModel):
     SEASON_FILE: Path = PROCESSED_BOWLING_DIR / "bowling_season_summary_v1.pkl.gz"
     SPELLS_FILE: Path = PROCESSED_BOWLING_DIR / "bowling_match_spells_v1.pkl.gz"
     DELIVERIES_FILE: Path = PROCESSED_BOWLING_DIR / "bowling_delivery_contributions_v1.pkl.gz"
+    DELIVERIES_PARQUET_FILE: Path = PROCESSED_BOWLING_DIR / "bowling_delivery_contributions_slim_v1.parquet"
     PLAYER_MAPPING_FILE: Path = RAW_DIR / "competition_team_player_mapping.csv"
 
     # PCS Production Files
@@ -46,6 +47,7 @@ class Settings(BaseModel):
     PCS_SEASON_FILE: Path = PROCESSED_PCS_DIR / "pcs_season_summary_v1.pkl.gz"
     PCS_SPELLS_FILE: Path = PROCESSED_PCS_DIR / "pcs_match_spells_v1.pkl.gz"
     PCS_DELIVERIES_FILE: Path = PROCESSED_PCS_DIR / "pcs_delivery_contributions_v1.pkl.gz"
+    PCS_DELIVERIES_PARQUET_FILE: Path = PROCESSED_PCS_DIR / "pcs_delivery_contributions_slim_v1.parquet"
     PCS_PREFIX: str = "/api/pcs"
 
     # Batting HPP Validated Production Artifacts (Read-Only)
@@ -54,6 +56,7 @@ class Settings(BaseModel):
     BATTING_MATCH_DATA_FILE: Path = WORM_GRAPH_DIR / "hpp_match_data.json"
     BATTING_MATCH_INDEX_FILE: Path = WORM_GRAPH_DIR / "match_index.json"
     BATTING_TRAJECTORIES_DIR: Path = WORM_GRAPH_DIR / "trajectories"
+    BATTING_MATCH_TEAMS_META_FILE: Path = WORM_GRAPH_DIR / "match_teams_meta.json"
     BATTING_PREFIX: str = "/api/batting"
 
     # PRI-2 Pressure Reliability Index Production Artifacts (Read-Only)

@@ -1,13 +1,18 @@
 """High-performance in-memory data service for Stage B4 Bowling Contribution Model outputs."""
 
+import gc
 import json
 import math
+from collections import OrderedDict
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple, Any
 import numpy as np
 import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 from backend.core.config import settings
+from backend.services.reference_data import ReferenceDataCache
 from backend.schemas.bowling import (
     BCSDistribution,
     BowlerComparisonItem,
@@ -77,6 +82,9 @@ class BowlingDataService:
         self.season_df: pd.DataFrame = pd.DataFrame()
         self.spells_df: pd.DataFrame = pd.DataFrame()
         self.deliv_df: pd.DataFrame = pd.DataFrame()
+        self.total_deliveries_count: int = 0
+        self._uses_parquet: bool = False
+        self._spell_deliv_cache: "OrderedDict[str, SpellDeliveriesResponse]" = OrderedDict()
         
         # Name lookup maps
         self.player_names: Dict[int, str] = {}
@@ -125,11 +133,37 @@ class BowlingDataService:
         with open(settings.MANIFEST_FILE, "r", encoding="utf-8") as f:
             self.manifest = json.load(f)
 
-        # 2. Load primary datasets
+        # 2. Load primary datasets (use slim Parquet transiently for phase aggregation to minimize RSS)
         self.career_df = pd.read_pickle(settings.CAREER_FILE)
         self.season_df = pd.read_pickle(settings.SEASON_FILE)
         self.spells_df = pd.read_pickle(settings.SPELLS_FILE)
-        self.deliv_df = pd.read_pickle(settings.DELIVERIES_FILE)
+
+        phase_agg_cols = [
+            "match_id", "innings", "bowler_id", "innings_phase",
+            "is_legal_delivery", "bowler_runs", "is_bowler_wkt", "dot_ball",
+            "is_boundary_four", "is_boundary_six", "erp", "bcs", "bwpa", "leverage",
+        ]
+        if settings.DELIVERIES_PARQUET_FILE.exists():
+            self._uses_parquet = True
+            self.total_deliveries_count = int(pq.read_metadata(settings.DELIVERIES_PARQUET_FILE).num_rows)
+            if self.total_deliveries_count != settings.EXPECTED_DELIVERIES:
+                raise ValueError(f"Deliveries count {self.total_deliveries_count} != {settings.EXPECTED_DELIVERIES}")
+            self.deliv_df = pd.read_parquet(
+                settings.DELIVERIES_PARQUET_FILE,
+                columns=phase_agg_cols,
+                engine="pyarrow",
+            )
+        else:
+            self._uses_parquet = False
+            self.deliv_df = pd.read_pickle(settings.DELIVERIES_FILE)
+            self.total_deliveries_count = len(self.deliv_df)
+            if self.total_deliveries_count != settings.EXPECTED_DELIVERIES:
+                raise ValueError(f"Deliveries count {self.total_deliveries_count} != {settings.EXPECTED_DELIVERIES}")
+
+        # Optimize repeated low-cardinality string columns as categoricals
+        for cat_col in ("innings_phase", "extras_type", "dismissal_type_canonical"):
+            if cat_col in self.deliv_df.columns:
+                self.deliv_df[cat_col] = self.deliv_df[cat_col].astype("category")
 
         # Verify dataset row counts against expected production constants
         if len(self.career_df) != settings.EXPECTED_CAREER_BOWLERS:
@@ -138,32 +172,19 @@ class BowlingDataService:
             raise ValueError(f"Season count {len(self.season_df)} != {settings.EXPECTED_SEASON_RECORDS}")
         if len(self.spells_df) != settings.EXPECTED_SPELLS:
             raise ValueError(f"Spells count {len(self.spells_df)} != {settings.EXPECTED_SPELLS}")
-        if len(self.deliv_df) != settings.EXPECTED_DELIVERIES:
-            raise ValueError(f"Deliveries count {len(self.deliv_df)} != {settings.EXPECTED_DELIVERIES}")
 
-        # 3. Load name mappings & Authoritative Nationality
-        if settings.PLAYER_MAPPING_FILE.exists():
-            mapping_df = pd.read_csv(settings.PLAYER_MAPPING_FILE)
-            self.player_names = dict(zip(mapping_df["player_id"].astype(int), mapping_df["player_name"]))
-            self.team_names = dict(zip(mapping_df["team_id"].astype(int), mapping_df["team_name"]))
+        # 3. Share name mappings, nationality & authoritative competitions/matches metadata
+        ref = ReferenceDataCache.get_instance().ensure_loaded()
+        self.player_names = dict(ref.player_names)
+        self.team_names = dict(ref.team_names)
+        self.pakistan_player_ids = ref.bowling_pakistan_ids
+        self.competitions_df = ref.competitions_df
+        self.matches_df = ref.matches_df
+        self.match_to_comp = ref.match_to_comp
+        if not self.matches_df.empty and "comp_id" not in self.spells_df.columns:
+            self.spells_df["comp_id"] = self.spells_df["match_id"].map(self.match_to_comp)
 
-            # Authoritatively identify players with Pakistan nationality
-            # Normalized comparison against verified country representations (Pakistan, Pakistan A, PAK)
-            pak_mask = mapping_df["team_name"].astype(str).str.strip().str.upper().isin(["PAKISTAN", "PAKISTAN A", "PAK"])
-            self.pakistan_player_ids = set(mapping_df.loc[pak_mask, "player_id"].dropna().astype(int).unique())
-
-        # Load authoritative competitions and matches metadata
-        comp_path = settings.RAW_DIR / "competitions.csv"
-        matches_path = settings.RAW_DIR / "matches.csv"
-        if comp_path.exists():
-            self.competitions_df = pd.read_csv(comp_path)
-        if matches_path.exists():
-            self.matches_df = pd.read_csv(matches_path)
-            self.match_to_comp = dict(zip(self.matches_df["match_id"].astype(int), self.matches_df["comp_id"].astype(int)))
-            if "comp_id" not in self.spells_df.columns:
-                self.spells_df["comp_id"] = self.spells_df["match_id"].map(self.match_to_comp)
-
-        # 4. Construct canonical spell_id in spells and deliveries
+        # 4. Construct canonical spell_id on spells (9,482 rows) without storing 190k strings on deliv_df
         # Spell ID convention: "{match_id}_{innings}_{bowler_id}"
         self.spells_df["spell_id"] = (
             self.spells_df["match_id"].astype(str)
@@ -172,19 +193,23 @@ class BowlingDataService:
             + "_"
             + self.spells_df["bowler_id"].astype(str)
         )
-        self.deliv_df["spell_id"] = (
-            self.deliv_df["match_id"].astype(str)
-            + "_"
-            + self.deliv_df["innings"].astype(str)
-            + "_"
-            + self.deliv_df["bowler_id"].astype(str)
-        )
 
-        # 5. Build delivery group index for O(1) spell deliveries lookup
-        self.deliv_indices_by_spell = self.deliv_df.groupby("spell_id").indices
+        # 5. Build delivery index only when falling back to in-memory pickle; Parquet filters on demand
+        if not self._uses_parquet:
+            raw_groups = self.deliv_df.groupby(["match_id", "innings", "bowler_id"], sort=False).indices
+            self.deliv_indices_by_spell = {
+                f"{int(mid)}_{int(inn)}_{int(bid)}": idx
+                for (mid, inn, bid), idx in raw_groups.items()
+            }
 
         # 6. Precompute phase aggregations
         self._build_phase_aggregations()
+
+        # Release transient deliveries DataFrame immediately when backed by slim Parquet
+        if self._uses_parquet:
+            self.deliv_df = pd.DataFrame()
+            gc.collect()
+            pa.default_memory_pool().release_unused()
 
         # 7. Build in-memory dictionaries
         self._build_lookup_indexes()
@@ -201,7 +226,7 @@ class BowlingDataService:
     def _build_phase_aggregations(self) -> None:
         """Pre-aggregate deliveries by phase for corpus, per-bowler, and per-spell."""
         # 1. Corpus-level phase summary
-        corpus_agg = self.deliv_df.groupby("innings_phase").agg(
+        corpus_agg = self.deliv_df.groupby("innings_phase", observed=True).agg(
             legal_balls=("is_legal_delivery", "sum"),
             runs=("bowler_runs", "sum"),
             wickets=("is_bowler_wkt", "sum"),
@@ -229,7 +254,7 @@ class BowlingDataService:
 
             self.corpus_phase_summary.append(
                 PhaseBreakdownItem(
-                    phase=row["innings_phase"],
+                    phase=str(row["innings_phase"]),
                     legal_balls=balls,
                     overs=overs_dec,
                     runs=runs,
@@ -246,7 +271,7 @@ class BowlingDataService:
             )
 
         # 2. Per-bowler phase breakdown
-        self.bowler_phase_df = self.deliv_df.groupby(["bowler_id", "innings_phase"]).agg(
+        self.bowler_phase_df = self.deliv_df.groupby(["bowler_id", "innings_phase"], observed=True).agg(
             legal_balls=("is_legal_delivery", "sum"),
             runs=("bowler_runs", "sum"),
             wickets=("is_bowler_wkt", "sum"),
@@ -258,10 +283,13 @@ class BowlingDataService:
             total_bwpa=("bwpa", "sum"),
             mean_leverage=("leverage", "mean"),
         ).reset_index()
+        self.bowler_phase_df["innings_phase"] = self.bowler_phase_df["innings_phase"].astype(str)
         self.bowler_phase_df["boundaries"] = self.bowler_phase_df["fours"] + self.bowler_phase_df["sixes"]
 
-        # 3. Per-spell phase breakdown
-        self.spell_phase_df = self.deliv_df.groupby(["spell_id", "innings_phase"]).agg(
+        # 3. Per-spell phase breakdown (group via integer tuple keys without 190k spell_id col)
+        self.spell_phase_df = self.deliv_df.groupby(
+            ["match_id", "innings", "bowler_id", "innings_phase"], observed=True
+        ).agg(
             legal_balls=("is_legal_delivery", "sum"),
             runs=("bowler_runs", "sum"),
             wickets=("is_bowler_wkt", "sum"),
@@ -273,6 +301,14 @@ class BowlingDataService:
             total_bwpa=("bwpa", "sum"),
             mean_leverage=("leverage", "mean"),
         ).reset_index()
+        self.spell_phase_df["spell_id"] = (
+            self.spell_phase_df["match_id"].astype(str)
+            + "_"
+            + self.spell_phase_df["innings"].astype(str)
+            + "_"
+            + self.spell_phase_df["bowler_id"].astype(str)
+        )
+        self.spell_phase_df["innings_phase"] = self.spell_phase_df["innings_phase"].astype(str)
         self.spell_phase_df["boundaries"] = self.spell_phase_df["fours"] + self.spell_phase_df["sixes"]
 
     def _build_lookup_indexes(self) -> None:
@@ -301,7 +337,7 @@ class BowlingDataService:
         """Precompute dashboard metrics."""
         total_matches = int(self.spells_df["match_id"].nunique())
         total_spells = len(self.spells_df)
-        total_deliveries = len(self.deliv_df)
+        total_deliveries = self.total_deliveries_count or len(self.deliv_df)
         legal_balls = int(self.career_df["legal_balls"].sum())
         total_wickets = int(self.career_df["wickets"].sum())
         total_bowler_runs = int(self.career_df["bowler_runs"].sum())
@@ -511,13 +547,40 @@ class BowlingDataService:
             return pd.DataFrame()
 
         if phase:
+            target_match_ids = [int(m) for m in spells["match_id"].unique()]
             target_spell_ids = set(spells["spell_id"].unique())
-            phase_delivs = self.deliv_df[
-                (self.deliv_df["spell_id"].isin(target_spell_ids)) &
-                (self.deliv_df["innings_phase"].str.lower() == phase.lower().strip())
+            phase_lower = phase.lower().strip()
+            phase_cols = [
+                "match_id", "innings", "bowler_id", "innings_phase",
+                "is_legal_delivery", "bowler_runs", "is_bowler_wkt", "dot_ball",
+                "is_boundary_four", "is_boundary_six", "erp", "bcs", "bwpa", "leverage",
             ]
+            if self._uses_parquet and settings.DELIVERIES_PARQUET_FILE.exists():
+                cand_match = pd.read_parquet(
+                    settings.DELIVERIES_PARQUET_FILE,
+                    columns=phase_cols,
+                    filters=[("match_id", "in", target_match_ids)],
+                    engine="pyarrow",
+                )
+                cand = cand_match[cand_match["innings_phase"].astype(str).str.lower() == phase_lower]
+            else:
+                cand = self.deliv_df[
+                    (self.deliv_df["match_id"].isin(target_match_ids)) &
+                    (self.deliv_df["innings_phase"].astype(str).str.lower() == phase_lower)
+                ]
+            if cand.empty:
+                return pd.DataFrame()
+            cand_spell_ids = (
+                cand["match_id"].astype(str)
+                + "_"
+                + cand["innings"].astype(str)
+                + "_"
+                + cand["bowler_id"].astype(str)
+            )
+            phase_delivs = cand[cand_spell_ids.isin(target_spell_ids)].copy()
             if phase_delivs.empty:
                 return pd.DataFrame()
+            phase_delivs["spell_id"] = cand_spell_ids.loc[phase_delivs.index]
 
             agg = phase_delivs.groupby("bowler_id", as_index=False).agg(
                 matches=("match_id", "nunique"),
@@ -1141,15 +1204,31 @@ class BowlingDataService:
         if not self.is_initialized:
             self.initialize()
 
+        if spell_id in self._spell_deliv_cache:
+            self._spell_deliv_cache.move_to_end(spell_id)
+            return self._spell_deliv_cache[spell_id]
+
         spell_row = self.spells_by_id.get(spell_id)
         if not spell_row:
             return None
 
-        indices = self.deliv_indices_by_spell.get(spell_id)
-        if indices is None or len(indices) == 0:
-            return None
+        if self._uses_parquet and settings.DELIVERIES_PARQUET_FILE.exists():
+            m_id = int(spell_row["match_id"])
+            inn = int(spell_row["innings"])
+            b_id = int(spell_row["bowler_id"])
+            spell_delivs = pd.read_parquet(
+                settings.DELIVERIES_PARQUET_FILE,
+                filters=[("match_id", "==", m_id), ("innings", "==", inn), ("bowler_id", "==", b_id)],
+                engine="pyarrow",
+            )
+            if spell_delivs.empty:
+                return None
+        else:
+            indices = self.deliv_indices_by_spell.get(spell_id)
+            if indices is None or len(indices) == 0:
+                return None
+            spell_delivs = self.deliv_df.iloc[indices].copy()
 
-        spell_delivs = self.deliv_df.iloc[indices].copy()
         # Sort deliveries in chronological order within innings
         spell_delivs = spell_delivs.sort_values(by=["innings_ball_num", "over_ball_num"])
 
@@ -1207,7 +1286,7 @@ class BowlingDataService:
                 )
             )
 
-        return SpellDeliveriesResponse(
+        resp = SpellDeliveriesResponse(
             status="success",
             spell_id=spell_id,
             match_id=int(spell_row["match_id"]),
@@ -1219,3 +1298,7 @@ class BowlingDataService:
             deliveries_count=len(delivery_items),
             deliveries=delivery_items,
         )
+        self._spell_deliv_cache[spell_id] = resp
+        if len(self._spell_deliv_cache) > 16:
+            self._spell_deliv_cache.popitem(last=False)
+        return resp

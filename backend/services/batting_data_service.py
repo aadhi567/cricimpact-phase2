@@ -7,7 +7,7 @@ without modifying any underlying HPP, HPC, RAE, expected runs, pressure, or DNB 
 
 import json
 import math
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -26,18 +26,21 @@ class BattingDataService:
     """Singleton read-only service serving validated Batting HPP/HPC analytics."""
 
     _instance: Optional["BattingDataService"] = None
+    MAX_TRAJECTORY_CACHE: int = 16
 
     def __init__(self) -> None:
         self.is_initialized: bool = False
         self.leaderboards_raw: Dict[str, Any] = {}
         self.match_index_list: List[Dict[str, Any]] = []
         self.match_index_map: Dict[str, Dict[str, Any]] = {}
-        self.match_stints_raw: Dict[str, List[Dict[str, Any]]] = {}
         self.match_teams_map: Dict[str, Tuple[str, str, str, str]] = {}
-        self.trajectory_cache: Dict[str, Dict[str, Any]] = {}
+        self.trajectory_cache: "OrderedDict[str, Dict[str, Any]]" = OrderedDict()
 
         # Indexed stints repository
         self.all_stints: List[Dict[str, Any]] = []
+        self.match_stints_by_id: Dict[str, List[Dict[str, Any]]] = {}
+        self.top_batter_by_match: Dict[str, Tuple[Optional[str], Optional[float], Optional[int]]] = {}
+        self.matches_evaluated_count: int = 0
         self.player_stints_map: Dict[str, List[Dict[str, Any]]] = {}
         self.player_id_map: Dict[str, int] = {}
         self.id_to_player_name: Dict[int, str] = {}
@@ -83,40 +86,55 @@ class BattingDataService:
             self.match_index_list = json.load(f)
         self.match_index_map = {str(m["id"]): m for m in self.match_index_list}
 
-        # 3. Load hpp_match_data.json
+        # 3. Load hpp_match_data.json transiently to build indexed stints
         with open(settings.BATTING_MATCH_DATA_FILE, "r", encoding="utf-8") as f:
-            self.match_stints_raw = json.load(f)
+            match_stints_raw: Dict[str, List[Dict[str, Any]]] = json.load(f)
+        self.matches_evaluated_count = len(match_stints_raw)
 
-        # 4. Extract authoritative team_a (inn 1) / team_b (inn 2) from trajectory files
-        traj_dir = settings.BATTING_TRAJECTORIES_DIR
+        # 4. Extract authoritative team_a (inn 1) / team_b (inn 2) from compact metadata file if present,
+        # falling back to scanning trajectory JSON files only if metadata is unavailable
         teams_set: Set[str] = set()
-        if traj_dir.exists():
-            for mid in self.match_stints_raw.keys():
-                t_path = traj_dir / f"{mid}.json"
-                if t_path.exists():
-                    try:
-                        with open(t_path, "r", encoding="utf-8") as tf:
-                            tdata = json.load(tf)
-                        ta = tdata.get("team_a_name") or ""
-                        tb = tdata.get("team_b_name") or ""
-                        ca = tdata.get("team_a_color") or "#EC4899"
-                        cb = tdata.get("team_b_color") or "#3B82F6"
-                        self.match_teams_map[str(mid)] = (ta, tb, ca, cb)
-                        if ta:
-                            teams_set.add(ta)
-                        if tb:
-                            teams_set.add(tb)
-                    except Exception:
-                        pass
+        if settings.BATTING_MATCH_TEAMS_META_FILE.exists():
+            with open(settings.BATTING_MATCH_TEAMS_META_FILE, "r", encoding="utf-8") as mf:
+                meta_teams = json.load(mf)
+            for mid, vals in meta_teams.items():
+                ta, tb, ca, cb = vals[0], vals[1], vals[2], vals[3]
+                self.match_teams_map[str(mid)] = (ta, tb, ca, cb)
+                if ta:
+                    teams_set.add(ta)
+                if tb:
+                    teams_set.add(tb)
+        else:
+            traj_dir = settings.BATTING_TRAJECTORIES_DIR
+            if traj_dir.exists():
+                for mid in match_stints_raw.keys():
+                    t_path = traj_dir / f"{mid}.json"
+                    if t_path.exists():
+                        try:
+                            with open(t_path, "r", encoding="utf-8") as tf:
+                                tdata = json.load(tf)
+                            ta = tdata.get("team_a_name") or ""
+                            tb = tdata.get("team_b_name") or ""
+                            ca = tdata.get("team_a_color") or "#EC4899"
+                            cb = tdata.get("team_b_color") or "#3B82F6"
+                            self.match_teams_map[str(mid)] = (ta, tb, ca, cb)
+                            if ta:
+                                teams_set.add(ta)
+                            if tb:
+                                teams_set.add(tb)
+                        except Exception:
+                            pass
 
         # 5. Build enriched read-only stints repository (preserving exact HPP/HPC/RAE/DNB fields)
         seasons_set: Set[str] = set()
         comp_cat_set: Set[str] = set()
         comp_counts: Dict[str, Dict[str, Any]] = {}
         player_stints: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        match_stints_by_id: Dict[str, List[Dict[str, Any]]] = {}
+        top_batter_by_match: Dict[str, Tuple[Optional[str], Optional[float], Optional[int]]] = {}
         all_stints: List[Dict[str, Any]] = []
 
-        for mid, stints in self.match_stints_raw.items():
+        for mid, stints in match_stints_raw.items():
             mid_str = str(mid)
             meta = self.match_index_map.get(mid_str, {})
             match_date = meta.get("date") or ""
@@ -147,6 +165,15 @@ class BattingDataService:
                 if match_year:
                     comp_counts[comp_name]["seasons"].add(match_year)
                 comp_counts[comp_name]["matches"].add(mid_str)
+
+            batted_raw = [s for s in stints if not s.get("is_dnb")]
+            top_b = max(batted_raw, key=lambda x: x.get("hpc") if x.get("hpc") is not None else -1e9) if batted_raw else None
+            top_batter_by_match[mid_str] = (
+                (top_b["name"], _r(top_b["hpc"], 2) if top_b.get("hpc") is not None else None, top_b["runs"])
+                if top_b
+                else (None, None, None)
+            )
+            m_list: List[Dict[str, Any]] = []
 
             for s in stints:
                 inn = int(s.get("inn", 1))
@@ -187,13 +214,21 @@ class BattingDataService:
                     "is_dnb": is_dnb,
                 }
                 all_stints.append(enriched)
+                m_list.append(enriched)
                 player_stints[s["name"]].append(enriched)
+
+            match_stints_by_id[mid_str] = m_list
+
+        # Release raw JSON stints dict immediately to save ~9.7 MiB RSS
+        del match_stints_raw
 
         # Chronological sort for each player
         for pname, plist in player_stints.items():
             plist.sort(key=lambda x: (x["date"], int(x["match_id"]), x["inn"]))
 
         self.all_stints = all_stints
+        self.match_stints_by_id = match_stints_by_id
+        self.top_batter_by_match = top_batter_by_match
         self.player_stints_map = dict(player_stints)
         self.seasons = sorted(seasons_set)
         self.comp_categories = sorted(comp_cat_set)
@@ -317,7 +352,7 @@ class BattingDataService:
         dnb = sum(1 for s in self.all_stints if s["is_dnb"])
         return {
             "status": "healthy" if self.is_initialized else "uninitialized",
-            "matches_evaluated": len(self.match_stints_raw),
+            "matches_evaluated": self.matches_evaluated_count,
             "total_stints": len(self.all_stints),
             "batted_stints": batted,
             "dnb_stints": dnb,
@@ -966,7 +1001,7 @@ class BattingDataService:
         page_size: int = 30,
     ) -> Dict[str, Any]:
         items = []
-        for mid_str in self.match_stints_raw.keys():
+        for mid_str in self.match_stints_by_id.keys():
             meta = self.match_index_map.get(mid_str, {})
             ta, tb, ca, cb = self.match_teams_map.get(
                 mid_str, (meta.get("home", ""), meta.get("away", ""), "#EC4899", "#3B82F6")
@@ -991,9 +1026,7 @@ class BattingDataService:
                 if q not in hay:
                     continue
 
-            stints = self.match_stints_raw.get(mid_str, [])
-            batted = [s for s in stints if not s.get("is_dnb")]
-            top_batter = max(batted, key=lambda x: x.get("hpc") if x.get("hpc") is not None else -1e9) if batted else None
+            top_name, top_hpc, top_runs = self.top_batter_by_match.get(mid_str, (None, None, None))
 
             items.append({
                 "match_id": mid_str,
@@ -1009,9 +1042,9 @@ class BattingDataService:
                 "result": meta.get("result", ""),
                 "venue": meta.get("venue", ""),
                 "balls": meta.get("balls", 0),
-                "top_batter_name": top_batter["name"] if top_batter else None,
-                "top_batter_hpc": _r(top_batter["hpc"], 2) if top_batter and top_batter.get("hpc") is not None else None,
-                "top_batter_runs": top_batter["runs"] if top_batter else None,
+                "top_batter_name": top_name,
+                "top_batter_hpc": top_hpc,
+                "top_batter_runs": top_runs,
             })
 
         items.sort(key=lambda m: (m["date"], int(m["match_id"])), reverse=True)
@@ -1033,18 +1066,23 @@ class BattingDataService:
 
     def get_match_detail(self, match_id: str) -> Optional[Dict[str, Any]]:
         mid_str = str(match_id)
-        if mid_str not in self.match_stints_raw:
+        if mid_str not in self.match_stints_by_id:
             return None
 
-        # Load and cache trajectory JSON (read-only)
-        if mid_str not in self.trajectory_cache:
+        # Load and LRU-cache trajectory JSON (read-only, bounded to avoid unbounded RAM growth)
+        if mid_str in self.trajectory_cache:
+            self.trajectory_cache.move_to_end(mid_str)
+            raw_traj = self.trajectory_cache[mid_str]
+        else:
             t_path = settings.BATTING_TRAJECTORIES_DIR / f"{mid_str}.json"
             if not t_path.exists():
                 return None
             with open(t_path, "r", encoding="utf-8") as f:
-                self.trajectory_cache[mid_str] = json.load(f)
+                raw_traj = json.load(f)
+            self.trajectory_cache[mid_str] = raw_traj
+            if len(self.trajectory_cache) > self.MAX_TRAJECTORY_CACHE:
+                self.trajectory_cache.popitem(last=False)
 
-        raw_traj = self.trajectory_cache[mid_str]
         meta = self.match_index_map.get(mid_str, {})
 
         # Parse points using exact worm_graph.html over.ball normalization (Stage 6B.7)
@@ -1092,7 +1130,7 @@ class BattingDataService:
             })
 
         # Enriched batting stints split by innings (strictly preserving DNB!)
-        stints = [s for s in self.all_stints if s["match_id"] == mid_str]
+        stints = self.match_stints_by_id.get(mid_str, [])
         inn1 = [s for s in stints if s["inn"] == 1]
         inn2 = [s for s in stints if s["inn"] == 2]
 

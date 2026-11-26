@@ -47,12 +47,16 @@ data/processed/contributions/*
 !data/processed/contributions/bowling/
 !data/processed/contributions/bowling_pressure/
 !data/processed/contributions/pressure_reliability/
+# Exclude heavy 190k-row delivery pickles in GitHub/Render deploys (slim Parquets are tracked instead)
+data/processed/contributions/bowling/bowling_delivery_contributions_v1.pkl.gz
+data/processed/contributions/bowling_pressure/pcs_delivery_contributions_v1.pkl.gz
 
-# Batting HPP / worm_graph: exclude standalone HTMLs, keep only the 3 root JSONs & 798 trajectory JSONs
+# Batting HPP / worm_graph: exclude standalone HTMLs, keep only root JSONs, team metadata & 798 trajectory JSONs
 docs/worm_graph/*
 !docs/worm_graph/hpp_leaderboards.json
 !docs/worm_graph/hpp_match_data.json
 !docs/worm_graph/match_index.json
+!docs/worm_graph/match_teams_meta.json
 !docs/worm_graph/trajectories/
 docs/worm_graph/trajectories/*
 !docs/worm_graph/trajectories/*.json

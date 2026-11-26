@@ -10,6 +10,7 @@ Strict governance invariants:
 
 from __future__ import annotations
 
+import gc
 import json
 import math
 from typing import Any, Dict, List, Optional, Set
@@ -17,8 +18,8 @@ import numpy as np
 import pandas as pd
 
 from backend.core.config import settings
+from backend.services.reference_data import ReferenceDataCache
 from ml.contribution.pressure_reliability.filters import (
-    load_pakistan_player_ids,
     validate_min_opportunities,
 )
 
@@ -102,6 +103,8 @@ class PRIDataService:
         self.overview_cache: Optional[Dict[str, Any]] = None
         self.filters_cache: Optional[Dict[str, Any]] = None
         self.artifacts_loaded_count: int = 0
+        self.batting_innings_count: int = 0
+        self.bowling_spells_count: int = 0
 
     @classmethod
     def get_instance(cls) -> "PRIDataService":
@@ -170,8 +173,8 @@ class PRIDataService:
             if expected_rows is not None and actual_rows != expected_rows:
                 raise ValueError(f"PRI-2 row count mismatch for {fname}: {actual_rows} != {expected_rows}")
 
-        # Authoritative B8 Pakistan player_id set
-        self.pakistan_player_ids = load_pakistan_player_ids(settings.PLAYER_MAPPING_FILE)
+        # Authoritative B8 Pakistan player_id set (shared reference cache avoids duplicate CSV read)
+        self.pakistan_player_ids = ReferenceDataCache.get_instance().ensure_loaded().pri_pakistan_ids
 
         # Normalize string columns used for filtering without altering numeric values
         self.batting_season_df["season"] = self.batting_season_df["season"].astype(str)
@@ -179,8 +182,17 @@ class PRIDataService:
         self.bowling_season_df["season"] = self.bowling_season_df["season"].astype(str)
         self.bowling_tournament_df["season"] = self.bowling_tournament_df["season"].astype(str)
 
+        self.batting_innings_count = int(len(self.batting_innings_df))
+        self.bowling_spells_count = int(len(self.bowling_spells_df))
+
         self._build_indexes()
         self._build_caches()
+
+        # Release match-level PRI DataFrames & raw validation JSON after indexing/caching
+        self.batting_innings_df = pd.DataFrame()
+        self.bowling_spells_df = pd.DataFrame()
+        self.validation_metrics = {}
+        gc.collect()
 
         self.artifacts_loaded_count = 10
         self.is_initialized = True
@@ -499,11 +511,11 @@ class PRIDataService:
             "methodology_id": self.manifest.get("methodology_id"),
             "governance": self.manifest.get("governance"),
             "counts": {
-                "batting_pressure_innings": int(len(self.batting_innings_df)),
+                "batting_pressure_innings": self.batting_innings_count or int(len(self.batting_innings_df)),
                 "batting_career_players": int(len(self.batting_career_df)),
                 "batting_season_rows": int(len(self.batting_season_df)),
                 "batting_tournament_rows": int(len(self.batting_tournament_df)),
-                "bowling_pressure_spells": int(len(self.bowling_spells_df)),
+                "bowling_pressure_spells": self.bowling_spells_count or int(len(self.bowling_spells_df)),
                 "bowling_career_players": int(len(self.bowling_career_df)),
                 "bowling_season_rows": int(len(self.bowling_season_df)),
                 "bowling_tournament_rows": int(len(self.bowling_tournament_df)),

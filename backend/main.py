@@ -1,8 +1,11 @@
 """Main FastAPI application entry point for CricImpact Phase 2."""
 
+import ctypes
+import gc
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 from pathlib import Path
+import pyarrow as pa
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
@@ -21,24 +24,41 @@ from backend.api.batting.router import batting_router
 from backend.api.pri.router import pri_router
 
 
+def _trim_process_memory() -> None:
+    """Release unused Python, PyArrow, and glibc heap arenas after startup."""
+    gc.collect()
+    try:
+        pa.default_memory_pool().release_unused()
+    except Exception:
+        pass
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """Lifespan event handler for application startup and shutdown."""
     # Startup: Load datasets, verify manifest and initialize in-memory indexes
     bowling_service = BowlingDataService.get_instance()
     bowling_service.initialize()
+    _trim_process_memory()
 
     # Initialize independent PCS data service
     pcs_service = PCSDataService.get_instance()
     pcs_service.initialize()
+    _trim_process_memory()
 
     # Initialize read-only Batting HPP/HPC data service
     batting_service = BattingDataService.get_instance()
     batting_service.initialize()
+    _trim_process_memory()
 
     # Initialize read-only Pressure Reliability Index (PRI-2) data service
     pri_service = PRIDataService.get_instance()
     pri_service.initialize()
+    _trim_process_memory()
 
     yield
     # Shutdown: Clean resources if needed
@@ -146,12 +166,12 @@ def create_app() -> FastAPI:
             "corpus_matches": len(service.matches_list_cache),
             "career_bowlers": len(service.career_df),
             "match_spells": len(service.spells_df),
-            "deliveries": len(service.deliv_df),
-            "pcs_deliveries": len(pcs_svc.deliv_df),
+            "deliveries": service.total_deliveries_count or len(service.deliv_df),
+            "pcs_deliveries": pcs_svc.total_deliveries_count or len(pcs_svc.deliv_df),
             "batting_batted_stints": sum(1 for s in batting_svc.all_stints if not s["is_dnb"]),
             "batting_dnb_stints": sum(1 for s in batting_svc.all_stints if s["is_dnb"]),
-            "pri_batting_pressure_innings": len(pri_svc.batting_innings_df),
-            "pri_bowling_pressure_spells": len(pri_svc.bowling_spells_df),
+            "pri_batting_pressure_innings": pri_svc.batting_innings_count or len(pri_svc.batting_innings_df),
+            "pri_bowling_pressure_spells": pri_svc.bowling_spells_count or len(pri_svc.bowling_spells_df),
         }
 
     # Static files mounting: Batting dashboards & Frontend SPA assets

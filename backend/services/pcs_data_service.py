@@ -1,12 +1,15 @@
 """High-performance in-memory read-only data service for Stage B7.5 Bowling Pressure Contribution Score (PCS)."""
 
 import json
+from collections import OrderedDict
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple, Any
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 
 from backend.core.config import settings
+from backend.services.reference_data import ReferenceDataCache
 from backend.schemas.pcs import (
     PCSBowlerProfileResponse,
     PCSComparisonItem,
@@ -77,6 +80,10 @@ class PCSDataService:
         self.season_df: pd.DataFrame = pd.DataFrame()
         self.spells_df: pd.DataFrame = pd.DataFrame()
         self.deliv_df: pd.DataFrame = pd.DataFrame()
+        self.total_deliveries_count: int = 0
+        self._uses_parquet: bool = False
+        self._match_detail_cache: "OrderedDict[int, PCSMatchDetailResponse]" = OrderedDict()
+        self._spell_deliv_cache: "OrderedDict[str, PCSSpellDeliveriesResponse]" = OrderedDict()
 
         # Name lookup maps
         self.player_names: Dict[int, str] = {}
@@ -121,11 +128,17 @@ class PCSDataService:
         with open(settings.PCS_MANIFEST_FILE, "r", encoding="utf-8") as f:
             self.manifest = json.load(f)
 
-        # 2. Load primary datasets
+        # 2. Load primary datasets (use Parquet metadata at startup + on-demand filters to keep 0 MiB deliv RAM)
         self.career_df = pd.read_pickle(settings.PCS_CAREER_FILE)
         self.season_df = pd.read_pickle(settings.PCS_SEASON_FILE)
         self.spells_df = pd.read_pickle(settings.PCS_SPELLS_FILE)
-        self.deliv_df = pd.read_pickle(settings.PCS_DELIVERIES_FILE)
+        if settings.PCS_DELIVERIES_PARQUET_FILE.exists():
+            self._uses_parquet = True
+            self.total_deliveries_count = int(pq.read_metadata(settings.PCS_DELIVERIES_PARQUET_FILE).num_rows)
+        else:
+            self._uses_parquet = False
+            self.deliv_df = pd.read_pickle(settings.PCS_DELIVERIES_FILE)
+            self.total_deliveries_count = len(self.deliv_df)
 
         # Verify dataset row counts against expected production constants
         if len(self.career_df) != settings.EXPECTED_CAREER_BOWLERS:
@@ -134,30 +147,19 @@ class PCSDataService:
             raise ValueError(f"PCS Season count {len(self.season_df)} != {settings.EXPECTED_SEASON_RECORDS}")
         if len(self.spells_df) != settings.EXPECTED_SPELLS:
             raise ValueError(f"PCS Spells count {len(self.spells_df)} != {settings.EXPECTED_SPELLS}")
-        if len(self.deliv_df) != settings.EXPECTED_DELIVERIES:
-            raise ValueError(f"PCS Deliveries count {len(self.deliv_df)} != {settings.EXPECTED_DELIVERIES}")
+        if self.total_deliveries_count != settings.EXPECTED_DELIVERIES:
+            raise ValueError(f"PCS Deliveries count {self.total_deliveries_count} != {settings.EXPECTED_DELIVERIES}")
 
-        # 3. Load name mappings & Authoritative Nationality
-        if settings.PLAYER_MAPPING_FILE.exists():
-            mapping_df = pd.read_csv(settings.PLAYER_MAPPING_FILE)
-            self.player_names = dict(zip(mapping_df["player_id"].astype(int), mapping_df["player_name"]))
-            self.team_names = dict(zip(mapping_df["team_id"].astype(int), mapping_df["team_name"]))
-
-            # Authoritatively identify players with Pakistan nationality
-            # Normalized comparison against verified country representations (Pakistan, Pakistan A, PAK)
-            pak_mask = mapping_df["team_name"].astype(str).str.strip().str.upper().isin(["PAKISTAN", "PAKISTAN A", "PAK"])
-            self.pakistan_player_ids = set(mapping_df.loc[pak_mask, "player_id"].dropna().astype(int).unique())
-
-        # Load authoritative competitions and matches metadata
-        comp_path = settings.RAW_DIR / "competitions.csv"
-        matches_path = settings.RAW_DIR / "matches.csv"
-        if comp_path.exists():
-            self.competitions_df = pd.read_csv(comp_path)
-        if matches_path.exists():
-            self.matches_df = pd.read_csv(matches_path)
-            self.match_to_comp = dict(zip(self.matches_df["match_id"].astype(int), self.matches_df["comp_id"].astype(int)))
-            if "comp_id" not in self.spells_df.columns:
-                self.spells_df["comp_id"] = self.spells_df["match_id"].map(self.match_to_comp)
+        # 3. Share name mappings, nationality & authoritative competitions/matches metadata
+        ref = ReferenceDataCache.get_instance().ensure_loaded()
+        self.player_names = dict(ref.player_names)
+        self.team_names = dict(ref.team_names)
+        self.pakistan_player_ids = ref.bowling_pakistan_ids
+        self.competitions_df = ref.competitions_df
+        self.matches_df = ref.matches_df
+        self.match_to_comp = ref.match_to_comp
+        if not self.matches_df.empty and "comp_id" not in self.spells_df.columns:
+            self.spells_df["comp_id"] = self.spells_df["match_id"].map(self.match_to_comp)
 
         # Populate names from delivery data if mapping file has gaps
         if "bowler_name" in self.spells_df.columns:
@@ -166,7 +168,7 @@ class PCSDataService:
                 if b_id not in self.player_names:
                     self.player_names[int(b_id)] = str(name)
 
-        # 4. Construct canonical spell_id in spells and deliveries
+        # 4. Construct canonical spell_id in spells (9,482 rows) without storing 190k strings on deliv_df
         # Format: "{match_id}_{innings}_{bowler_id}"
         self.spells_df["spell_id"] = (
             self.spells_df["match_id"].astype(str)
@@ -175,16 +177,14 @@ class PCSDataService:
             + "_"
             + self.spells_df["bowler_id"].astype(str)
         )
-        self.deliv_df["spell_id"] = (
-            self.deliv_df["match_id"].astype(str)
-            + "_"
-            + self.deliv_df["innings"].astype(str)
-            + "_"
-            + self.deliv_df["bowler_id"].astype(str)
-        )
 
-        # 5. Build delivery group index for O(1) spell deliveries lookup
-        self.deliv_indices_by_spell = self.deliv_df.groupby("spell_id").indices
+        # 5. Build delivery group index only when backed by in-memory pickle fallback
+        if not self._uses_parquet:
+            raw_groups = self.deliv_df.groupby(["match_id", "innings", "bowler_id"], sort=False).indices
+            self.deliv_indices_by_spell = {
+                f"{int(mid)}_{int(inn)}_{int(bid)}": idx
+                for (mid, inn, bid), idx in raw_groups.items()
+            }
 
         # 6. Extract available seasons sorted chronologically
         raw_seasons = sorted(self.season_df["season"].dropna().unique().tolist())
@@ -309,7 +309,7 @@ class PCSDataService:
     def _build_dashboard_cache(self) -> None:
         """Precompute dashboard metrics and bipolar distribution buckets."""
         total_spells = len(self.spells_df)
-        total_deliv = len(self.deliv_df)
+        total_deliv = self.total_deliveries_count or len(self.deliv_df)
         legal_balls = int(self.spells_df["legal_balls"].sum())
         total_wkts = int(self.spells_df["wickets"].sum())
         total_runs = int(self.spells_df["bowler_runs"].sum())
@@ -585,7 +585,7 @@ class PCSDataService:
         return PCSHealthResponse(
             service_initialized=self.is_initialized,
             pipeline_version=self.manifest.get("version", "1.0.0"),
-            total_deliveries=len(self.deliv_df),
+            total_deliveries=self.total_deliveries_count or len(self.deliv_df),
             total_spells=len(self.spells_df),
             total_career_records=len(self.career_df),
             total_season_records=len(self.season_df),
@@ -594,7 +594,10 @@ class PCSDataService:
                 "career": settings.PCS_CAREER_FILE.exists(),
                 "season": settings.PCS_SEASON_FILE.exists(),
                 "spells": settings.PCS_SPELLS_FILE.exists(),
-                "deliveries": settings.PCS_DELIVERIES_FILE.exists(),
+                "deliveries": (
+                    settings.PCS_DELIVERIES_PARQUET_FILE.exists()
+                    or settings.PCS_DELIVERIES_FILE.exists()
+                ),
                 "validation": settings.PCS_VALIDATION_FILE.exists(),
             },
         )
@@ -918,6 +921,10 @@ class PCSDataService:
 
     def get_match_detail(self, match_id: int) -> Optional[PCSMatchDetailResponse]:
         """Return match detail with bowler spells and delivery-by-delivery timeline."""
+        if match_id in self._match_detail_cache:
+            self._match_detail_cache.move_to_end(match_id)
+            return self._match_detail_cache[match_id]
+
         spells_raw = self.spells_by_match.get(match_id)
         if not spells_raw:
             return None
@@ -925,9 +932,16 @@ class PCSDataService:
         # Bowler spells in match
         bowler_spells = [PCSTopSpellItem(**s) for s in spells_raw]
 
-        # Extract deliveries for this match from deliv_df
-        match_delivs_mask = (self.deliv_df["match_id"] == match_id)
-        df_m = self.deliv_df[match_delivs_mask].sort_values(["innings", "innings_ball_num"])
+        # Extract deliveries for this match on demand from Parquet (or fallback DataFrame)
+        if self._uses_parquet and settings.PCS_DELIVERIES_PARQUET_FILE.exists():
+            df_m = pd.read_parquet(
+                settings.PCS_DELIVERIES_PARQUET_FILE,
+                filters=[("match_id", "==", int(match_id))],
+                engine="pyarrow",
+            ).sort_values(["innings", "innings_ball_num"])
+        else:
+            match_delivs_mask = (self.deliv_df["match_id"] == match_id)
+            df_m = self.deliv_df[match_delivs_mask].sort_values(["innings", "innings_ball_num"])
 
         timeline: List[PCSDeliveryDetailItem] = []
         for _, row in df_m.iterrows():
@@ -986,7 +1000,7 @@ class PCSDataService:
             ))
 
         first_row = df_m.iloc[0]
-        return PCSMatchDetailResponse(
+        resp = PCSMatchDetailResponse(
             match_id=match_id,
             season=str(first_row.get("season")),
             match_date=_clean_str(first_row.get("match_date")),
@@ -995,18 +1009,37 @@ class PCSDataService:
             bowler_spells=bowler_spells,
             delivery_timeline=timeline,
         )
+        self._match_detail_cache[match_id] = resp
+        if len(self._match_detail_cache) > 8:
+            self._match_detail_cache.popitem(last=False)
+        return resp
 
     def get_spell_deliveries(self, spell_id: str) -> Optional[PCSSpellDeliveriesResponse]:
         """Return delivery-level breakdown for a specific bowler spell."""
+        if spell_id in self._spell_deliv_cache:
+            self._spell_deliv_cache.move_to_end(spell_id)
+            return self._spell_deliv_cache[spell_id]
+
         spell_dict = self.spells_by_id.get(spell_id)
         if not spell_dict:
             return None
 
-        indices = self.deliv_indices_by_spell.get(spell_id)
-        if indices is None or len(indices) == 0:
-            return None
-
-        df_spell_deliv = self.deliv_df.iloc[indices].sort_values("innings_ball_num")
+        if self._uses_parquet and settings.PCS_DELIVERIES_PARQUET_FILE.exists():
+            m_id = int(spell_dict["match_id"])
+            inn = int(spell_dict["innings"])
+            b_id = int(spell_dict["bowler_id"])
+            df_spell_deliv = pd.read_parquet(
+                settings.PCS_DELIVERIES_PARQUET_FILE,
+                filters=[("match_id", "==", m_id), ("innings", "==", inn), ("bowler_id", "==", b_id)],
+                engine="pyarrow",
+            ).sort_values("innings_ball_num")
+            if df_spell_deliv.empty:
+                return None
+        else:
+            indices = self.deliv_indices_by_spell.get(spell_id)
+            if indices is None or len(indices) == 0:
+                return None
+            df_spell_deliv = self.deliv_df.iloc[indices].sort_values("innings_ball_num")
 
         deliveries: List[PCSDeliveryDetailItem] = []
         for _, row in df_spell_deliv.iterrows():
@@ -1064,7 +1097,7 @@ class PCSDataService:
                 sequential_event_note=seq_note,
             ))
 
-        return PCSSpellDeliveriesResponse(
+        resp = PCSSpellDeliveriesResponse(
             spell_id=spell_id,
             bowler_id=spell_dict["bowler_id"],
             bowler_name=spell_dict["bowler_name"],
@@ -1077,3 +1110,7 @@ class PCSDataService:
             pcs_spell=spell_dict["pcs_spell"],
             deliveries=deliveries,
         )
+        self._spell_deliv_cache[spell_id] = resp
+        if len(self._spell_deliv_cache) > 16:
+            self._spell_deliv_cache.popitem(last=False)
+        return resp
