@@ -137,61 +137,67 @@ export class BowlingLeaderboard {
     this.container.innerHTML = `
       <div class="space-y-5 animate-fade-in">
         <!-- Header -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-sm">
+        <section class="hero-navy rounded-2xl p-5 md:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div class="flex items-center gap-2 mb-1 flex-wrap">
-              <span class="${isPCS ? 'bg-[#1E3A8A] text-white px-2 py-0.5 rounded text-[10px] font-black uppercase' : 'badge-pink'}">
+            <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+              <span class="${isPCS ? 'bg-[#EC4899] text-white' : 'bg-[#EC4899] text-white'} px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider">
                 ${isPCS ? 'PCS Pressure Telemetry' : 'BCM Ranking Telemetry'}
               </span>
-              <span class="text-xs text-[#64748B] font-mono">${pagination.total_items} Qualified Bowlers</span>
+              <span class="text-xs text-[#CBD5E1] font-mono">${pagination.total_items} Qualified Bowlers</span>
               ${isTournamentFiltered ? `
-                <span class="bg-[#EFF6FF] text-[#1E40AF] border border-[#BFDBFE] px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1">
+                <span class="bg-white/15 text-white border border-white/25 px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1">
                   <span>🏆 Tournament:</span>
                   <span class="font-extrabold">${activeTournamentName}</span>
-                  <button onclick="window.cricimpactLeaderboard.handleTournamentChange('all')" title="Clear tournament filter" class="ml-1 text-[#93C5FD] hover:text-[#1E40AF] font-black">&times;</button>
+                  <button onclick="window.cricimpactLeaderboard.handleTournamentChange('all')" title="Clear tournament filter" aria-label="Clear tournament filter" class="ml-1 text-[#F9A8D4] hover:text-white font-black">&times;</button>
                 </span>
               ` : ''}
             </div>
-            <h1 class="text-xl md:text-2xl font-black text-[#0F172A] tracking-tight">
+            <h1 id="page-main-heading" tabindex="-1" class="text-xl md:text-2xl font-black text-white tracking-tight">
               ${isPCS ? 'Bowling Pressure Contribution (PCS) Leaderboard' : 'Bowling Contribution Leaderboard'}
             </h1>
-            <p class="text-xs text-[#64748B] mt-1 max-w-xl">
+            <p class="text-xs text-[#E2E8F0] mt-1 max-w-xl">
               ${isPCS
                 ? 'Rank bowlers on the bipolar 0–100 pressure scale (neutral 50.00). Evaluates containment, dot-ball pressure, and situational wickets.'
                 : 'Rank bowlers using raw cumulative contribution (Total BCS) or Empirical Bayes stabilized contribution (Shrunk BCS, M0=48 balls).'}
             </p>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button onclick="window.cricimpactLeaderboard.resetFilters()" class="btn-secondary text-xs px-3 py-1.5">
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="window.cricimpactLeaderboard.resetFilters()" class="px-3 py-1.5 rounded-lg bg-white/10 text-white border border-white/20 text-xs font-bold hover:bg-white/20 transition">
               Reset Filters
             </button>
-            <a href="#/bowling/compare" class="btn-pink text-xs px-3 py-1.5">
+            <a href="#/bowling/compare" class="btn-primary text-xs px-3.5 py-1.5">
               Compare Bowlers &rarr;
             </a>
           </div>
-        </div>
+        </section>
 
         <!-- Metric Selector Tabs (BCM vs PCS) -->
-        <div class="bg-white p-2 rounded-xl border border-[#E2E8F0] shadow-xs">
-          <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
-            <span class="text-[10px] uppercase text-[#94A3B8] px-2 font-black tracking-wider">Metrics:</span>
-            
+        <div class="card-base bg-white p-2 rounded-xl border border-[#E2E8F0] shadow-xs">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold" role="tablist" aria-label="Bowling leaderboard metric views">
+            <span class="text-[10px] uppercase text-[#64748B] px-2 font-black tracking-wider">Metrics:</span>
+
             <button
+              role="tab"
+              aria-selected="${this.state.activeTab === 'shrunk_bcs'}"
               onclick="window.cricimpactLeaderboard.selectTab('shrunk_bcs')"
-              class="px-3 py-1.5 rounded-lg transition ${this.state.activeTab === 'shrunk_bcs' ? 'bg-[#EC4899] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
+              class="tab-pill-btn ${this.state.activeTab === 'shrunk_bcs' ? 'bg-[#EC4899] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
             >
               Shrunk BCS (Runs)
             </button>
             <button
+              role="tab"
+              aria-selected="${this.state.activeTab === 'total_bcs'}"
               onclick="window.cricimpactLeaderboard.selectTab('total_bcs')"
-              class="px-3 py-1.5 rounded-lg transition ${this.state.activeTab === 'total_bcs' ? 'bg-[#3B82F6] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
+              class="tab-pill-btn ${this.state.activeTab === 'total_bcs' ? 'bg-[#14213D] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
             >
               Total BCS (Raw)
             </button>
             <button
+              role="tab"
+              aria-selected="${this.state.activeTab === 'total_bwpa'}"
               onclick="window.cricimpactLeaderboard.selectTab('total_bwpa')"
-              class="px-3 py-1.5 rounded-lg transition ${this.state.activeTab === 'total_bwpa' ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
+              class="tab-pill-btn ${this.state.activeTab === 'total_bwpa' ? 'bg-[#14213D] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
             >
               Total bWPA (Win Prob)
             </button>
@@ -199,20 +205,26 @@ export class BowlingLeaderboard {
             <span class="h-4 w-px bg-[#E2E8F0] mx-1"></span>
 
             <button
+              role="tab"
+              aria-selected="${this.state.activeTab === 'pcs_career_shrunk'}"
               onclick="window.cricimpactLeaderboard.selectTab('pcs_career_shrunk')"
-              class="px-3 py-1.5 rounded-lg transition ${this.state.activeTab === 'pcs_career_shrunk' ? 'bg-[#1E3A8A] text-white shadow-xs' : 'text-[#1E3A8A] bg-[#EFF6FF] hover:bg-[#DBEAFE]'}"
+              class="tab-pill-btn ${this.state.activeTab === 'pcs_career_shrunk' ? 'bg-[#14213D] text-white shadow-xs border border-[#EC4899]/60' : 'text-[#14213D] bg-[#E8EEF8] hover:bg-[#D5E0F2]'}"
             >
               ★ PCS Career Shrunk (0–100)
             </button>
             <button
+              role="tab"
+              aria-selected="${this.state.activeTab === 'pcs_career_raw'}"
               onclick="window.cricimpactLeaderboard.selectTab('pcs_career_raw')"
-              class="px-3 py-1.5 rounded-lg transition ${this.state.activeTab === 'pcs_career_raw' ? 'bg-[#1E3A8A] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
+              class="tab-pill-btn ${this.state.activeTab === 'pcs_career_raw' ? 'bg-[#14213D] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
             >
               PCS Career Raw
             </button>
             <button
+              role="tab"
+              aria-selected="${this.state.activeTab === 'pcs_season_shrunk'}"
               onclick="window.cricimpactLeaderboard.selectTab('pcs_season_shrunk')"
-              class="px-3 py-1.5 rounded-lg transition ${this.state.activeTab === 'pcs_season_shrunk' ? 'bg-[#1E3A8A] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
+              class="tab-pill-btn ${this.state.activeTab === 'pcs_season_shrunk' ? 'bg-[#14213D] text-white shadow-xs' : 'text-[#64748B] hover:bg-[#F8FAFC]'}"
             >
               PCS Season Shrunk
             </button>
@@ -220,11 +232,11 @@ export class BowlingLeaderboard {
         </div>
 
         <!-- Filter Controls Toolbar -->
-        <div class="card-base p-4 bg-white border border-[#E2E8F0] rounded-xl shadow-sm space-y-3">
+        <div class="card-base p-4 bg-white border border-[#E2E8F0] rounded-xl shadow-xs space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
             <!-- Search Filter -->
             <div>
-              <label class="block font-bold text-[#64748B] uppercase text-[10px] mb-1">Search Bowler</label>
+              <label for="search-input" class="block font-bold text-[#64748B] uppercase text-[10px] mb-1">Search Bowler</label>
               <input
                 type="text"
                 id="search-input"
@@ -237,11 +249,11 @@ export class BowlingLeaderboard {
 
             <!-- Tournament Filter -->
             <div>
-              <label class="block font-bold text-[#64748B] uppercase text-[10px] mb-1">Tournament</label>
+              <label for="tournament-filter-select" class="block font-bold text-[#64748B] uppercase text-[10px] mb-1">Tournament</label>
               <select
                 id="tournament-filter-select"
                 onchange="window.cricimpactLeaderboard.handleTournamentChange(this.value)"
-                class="w-full px-3 py-1.5 border border-[#E2E8F0] rounded-lg text-xs focus:outline-none focus:border-[#3B82F6] bg-white font-medium truncate"
+                class="w-full px-3 py-1.5 border border-[#E2E8F0] rounded-lg text-xs focus:outline-none focus:border-[#14213D] bg-white font-medium truncate"
               >
                 <option value="all" ${this.state.tournament === 'all' ? 'selected' : ''}>All Tournaments</option>
                 ${this.tournaments.map((t) => `
@@ -257,7 +269,7 @@ export class BowlingLeaderboard {
               <label class="block font-bold text-[#64748B] uppercase text-[10px] mb-1">Season</label>
               <select
                 onchange="window.cricimpactLeaderboard.handleSeasonChange(this.value)"
-                class="w-full px-3 py-1.5 border border-[#E2E8F0] rounded-lg text-xs focus:outline-none focus:border-[#3B82F6] bg-white font-medium"
+                class="w-full px-3 py-1.5 border border-[#E2E8F0] rounded-lg text-xs focus:outline-none focus:border-[#14213D] bg-white font-medium"
               >
                 <option value="all" ${this.state.season === 'all' ? 'selected' : ''}>Career (All Seasons)</option>
                 <option value="2026" ${this.state.season === '2026' ? 'selected' : ''}>2026</option>
@@ -274,7 +286,7 @@ export class BowlingLeaderboard {
                 <label class="block font-bold text-[#64748B] uppercase text-[10px] mb-1">PCS Aggregation Scope</label>
                 <select
                   onchange="window.cricimpactLeaderboard.handleScopeChange(this.value)"
-                  class="w-full px-3 py-1.5 border border-[#E2E8F0] rounded-lg text-xs focus:outline-none focus:border-[#1E3A8A] bg-white font-medium"
+                  class="w-full px-3 py-1.5 border border-[#E2E8F0] rounded-lg text-xs focus:outline-none focus:border-[#14213D] bg-white font-medium"
                 >
                   <option value="career" ${this.state.pcsScope === 'career' ? 'selected' : ''}>Career Aggregated</option>
                   <option value="season" ${this.state.pcsScope === 'season' ? 'selected' : ''}>Season Partitions</option>
@@ -300,7 +312,7 @@ export class BowlingLeaderboard {
               <label class="block font-bold text-[#64748B] uppercase text-[10px] mb-1">Sort Metric</label>
               <select
                 onchange="window.cricimpactLeaderboard.handleSortChange(this.value)"
-                class="w-full px-3 py-1.5 border border-[#E2E8F0] rounded-lg text-xs focus:outline-none focus:border-[#3B82F6] bg-white font-bold text-[#0F172A]"
+                class="w-full px-3 py-1.5 border border-[#E2E8F0] rounded-lg text-xs focus:outline-none focus:border-[#14213D] bg-white font-bold text-[#1E293B]"
               >
                 ${isPCS ? `
                   <option value="pcs_shrunk" ${this.state.sort_by === 'pcs_shrunk' ? 'selected' : ''}>Shrunk PCS (0–100)</option>
@@ -327,7 +339,7 @@ export class BowlingLeaderboard {
             <div>
               <div class="flex items-center justify-between font-bold text-[#64748B] uppercase text-[10px] mb-1">
                 <span>Min Balls</span>
-                <span class="text-[#0F172A] font-mono">${this.state.min_balls} balls</span>
+                <span class="text-[#14213D] font-mono">${this.state.min_balls} balls</span>
               </div>
               <input
                 type="range"
@@ -343,29 +355,29 @@ export class BowlingLeaderboard {
         </div>
 
         <!-- Leaderboard Table -->
-        <div class="card-base bg-white border border-[#E2E8F0] rounded-xl shadow-sm overflow-hidden">
-          <div class="overflow-x-auto">
+        <div class="card-base bg-white border border-[#E2E8F0] rounded-xl shadow-xs overflow-hidden">
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bowling Leaderboard Table">
             ${isPCS ? this.renderPCSTable(filteredItems) : this.renderBCMTable(filteredItems, sort_by)}
           </div>
 
           <!-- Pagination Bar -->
           <div class="p-4 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <span class="text-[#64748B]">
-              Showing page <strong class="text-[#0F172A]">${pagination.current_page}</strong> of <strong class="text-[#0F172A]">${pagination.total_pages || 1}</strong> (${pagination.total_items} total records)
+              Showing page <strong class="text-[#14213D]">${pagination.current_page}</strong> of <strong class="text-[#14213D]">${pagination.total_pages || 1}</strong> (${pagination.total_items} total records)
             </span>
 
             <div class="flex items-center gap-1.5">
               <button
                 onclick="window.cricimpactLeaderboard.handlePageChange(${pagination.current_page - 1})"
                 ${pagination.current_page <= 1 ? 'disabled' : ''}
-                class="px-3 py-1.5 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#F1F5F9] transition"
+                class="px-3 py-1.5 rounded-lg border border-[#CBD5E1] bg-white text-[#14213D] font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#E8EEF8] transition"
               >
                 &larr; Previous
               </button>
               <button
                 onclick="window.cricimpactLeaderboard.handlePageChange(${pagination.current_page + 1})"
                 ${pagination.current_page >= pagination.total_pages ? 'disabled' : ''}
-                class="px-3 py-1.5 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#F1F5F9] transition"
+                class="px-3 py-1.5 rounded-lg border border-[#CBD5E1] bg-white text-[#14213D] font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#E8EEF8] transition"
               >
                 Next &rarr;
               </button>
@@ -378,39 +390,40 @@ export class BowlingLeaderboard {
 
   renderBCMTable(items, sort_by) {
     return `
-      <table class="w-full text-xs text-left">
-        <thead class="bg-[#F8FAFC] text-[#64748B] font-bold uppercase text-[10px] border-b border-[#E2E8F0]">
+      <table class="text-xs text-left">
+        <caption class="visually-hidden">Bowling Contribution Leaderboard ranked by BCM metrics</caption>
+        <thead class="table-navy-head">
           <tr>
-            <th class="py-3 px-3 text-center w-12">#</th>
-            <th class="py-3 px-3">Bowler</th>
-            <th class="py-3 px-3 text-center">Matches</th>
-            <th class="py-3 px-3 text-center">Overs</th>
-            <th class="py-3 px-3 text-center">Wkts</th>
-            <th class="py-3 px-3 text-center">Econ</th>
-            <th class="py-3 px-3 text-center">Dot %</th>
-            <th class="py-3 px-3 text-right cursor-pointer hover:text-[#EC4899] ${sort_by === 'total_bcs' ? 'text-[#EC4899] font-black' : ''}" onclick="window.cricimpactLeaderboard.handleSortChange('total_bcs')">
-              Total BCS ${sort_by === 'total_bcs' ? '▼' : ''}
+            <th scope="col" class="py-3 px-3 text-center w-12">#</th>
+            <th scope="col" class="py-3 px-3">Bowler</th>
+            <th scope="col" class="py-3 px-3 text-center">Matches</th>
+            <th scope="col" class="py-3 px-3 text-center">Overs</th>
+            <th scope="col" class="py-3 px-3 text-center">Wkts</th>
+            <th scope="col" class="py-3 px-3 text-center">Econ</th>
+            <th scope="col" class="py-3 px-3 text-center">Dot %</th>
+            <th scope="col" aria-sort="${sort_by === 'total_bcs' ? (this.state.order === 'asc' ? 'ascending' : 'descending') : 'none'}" class="py-3 px-3 text-right cursor-pointer hover:text-[#F9A8D4] ${sort_by === 'total_bcs' ? 'text-[#F9A8D4] font-black' : ''}" onclick="window.cricimpactLeaderboard.handleSortChange('total_bcs')">
+              Total BCS ${sort_by === 'total_bcs' ? (this.state.order === 'asc' ? '▲' : '▼') : ''}
             </th>
-            <th class="py-3 px-3 text-right cursor-pointer hover:text-[#EC4899] ${sort_by === 'shrunk_bcs' ? 'text-[#EC4899] font-black' : ''}" onclick="window.cricimpactLeaderboard.handleSortChange('shrunk_bcs')">
-              Shrunk BCS ${sort_by === 'shrunk_bcs' ? '▼' : ''}
+            <th scope="col" aria-sort="${sort_by === 'shrunk_bcs' ? (this.state.order === 'asc' ? 'ascending' : 'descending') : 'none'}" class="py-3 px-3 text-right cursor-pointer hover:text-[#F9A8D4] ${sort_by === 'shrunk_bcs' ? 'text-[#F9A8D4] font-black' : ''}" onclick="window.cricimpactLeaderboard.handleSortChange('shrunk_bcs')">
+              Shrunk BCS ${sort_by === 'shrunk_bcs' ? (this.state.order === 'asc' ? '▲' : '▼') : ''}
             </th>
-            <th class="py-3 px-3 text-right cursor-pointer hover:text-[#EC4899] ${sort_by === 'shrunk_bcs_per_over' ? 'text-[#EC4899] font-black' : ''}" onclick="window.cricimpactLeaderboard.handleSortChange('shrunk_bcs_per_over')">
-              Shrunk / Ov ${sort_by === 'shrunk_bcs_per_over' ? '▼' : ''}
+            <th scope="col" aria-sort="${sort_by === 'shrunk_bcs_per_over' ? (this.state.order === 'asc' ? 'ascending' : 'descending') : 'none'}" class="py-3 px-3 text-right cursor-pointer hover:text-[#F9A8D4] ${sort_by === 'shrunk_bcs_per_over' ? 'text-[#F9A8D4] font-black' : ''}" onclick="window.cricimpactLeaderboard.handleSortChange('shrunk_bcs_per_over')">
+              Shrunk / Ov ${sort_by === 'shrunk_bcs_per_over' ? (this.state.order === 'asc' ? '▲' : '▼') : ''}
             </th>
-            <th class="py-3 px-3 text-right cursor-pointer hover:text-[#3B82F6] ${sort_by === 'total_bwpa' ? 'text-[#3B82F6] font-black' : ''}" onclick="window.cricimpactLeaderboard.handleSortChange('total_bwpa')">
-              bWPA ${sort_by === 'total_bwpa' ? '▼' : ''}
+            <th scope="col" aria-sort="${sort_by === 'total_bwpa' ? (this.state.order === 'asc' ? 'ascending' : 'descending') : 'none'}" class="py-3 px-3 text-right cursor-pointer hover:text-[#F9A8D4] ${sort_by === 'total_bwpa' ? 'text-[#F9A8D4] font-black' : ''}" onclick="window.cricimpactLeaderboard.handleSortChange('total_bwpa')">
+              bWPA ${sort_by === 'total_bwpa' ? (this.state.order === 'asc' ? '▲' : '▼') : ''}
             </th>
-            <th class="py-3 px-3 text-center">Action</th>
+            <th scope="col" class="py-3 px-3 text-center">Action</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+        <tbody class="divide-y divide-[#E2E8F0] font-medium text-[#1E293B] tabular-nums">
           ${items.length === 0 ? `
             <tr>
               <td colspan="12" class="py-12 text-center text-xs text-[#64748B]">
                 <div class="max-w-md mx-auto space-y-2">
                   <div class="text-2xl">🏏</div>
-                  <p class="font-bold text-[#0F172A]">No bowlers match the selected criteria.</p>
-                  <p class="text-[11px] text-[#94A3B8]">Try lowering the minimum legal balls threshold or resetting filters.</p>
+                  <p class="font-bold text-[#1E293B]">No bowlers match the selected criteria.</p>
+                  <p class="text-[11px] text-[#64748B]">Try lowering the minimum legal balls threshold or resetting filters.</p>
                   <div class="flex items-center justify-center gap-2 pt-2">
                     <button onclick="window.cricimpactLeaderboard.handleMinBallsChange(1)" class="btn-pink text-xs px-3 py-1">
                       Set Min Balls to 1
@@ -423,9 +436,9 @@ export class BowlingLeaderboard {
               </td>
             </tr>
           ` : items.map((b) => `
-            <tr class="hover:bg-[#FDF2F8]/40 transition cursor-pointer" onclick="window.location.hash='#/bowling/players/${b.bowler_id}'">
+            <tr class="hover:bg-[#FCE7F3]/35 transition cursor-pointer" onclick="window.location.hash='#/bowling/players/${b.bowler_id}'">
               <td class="py-2.5 px-3 text-center font-bold text-[#64748B]">${b.rank}</td>
-              <td class="py-2.5 px-3 font-bold text-[#0F172A] hover:text-[#DB2777]">
+              <td class="py-2.5 px-3 font-bold text-[#1E293B] hover:text-[#BE185D] whitespace-nowrap">
                 <a href="#/bowling/players/${b.bowler_id}">${b.bowler_name}</a>
               </td>
               <td class="py-2.5 px-3 text-center">${b.matches}</td>
@@ -433,12 +446,12 @@ export class BowlingLeaderboard {
               <td class="py-2.5 px-3 text-center font-bold">${b.wickets}</td>
               <td class="py-2.5 px-3 text-center font-mono">${formatEconomy(b.economy)}</td>
               <td class="py-2.5 px-3 text-center font-mono">${formatPercent(b.dot_pct)}</td>
-              <td class="py-2.5 px-3 text-right font-black text-[#2563EB]">${formatBCS(b.total_bcs)}</td>
-              <td class="py-2.5 px-3 text-right font-black text-[#DB2777]">${formatBCS(b.shrunk_bcs || b.total_bcs_shrunk)}</td>
-              <td class="py-2.5 px-3 text-right font-mono font-bold text-[#0F172A]">${b.shrunk_bcs_per_over !== null && b.shrunk_bcs_per_over !== undefined ? b.shrunk_bcs_per_over.toFixed(2) : '—'}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-[#0F172A]">${formatBWPA(b.total_bwpa)}</td>
+              <td class="py-2.5 px-3 text-right font-black text-[#14213D]">${formatBCS(b.total_bcs)}</td>
+              <td class="py-2.5 px-3 text-right font-black text-[#BE185D]">${formatBCS(b.shrunk_bcs || b.total_bcs_shrunk)}</td>
+              <td class="py-2.5 px-3 text-right font-mono font-bold text-[#1E293B]">${b.shrunk_bcs_per_over !== null && b.shrunk_bcs_per_over !== undefined ? b.shrunk_bcs_per_over.toFixed(2) : '—'}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-[#1E293B]">${formatBWPA(b.total_bwpa)}</td>
               <td class="py-2.5 px-3 text-center">
-                <a href="#/bowling/players/${b.bowler_id}" class="text-[11px] font-bold text-[#DB2777] hover:underline">Profile &rarr;</a>
+                <a href="#/bowling/players/${b.bowler_id}" class="text-[11px] font-bold text-[#BE185D] hover:underline">Profile &rarr;</a>
               </td>
             </tr>
           `).join('')}
@@ -449,32 +462,33 @@ export class BowlingLeaderboard {
 
   renderPCSTable(items) {
     return `
-      <table class="w-full text-xs text-left">
-        <thead class="bg-[#F8FAFC] text-[#64748B] font-bold uppercase text-[10px] border-b border-[#CBD5E1]">
+      <table class="text-xs text-left">
+        <caption class="visually-hidden">Bowling Pressure Contribution Score Leaderboard</caption>
+        <thead class="table-navy-head">
           <tr>
-            <th class="py-3 px-3 text-center w-12">#</th>
-            <th class="py-3 px-3">Bowler</th>
-            ${this.state.pcsScope === 'season' ? '<th class="py-3 px-3 text-center">Season</th>' : ''}
-            <th class="py-3 px-3 text-center">Matches</th>
-            <th class="py-3 px-3 text-center">Spells</th>
-            <th class="py-3 px-3 text-center">Balls</th>
-            <th class="py-3 px-3 text-center">Wkts</th>
-            <th class="py-3 px-3 text-center">Econ</th>
-            <th class="py-3 px-3 text-center">SR</th>
-            <th class="py-3 px-3 text-right">Raw PCS</th>
-            <th class="py-3 px-3 text-right font-black text-[#1E3A8A]">Shrunk PCS (0–100)</th>
-            <th class="py-3 px-3 text-center">Pressure Impact</th>
-            <th class="py-3 px-3 text-center">Action</th>
+            <th scope="col" class="py-3 px-3 text-center w-12">#</th>
+            <th scope="col" class="py-3 px-3">Bowler</th>
+            ${this.state.pcsScope === 'season' ? '<th scope="col" class="py-3 px-3 text-center">Season</th>' : ''}
+            <th scope="col" class="py-3 px-3 text-center">Matches</th>
+            <th scope="col" class="py-3 px-3 text-center">Spells</th>
+            <th scope="col" class="py-3 px-3 text-center">Balls</th>
+            <th scope="col" class="py-3 px-3 text-center">Wkts</th>
+            <th scope="col" class="py-3 px-3 text-center">Econ</th>
+            <th scope="col" class="py-3 px-3 text-center">SR</th>
+            <th scope="col" class="py-3 px-3 text-right">Raw PCS</th>
+            <th scope="col" class="py-3 px-3 text-right font-black text-[#F9A8D4]">Shrunk PCS (0–100)</th>
+            <th scope="col" class="py-3 px-3 text-center">Pressure Impact</th>
+            <th scope="col" class="py-3 px-3 text-center">Action</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+        <tbody class="divide-y divide-[#E2E8F0] font-medium text-[#1E293B] tabular-nums">
           ${items.length === 0 ? `
             <tr>
               <td colspan="13" class="py-12 text-center text-xs text-[#64748B]">
                 <div class="max-w-md mx-auto space-y-2">
                   <div class="text-2xl">⚡</div>
-                  <p class="font-bold text-[#0F172A]">No bowlers match the selected PCS criteria.</p>
-                  <p class="text-[11px] text-[#94A3B8]">Try lowering the minimum legal balls threshold or resetting filters.</p>
+                  <p class="font-bold text-[#1E293B]">No bowlers match the selected PCS criteria.</p>
+                  <p class="text-[11px] text-[#64748B]">Try lowering the minimum legal balls threshold or resetting filters.</p>
                   <div class="flex items-center justify-center gap-2 pt-2">
                     <button onclick="window.cricimpactLeaderboard.handleMinBallsChange(1)" class="btn-pink text-xs px-3 py-1">
                       Set Min Balls to 1
@@ -487,9 +501,9 @@ export class BowlingLeaderboard {
               </td>
             </tr>
           ` : items.map((b) => `
-            <tr class="hover:bg-[#EFF6FF]/50 transition cursor-pointer" onclick="window.location.hash='#/bowling/players/${b.bowler_id}'">
+            <tr class="hover:bg-[#E8EEF8]/50 transition cursor-pointer" onclick="window.location.hash='#/bowling/players/${b.bowler_id}'">
               <td class="py-2.5 px-3 text-center font-bold text-[#64748B]">${b.rank}</td>
-              <td class="py-2.5 px-3 font-bold text-[#0F172A] hover:text-[#1E3A8A]">
+              <td class="py-2.5 px-3 font-bold text-[#1E293B] hover:text-[#14213D] whitespace-nowrap">
                 <a href="#/bowling/players/${b.bowler_id}">${b.bowler_name}</a>
               </td>
               ${this.state.pcsScope === 'season' ? `<td class="py-2.5 px-3 text-center font-mono text-[#64748B]">${b.season || '—'}</td>` : ''}
@@ -500,14 +514,14 @@ export class BowlingLeaderboard {
               <td class="py-2.5 px-3 text-center font-mono">${formatEconomy(b.economy)}</td>
               <td class="py-2.5 px-3 text-center font-mono text-[#64748B]">${b.strike_rate ? b.strike_rate.toFixed(1) : '—'}</td>
               <td class="py-2.5 px-3 text-right font-mono text-[#64748B]">${formatPCS(b.pcs_raw)}</td>
-              <td class="py-2.5 px-3 text-right font-black text-[#1E3A8A] text-sm">${formatPCS(b.pcs_shrunk)}</td>
+              <td class="py-2.5 px-3 text-right font-black text-[#14213D] text-sm">${formatPCS(b.pcs_shrunk)}</td>
               <td class="py-2.5 px-3 text-center">
                 <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${getPCSBadgeClass(b.pcs_shrunk)}">
                   ${b.pcs_shrunk > 50.00 ? '+Pressure' : b.pcs_shrunk < 50.00 ? '-Leakage' : 'Neutral'}
                 </span>
               </td>
               <td class="py-2.5 px-3 text-center">
-                <a href="#/bowling/players/${b.bowler_id}" class="text-[11px] font-bold text-[#1E3A8A] hover:underline">Profile &rarr;</a>
+                <a href="#/bowling/players/${b.bowler_id}" class="text-[11px] font-bold text-[#BE185D] hover:underline">Profile &rarr;</a>
               </td>
             </tr>
           `).join('')}

@@ -131,14 +131,14 @@ export function renderPreMatchWpRows(stageObj, teamAName, teamBName) {
           <span class="w-1.5 h-1.5 rounded-full bg-[#EC4899] flex-shrink-0"></span>
           <span class="truncate">${nameA}</span>
         </span>
-        <span class="font-mono font-black text-[#DB2777] whitespace-nowrap">${pA}%</span>
+        <span class="font-mono font-black text-[#BE185D] whitespace-nowrap">${pA}%</span>
       </div>
       <div class="flex items-center justify-between gap-2">
         <span class="inline-flex items-center gap-1.5 text-[#334155] font-semibold truncate" title="${nameB}">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#3B82F6] flex-shrink-0"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#14213D] flex-shrink-0"></span>
           <span class="truncate">${nameB}</span>
         </span>
-        <span class="font-mono font-black text-[#2563EB] whitespace-nowrap">${pB}%</span>
+        <span class="font-mono font-black text-[#14213D] whitespace-nowrap">${pB}%</span>
       </div>
     </div>
   `;
@@ -261,32 +261,32 @@ export class MatchWormGraph {
     this.container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
         <!-- Header & Match Switcher -->
-        <section class="hero-gradient-batting rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
+        <section class="hero-navy rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-white/20 text-white">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EC4899] text-white">
                   Win Probability Worm &amp; HPP Match View
                 </span>
-                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-[#1E3A8A]/60 text-white border border-white/20">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white border border-white/20">
                   Match #${escapeHtml(m.match_id)}
                 </span>
-                <span class="text-xs text-white/90 font-mono">${escapeHtml(m.match_date)} &bull; ${escapeHtml(m.venue_name)}</span>
+                <span class="text-xs text-[#CBD5E1] font-mono">${escapeHtml(m.match_date)} &bull; ${escapeHtml(m.venue_name)}</span>
               </div>
               <h1 id="page-main-heading" tabindex="-1" class="hero-title-fluid font-black text-white tracking-tight">
                 ${escapeHtml(m.team_a_name)} vs ${escapeHtml(m.team_b_name)}
               </h1>
-              <p class="text-xs text-white/90 mt-1">
-                ${escapeHtml(m.comp_name)} &bull; <strong>${escapeHtml(m.result_text || 'Completed')}</strong>
+              <p class="text-xs text-[#E2E8F0] mt-1">
+                ${escapeHtml(m.comp_name)} &bull; <strong class="text-white">${escapeHtml(m.result_text || 'Completed')}</strong>
                 ${m.target_score ? ` &bull; Target: ${m.target_score}` : ''}
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <a href="#/bowling/match/${encodeURIComponent(m.match_id)}" class="px-3.5 py-2 rounded-xl bg-white text-[#1E3A8A] hover:bg-[#EFF6FF] font-bold text-xs shadow-sm transition">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a href="#/bowling/match/${encodeURIComponent(m.match_id)}" class="px-3.5 py-2 rounded-lg bg-white text-[#14213D] hover:bg-[#E8EEF8] font-bold text-xs shadow-xs transition">
                 Bowling Spells &amp; PCS &rarr;
               </a>
-              <a href="#/batting/dashboard" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs transition">
+              <a href="#/batting/dashboard" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs transition">
                 HPP Dashboard
               </a>
             </div>
@@ -295,20 +295,20 @@ export class MatchWormGraph {
           <!-- Match Filter & Picker Bar -->
           <div class="pt-3 border-t border-white/20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label for="wm-season" class="block text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1">Season</label>
-              <select id="wm-season" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#0F172A] rounded-xl border-0">
+              <label for="wm-season" class="block text-[10px] font-bold uppercase tracking-wider text-[#CBD5E1] mb-1">Season</label>
+              <select id="wm-season" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#1E293B] rounded-lg border-0">
                 ${seasonOpts}
               </select>
             </div>
             <div>
-              <label for="wm-team" class="block text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1">Filter by Team</label>
-              <select id="wm-team" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#0F172A] rounded-xl border-0">
+              <label for="wm-team" class="block text-[10px] font-bold uppercase tracking-wider text-[#CBD5E1] mb-1">Filter by Team</label>
+              <select id="wm-team" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#1E293B] rounded-lg border-0">
                 ${teamOpts}
               </select>
             </div>
             <div class="sm:col-span-2">
-              <label for="wm-match-select" class="block text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1">Select Match (${this.matchesList.length} shown of 798)</label>
-              <select id="wm-match-select" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#0F172A] rounded-xl border-0">
+              <label for="wm-match-select" class="block text-[10px] font-bold uppercase tracking-wider text-[#CBD5E1] mb-1">Select Match (${this.matchesList.length} shown of 798)</label>
+              <select id="wm-match-select" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#1E293B] rounded-lg border-0">
                 ${matchOpts.join('')}
               </select>
             </div>
@@ -317,38 +317,38 @@ export class MatchWormGraph {
 
         <!-- Milestones Strip -->
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Match Probability Milestones">
-          <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 shadow-sm border-t-4 border-t-[#3B82F6] space-y-2">
+          <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-4 shadow-xs border-t-3 border-t-[#14213D] space-y-2">
             <div>
               <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B] mb-1">Pre-Match WP (Stage A/B)</div>
               <div id="wm-prematch-stage-a">${stageARows}</div>
             </div>
-            <div class="pt-2 border-t border-[#F1F5F9]">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-[#1E3A8A] mb-1">Toss / XI Adjusted</div>
+            <div class="pt-2 border-t border-[#E2E8F0]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#14213D] mb-1">Toss / XI Adjusted</div>
               <div id="wm-prematch-stage-b">${stageBRows}</div>
             </div>
           </div>
-          <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 shadow-sm border-t-4 border-t-[#EC4899]">
+          <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-4 shadow-xs border-t-3 border-t-[#EC4899] tabular-nums">
             <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Innings Break Split</div>
-            <div class="text-sm font-black text-[#0F172A] mt-1">
+            <div class="text-sm font-black text-[#14213D] mt-1">
               ${inn1End ? `${escapeHtml(m.team_a_name)} ${(inn1End.team_a_prob * 100).toFixed(1)}%` : '—'}
             </div>
             <div class="text-[11px] text-[#64748B] mt-0.5">
               ${inn1End ? `1st Inn: ${inn1End.score}/${inn1End.wickets} &bull; Target ${m.target_score || '—'}` : '—'}
             </div>
           </div>
-          <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 shadow-sm border-t-4 border-t-[#1E3A8A]">
+          <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-4 shadow-xs border-t-3 border-t-[#14213D] tabular-nums">
             <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Selected Ball State</div>
-            <div id="wm-live-score" class="text-sm font-black text-[#0F172A] mt-1">
+            <div id="wm-live-score" class="text-sm font-black text-[#14213D] mt-1">
               ${curPt ? `Inn ${curPt.innings} &bull; Ov ${curPt.over_ball} &bull; ${curPt.score}/${curPt.wickets}` : '—'}
             </div>
             <div id="wm-live-event" class="text-[11px] text-[#64748B] mt-0.5 truncate">
               ${curPt ? `${escapeHtml(curPt.event_label)} (${escapeHtml(curPt.striker_name)} vs ${escapeHtml(curPt.bowler_name)})` : '—'}
             </div>
           </div>
-          <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 shadow-sm border-t-4 border-t-[#16A34A]">
+          <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-4 shadow-xs border-t-3 border-t-[#16A34A] tabular-nums">
             <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Live Win Probability</div>
             <div id="wm-live-probs" class="text-sm font-black mt-1">
-              ${curPt ? `<span class="text-[#DB2777]">${escapeHtml(m.team_a_name)} ${(curPt.team_a_prob * 100).toFixed(1)}%</span> &bull; <span class="text-[#2563EB]">${escapeHtml(m.team_b_name)} ${(curPt.team_b_prob * 100).toFixed(1)}%</span>` : '—'}
+              ${curPt ? `<span class="text-[#BE185D]">${escapeHtml(m.team_a_name)} ${(curPt.team_a_prob * 100).toFixed(1)}%</span> &bull; <span class="text-[#14213D]">${escapeHtml(m.team_b_name)} ${(curPt.team_b_prob * 100).toFixed(1)}%</span>` : '—'}
             </div>
             <div id="wm-live-delta" class="text-[11px] text-[#64748B] mt-0.5">
               ${curPt ? `Swing: ${formatSigned(curPt.delta_team_a_prob * 100, 1)}% &bull; ${curPt.runs_required !== null ? `Need ${curPt.runs_required} off ${curPt.legal_balls_remaining}` : 'Setting Target'}` : '—'}
@@ -358,18 +358,18 @@ export class MatchWormGraph {
 
         <!-- Main Interactive Worm Graph + Key Moments -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-5" aria-label="Interactive Win Probability Worm Chart">
-          <div class="lg:col-span-2 bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="lg:col-span-2 card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-base font-black text-[#0F172A]">Win Probability Trajectory</h2>
+                <h2 class="text-base font-black text-[#14213D]">Win Probability Trajectory</h2>
                 <p class="text-[11px] text-[#64748B]">Hover any delivery for ball-by-ball telemetry; drag scrubber to replay match momentum.</p>
               </div>
               <div class="flex items-center gap-3 text-xs font-bold">
-                <span class="inline-flex items-center gap-1.5 text-[#DB2777]">
+                <span class="inline-flex items-center gap-1.5 text-[#BE185D]">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#EC4899]"></span>${escapeHtml(m.team_a_name)}
                 </span>
-                <span class="inline-flex items-center gap-1.5 text-[#2563EB]">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#3B82F6]"></span>${escapeHtml(m.team_b_name)}
+                <span class="inline-flex items-center gap-1.5 text-[#14213D]">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#14213D]"></span>${escapeHtml(m.team_b_name)}
                 </span>
               </div>
             </div>
@@ -379,12 +379,12 @@ export class MatchWormGraph {
             </div>
 
             <!-- Interactive Scrubber & Playback Controls -->
-            <div class="pt-3 border-t border-[#F1F5F9] flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="pt-3 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center gap-3">
               <div class="flex items-center gap-2">
-                <button type="button" id="wm-play-btn" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#EC4899] text-white text-xs font-bold shadow-xs hover:opacity-95 transition">
+                <button type="button" id="wm-play-btn" class="btn-pink text-xs px-3.5 py-1.5">
                   ▶ Replay
                 </button>
-                <button type="button" id="wm-end-btn" class="px-2.5 py-1.5 rounded-xl bg-[#F1F5F9] text-[#334155] text-xs font-bold hover:bg-[#E2E8F0] transition">
+                <button type="button" id="wm-end-btn" class="btn-secondary text-xs px-2.5 py-1.5">
                   Full Match
                 </button>
               </div>
@@ -396,25 +396,25 @@ export class MatchWormGraph {
           </div>
 
           <!-- Key Turning Points Panel -->
-          <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs flex flex-col justify-between space-y-4">
             <div>
-              <h2 class="text-base font-black text-[#0F172A]">Key Turning Points</h2>
+              <h2 class="text-base font-black text-[#14213D]">Key Turning Points</h2>
               <p class="text-[11px] text-[#64748B] mb-3">Click any turning point to jump the scrubber directly to that delivery.</p>
               <div id="wm-turning-points-list" class="space-y-2.5">
                 ${turningPoints.length === 0 ? `<div class="text-xs text-[#64748B]">No key moments recorded for this match.</div>` : turningPoints.map((mom) => `
-                  <button type="button" data-jump-ball="${mom.ball_index ?? ''}" class="w-full text-left p-3 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#BFDBFE] transition">
+                  <button type="button" data-jump-ball="${mom.ball_index ?? ''}" class="w-full text-left p-3 rounded-xl bg-[#F8FAFC] hover:bg-[#E8EEF8]/65 border border-[#E2E8F0] hover:border-[#14213D]/40 transition">
                     <div class="flex items-center justify-between gap-2 mb-1">
                       <span class="badge-pink">Inn ${mom.innings} &bull; Ov ${escapeHtml(mom.over_ball)}</span>
-                      <span class="font-mono text-xs font-black text-[#1E3A8A]">Δ ${(Math.abs(mom.delta_prob || 0) * 100).toFixed(1)}%</span>
+                      <span class="font-mono text-xs font-black text-[#14213D]">Δ ${(Math.abs(mom.delta_prob || 0) * 100).toFixed(1)}%</span>
                     </div>
-                    <div class="text-xs font-bold text-[#0F172A]">${escapeHtml(mom.event_summary)}</div>
-                    <div class="text-[11px] text-[#64748B] mt-0.5">${escapeHtml(mom.score_context)} &bull; Favored: <strong>${escapeHtml(mom.team_favored)}</strong></div>
+                    <div class="text-xs font-bold text-[#1E293B]">${escapeHtml(mom.event_summary)}</div>
+                    <div class="text-[11px] text-[#64748B] mt-0.5">${escapeHtml(mom.score_context)} &bull; Favored: <strong class="text-[#14213D]">${escapeHtml(mom.team_favored)}</strong></div>
                   </button>
                 `).join('')}
               </div>
             </div>
 
-            <div class="pt-3 border-t border-[#F1F5F9] text-[11px] text-[#64748B]">
+            <div class="pt-3 border-t border-[#E2E8F0] text-[11px] text-[#64748B]">
               <strong>Calibration:</strong> ${escapeHtml(m.calibration_method || 'Production calibrated')} (${escapeHtml(m.prediction_provenance || 'validated')})
             </div>
           </div>
@@ -435,15 +435,15 @@ export class MatchWormGraph {
   }
 
   _renderInningsScorecard(innNum, teamName, stints) {
-    const accent = innNum === 1 ? 'border-t-[#EC4899]' : 'border-t-[#3B82F6]';
+    const accent = innNum === 1 ? 'border-t-[#EC4899]' : 'border-t-[#14213D]';
     const batted = stints.filter((s) => !s.is_dnb);
     const dnbCount = stints.length - batted.length;
 
     return `
-      <div class="bg-white border border-[#E2E8F0] border-t-4 ${accent} rounded-2xl shadow-sm overflow-hidden">
+      <div class="card-base bg-white border border-[#E2E8F0] border-t-3 ${accent} rounded-xl shadow-xs overflow-hidden">
         <div class="px-5 py-3.5 border-b border-[#E2E8F0] bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-black text-[#0F172A]">Innings ${innNum} — ${escapeHtml(teamName || 'Team')} Batting HPP Breakdown</h2>
+            <h2 class="text-sm font-black text-[#14213D]">Innings ${innNum} — ${escapeHtml(teamName || 'Team')} Batting HPP Breakdown</h2>
             <p class="text-[11px] text-[#64748B]">${batted.length} Batted${dnbCount > 0 ? ` &bull; ${dnbCount} Not Batted (DNB excluded from averages)` : ''}</p>
           </div>
         </div>
@@ -451,7 +451,7 @@ export class MatchWormGraph {
         <div class="table-wrapper" tabindex="0" role="region" aria-label="Innings ${innNum} Batting HPP Scorecard">
           <table class="text-xs text-left">
             <caption class="visually-hidden">Innings ${innNum} batting HPP scorecard for ${escapeHtml(teamName)}</caption>
-            <thead class="bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-wider text-[#64748B] border-b border-[#E2E8F0]">
+            <thead class="table-navy-head">
               <tr>
                 <th scope="col" class="py-2.5 px-3">Batter</th>
                 <th scope="col" class="py-2.5 px-3 text-right">Runs (Balls)</th>
@@ -464,14 +464,14 @@ export class MatchWormGraph {
                 <th scope="col" class="py-2.5 px-3 text-right">HPC</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#F1F5F9]">
+            <tbody class="divide-y divide-[#E2E8F0] tabular-nums">
               ${stints.map((s) => {
                 const profHref = `#/batting/players/${encodeURIComponent(s.name)}`;
                 if (s.is_dnb) {
                   return `
                     <tr class="bg-[#F8FAFC]/80">
                       <th scope="row" class="py-2.5 px-3 font-semibold text-[#475569] whitespace-nowrap">
-                        <a href="${profHref}" class="hover:text-[#DB2777]">${escapeHtml(s.name)}</a>
+                        <a href="${profHref}" class="hover:text-[#BE185D]">${escapeHtml(s.name)}</a>
                       </th>
                       <td class="py-2.5 px-3 text-right italic text-[#64748B] font-semibold">Not Batted</td>
                       <td class="py-2.5 px-3 text-center text-[#94A3B8]">—</td>
@@ -485,15 +485,15 @@ export class MatchWormGraph {
                   `;
                 }
                 return `
-                  <tr class="hover:bg-[#F8FAFC] transition">
-                    <th scope="row" class="py-2.5 px-3 font-bold text-[#0F172A] whitespace-nowrap">
-                      <a href="${profHref}" class="hover:text-[#DB2777]">${escapeHtml(s.name)}</a>
+                  <tr class="hover:bg-[#FCE7F3]/25 transition">
+                    <th scope="row" class="py-2.5 px-3 font-bold text-[#14213D] whitespace-nowrap">
+                      <a href="${profHref}" class="hover:text-[#BE185D]">${escapeHtml(s.name)}</a>
                     </th>
-                    <td class="py-2.5 px-3 text-right font-mono font-bold text-[#0F172A] whitespace-nowrap">${s.runs} <span class="text-[#64748B] font-normal">(${s.balls})</span></td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-[#14213D] whitespace-nowrap">${s.runs} <span class="text-[#64748B] font-normal">(${s.balls})</span></td>
                     <td class="py-2.5 px-3 text-center font-mono text-[#475569]">${s.fours} / ${s.sixes}</td>
                     <td class="py-2.5 px-3 text-right font-mono text-[#64748B]">${s.exp_runs !== null ? s.exp_runs.toFixed(1) : '—'}</td>
                     <td class="py-2.5 px-3 text-right font-mono font-semibold ${getSignedColorClass(s.rae)}">${formatSigned(s.rae, 2)}</td>
-                    <td class="py-2.5 px-3 text-right font-mono text-[#1E3A8A] whitespace-nowrap">${s.mean_p !== null ? s.mean_p.toFixed(1) : '—'} <span class="text-[#94A3B8] text-[10px]">(${s.peak_p !== null ? s.peak_p.toFixed(0) : '—'})</span></td>
+                    <td class="py-2.5 px-3 text-right font-mono text-[#14213D] whitespace-nowrap">${s.mean_p !== null ? s.mean_p.toFixed(1) : '—'} <span class="text-[#94A3B8] text-[10px]">(${s.peak_p !== null ? s.peak_p.toFixed(0) : '—'})</span></td>
                     <td class="py-2.5 px-3 text-center">${getPressureTierBadge(s.tier)}</td>
                     <td class="py-2.5 px-3 text-center text-[#64748B] whitespace-nowrap">${s.is_out ? escapeHtml(s.dismissal_type || 'Out') : 'Not Out'}</td>
                     <td class="py-2.5 px-3 text-right font-mono font-black ${getSignedColorClass(s.hpc)}">${formatSigned(s.hpc, 2)}</td>
@@ -525,7 +525,7 @@ export class MatchWormGraph {
     if (scoreEl) scoreEl.textContent = `Inn ${pt.innings} • Ov ${pt.over_ball} • ${pt.score}/${pt.wickets}`;
     if (eventEl) eventEl.textContent = `${pt.event_label} (${pt.striker_name} vs ${pt.bowler_name})`;
     if (probEl) {
-      probEl.innerHTML = `<span class="text-[#DB2777]">${escapeHtml(this.matchData.team_a_name)} ${(pt.team_a_prob * 100).toFixed(1)}%</span> &bull; <span class="text-[#2563EB]">${escapeHtml(this.matchData.team_b_name)} ${(pt.team_b_prob * 100).toFixed(1)}%</span>`;
+      probEl.innerHTML = `<span class="text-[#BE185D]">${escapeHtml(this.matchData.team_a_name)} ${(pt.team_a_prob * 100).toFixed(1)}%</span> &bull; <span class="text-[#14213D]">${escapeHtml(this.matchData.team_b_name)} ${(pt.team_b_prob * 100).toFixed(1)}%</span>`;
     }
     if (deltaEl) {
       const ctx = pt.runs_required !== null ? `Need ${pt.runs_required} off ${pt.legal_balls_remaining}` : 'Setting Target';
@@ -659,14 +659,14 @@ export class MatchWormGraph {
         // Innings break line
         if (innBreakIdx > 0) {
           const xBreak = x.getPixelForValue(innBreakIdx);
-          c.strokeStyle = '#1E3A8A';
+          c.strokeStyle = '#14213D';
           c.lineWidth = 1.25;
           c.setLineDash([4, 4]);
           c.beginPath();
           c.moveTo(xBreak, top);
           c.lineTo(xBreak, bottom);
           c.stroke();
-          c.fillStyle = '#1E3A8A';
+          c.fillStyle = '#14213D';
           c.font = 'bold 10px sans-serif';
           c.fillText('Innings Break', xBreak + 5, top + 12);
         }
@@ -688,14 +688,14 @@ export class MatchWormGraph {
             fill: false,
             tension: 0.2,
             pointRadius: pts.map((p) => (p.is_wicket ? 4 : 0)),
-            pointBackgroundColor: '#1E3A8A',
+            pointBackgroundColor: '#14213D',
             pointHoverRadius: 6,
           },
           {
             label: `${m.team_b_name} Win %`,
             data: pts.map((p) => +(p.team_b_prob * 100).toFixed(2)),
-            borderColor: '#3B82F6',
-            backgroundColor: 'rgba(59, 130, 246, 0.08)',
+            borderColor: '#14213D',
+            backgroundColor: 'rgba(20, 33, 61, 0.08)',
             borderWidth: 2.5,
             fill: false,
             tension: 0.2,
@@ -717,7 +717,7 @@ export class MatchWormGraph {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#0F172A',
+            backgroundColor: '#14213D',
             titleColor: '#FFFFFF',
             bodyColor: '#E2E8F0',
             padding: 10,

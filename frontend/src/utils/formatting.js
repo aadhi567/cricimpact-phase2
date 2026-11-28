@@ -89,11 +89,11 @@ export function safeValue(val, fallback = '—') {
  * Get CSS badge classes based on numeric contribution sign.
  */
 export function getContributionBadgeClass(val) {
-  if (val === null || val === undefined || isNaN(val)) return 'badge-blue';
+  if (val === null || val === undefined || isNaN(val)) return 'badge-navy';
   const num = Number(val);
   if (num > 0) return 'badge-positive';
   if (num < 0) return 'badge-negative';
-  return 'badge-blue';
+  return 'badge-navy';
 }
 
 /**

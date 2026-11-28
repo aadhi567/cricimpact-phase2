@@ -57,47 +57,47 @@ export class BowlingDashboard {
     const pcs = this.pcsData;
 
     this.container.innerHTML = `
-      <div class="space-y-8 animate-fade-in">
+      <div class="space-y-7 animate-fade-in">
         <!-- Hero Section -->
-        <div class="hero-gradient rounded-2xl p-6 md:p-8 shadow-sm relative overflow-hidden">
+        <section class="hero-navy rounded-2xl p-6 md:p-8 shadow-md relative overflow-hidden">
           <div class="relative z-10 max-w-4xl">
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-white/20 text-white backdrop-blur-sm">
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-[#EC4899] text-white shadow-xs">
                 Bowling Contribution Model
               </span>
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#1E3A8A]/60 text-white backdrop-blur-sm border border-white/20">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white/10 text-[#F8FAFC] border border-white/20">
                 + Pressure Contribution Score (PCS)
               </span>
-              <span class="text-xs text-white/90 font-mono">
+              <span class="text-xs text-[#CBD5E1] font-mono">
                 ${formatNumber(data.total_matches)} Matches &bull; ${formatNumber(data.total_deliveries)} Deliveries &bull; ${formatNumber(data.total_spells)} Spells
               </span>
             </div>
-            <h1 class="text-2xl md:text-3xl font-black text-white tracking-tight">Bowling Analytics Dashboard</h1>
-            <p class="text-xs md:text-sm text-white/90 mt-2 max-w-2xl leading-relaxed">
+            <h1 id="page-main-heading" tabindex="-1" class="hero-title-fluid font-black text-white tracking-tight">Bowling Analytics Dashboard</h1>
+            <p class="text-xs md:text-sm text-[#E2E8F0] mt-2 max-w-2xl leading-relaxed">
               Context-dependent bowling evaluation. Unifies Expected Runs Prevented (ERP),
               Wicket Quality Multipliers (WQM), Match Leverage, Bowler Win Probability Added (bWPA),
               and the independent Bowling Pressure Contribution Score (PCS).
             </p>
           </div>
-        </div>
+        </section>
 
         <!-- BCM KPI Cards Grid (8 Cards) -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-black text-[#0F172A] uppercase tracking-wider flex items-center gap-2">
+            <h2 class="text-sm font-black text-[#14213D] uppercase tracking-wider flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-[#EC4899]"></span>
               Core Contribution Telemetry (BCM)
             </h2>
-            <span class="text-[11px] text-[#64748B]">Runs & Win Probability Dimensions</span>
+            <span class="text-[11px] font-medium text-[#64748B]">Runs &amp; Win Probability Dimensions</span>
           </div>
 
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             ${renderMetricCard({
               title: 'Matches Evaluated',
               value: formatNumber(data.total_matches),
               unit: 'Matches',
               subtitle: 'Standard T20 matches (2022-2026)',
-              accent: 'blue',
+              accent: 'navy',
               tooltip: 'Standard regulation T20 matches',
             })}
             ${renderMetricCard({
@@ -113,7 +113,7 @@ export class BowlingDashboard {
               value: formatNumber(data.total_wickets),
               unit: 'Wickets',
               subtitle: 'Bowler-credited dismissals',
-              accent: 'deep-blue',
+              accent: 'navy',
               tooltip: 'Excludes run-outs and non-bowler wickets',
             })}
             ${renderMetricCard({
@@ -121,7 +121,7 @@ export class BowlingDashboard {
               value: formatNumber(data.legal_balls),
               unit: 'Balls',
               subtitle: 'Excludes wides & no-balls',
-              accent: 'blue',
+              accent: 'pink',
               tooltip: 'Legal deliveries in corpus',
             })}
             ${renderMetricCard({
@@ -129,7 +129,7 @@ export class BowlingDashboard {
               value: formatEconomy(data.overall_economy),
               unit: 'RPO',
               subtitle: 'Runs per 6 legal balls',
-              accent: 'pink',
+              accent: 'navy',
               tooltip: 'Runs conceded * 6.0 / legal balls',
             })}
             ${renderMetricCard({
@@ -137,7 +137,7 @@ export class BowlingDashboard {
               value: formatPercent(data.dot_ball_pct),
               unit: '',
               subtitle: 'Corpus pressure baseline',
-              accent: 'blue',
+              accent: 'pink',
               tooltip: 'Dot balls / legal deliveries',
             })}
             ${renderMetricCard({
@@ -145,7 +145,7 @@ export class BowlingDashboard {
               value: formatBCS(dist.mean),
               unit: 'Runs',
               subtitle: `${dist.positive_share_pct}% spells positive`,
-              accent: 'deep-blue',
+              accent: 'navy',
               tooltip: 'Average Bowling Contribution Score per match spell',
             })}
             ${renderMetricCard({
@@ -160,12 +160,12 @@ export class BowlingDashboard {
         </div>
 
         <!-- Contribution Overview Charts -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- BCS Distribution Chart -->
-          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm lg:col-span-2">
+          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-xl shadow-xs lg:col-span-2">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-sm font-bold text-[#0F172A]">Spell BCS Contribution Distribution</h3>
+                <h3 class="text-sm font-bold text-[#14213D]">Spell BCS Contribution Distribution</h3>
                 <span class="text-xs text-[#64748B]">Mean: +${dist.mean.toFixed(2)} runs &bull; Median: +${dist.median.toFixed(2)} runs &bull; Std: ${dist.std.toFixed(2)}</span>
               </div>
               <span class="badge-pink">N = 9,482 Spells</span>
@@ -176,18 +176,18 @@ export class BowlingDashboard {
           </div>
 
           <!-- Positive vs Negative Share Doughnut -->
-          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm flex flex-col justify-between">
+          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-xl shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-2">
-                <h3 class="text-sm font-bold text-[#0F172A]">Spell Outcome Distribution</h3>
-                <span class="badge-blue">Binary Share</span>
+                <h3 class="text-sm font-bold text-[#14213D]">Spell Outcome Distribution</h3>
+                <span class="badge-navy">Binary Share</span>
               </div>
               <p class="text-xs text-[#64748B] mb-4">Proportion of bowling spells delivering positive vs negative contribution.</p>
               <div class="h-48 relative">
                 <canvas id="bcs-share-chart"></canvas>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-2 text-center text-xs pt-3 border-t border-[#F1F5F9]">
+            <div class="grid grid-cols-2 gap-2 text-center text-xs pt-3 border-t border-[#E2E8F0] tabular-nums">
               <div>
                 <span class="text-[10px] font-bold text-[#16A34A] uppercase block">Positive BCS</span>
                 <span class="text-sm font-black text-[#16A34A]">${dist.positive_share_pct}%</span>
@@ -204,54 +204,55 @@ export class BowlingDashboard {
         <div>
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h2 class="text-base font-black text-[#0F172A]">Match Phase Performance Partition</h2>
+              <h2 class="text-base font-black text-[#14213D]">Match Phase Performance Partition</h2>
               <span class="text-xs text-[#64748B]">Independent contribution dynamics across Powerplay, Middle, and Death overs</span>
             </div>
-            <a href="#/bowling/leaderboard?phase=death" class="text-xs font-bold text-[#DB2777] hover:underline">Explore Death Overs Leaderboard &rarr;</a>
+            <a href="#/bowling/leaderboard?phase=death" class="text-xs font-bold text-[#BE185D] hover:underline">Explore Death Overs Leaderboard &rarr;</a>
           </div>
           ${renderPhasePanels(data.phase_breakdown)}
         </div>
 
         <!-- Top Bowling Performers Table -->
-        <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div class="card-base bg-white border border-[#E2E8F0] rounded-xl shadow-xs overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="text-sm font-black text-[#0F172A]">Top All-Time Bowlers by Career Contribution (BCM)</h3>
+              <h3 class="text-sm font-black text-[#14213D]">Top All-Time Bowlers by Career Contribution (BCM)</h3>
               <span class="text-xs text-[#64748B]">Ranked by total Bowling Contribution Score (BCS) &bull; Click player for full dossier</span>
             </div>
             <a href="#/bowling/leaderboard" class="btn-secondary text-xs px-3 py-1.5 self-start sm:self-auto">View Full 638 Leaderboard &rarr;</a>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left">
-              <thead class="bg-[#F8FAFC] text-[#64748B] font-bold uppercase text-[10px] border-b border-[#E2E8F0]">
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Top All-Time Bowlers by Career Contribution">
+            <table class="text-xs text-left">
+              <caption class="visually-hidden">Top 10 career bowlers ranked by total BCS and bWPA</caption>
+              <thead class="table-navy-head">
                 <tr>
-                  <th class="py-2.5 px-3 text-center">Rank</th>
-                  <th class="py-2.5 px-3">Bowler Name</th>
-                  <th class="py-2.5 px-3 text-center">Matches</th>
-                  <th class="py-2.5 px-3 text-center">Overs</th>
-                  <th class="py-2.5 px-3 text-center">Wickets</th>
-                  <th class="py-2.5 px-3 text-center">Economy</th>
-                  <th class="py-2.5 px-3 text-right">Total BCS</th>
-                  <th class="py-2.5 px-3 text-right">Total bWPA</th>
-                  <th class="py-2.5 px-3 text-center">Action</th>
+                  <th scope="col" class="py-3 px-3 text-center">Rank</th>
+                  <th scope="col" class="py-3 px-3">Bowler Name</th>
+                  <th scope="col" class="py-3 px-3 text-center">Matches</th>
+                  <th scope="col" class="py-3 px-3 text-center">Overs</th>
+                  <th scope="col" class="py-3 px-3 text-center">Wickets</th>
+                  <th scope="col" class="py-3 px-3 text-center">Economy</th>
+                  <th scope="col" class="py-3 px-3 text-right">Total BCS</th>
+                  <th scope="col" class="py-3 px-3 text-right">Total bWPA</th>
+                  <th scope="col" class="py-3 px-3 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+              <tbody class="divide-y divide-[#E2E8F0] font-medium text-[#1E293B] tabular-nums">
                 ${data.top_career_bcs.map((b, idx) => `
-                  <tr class="hover:bg-[#FDF2F8]/50 transition cursor-pointer" onclick="window.location.hash='#/bowling/players/${b.bowler_id}'">
+                  <tr class="hover:bg-[#FCE7F3]/35 transition cursor-pointer" onclick="window.location.hash='#/bowling/players/${b.bowler_id}'">
                     <td class="py-2.5 px-3 text-center font-bold text-[#64748B]">${idx + 1}</td>
-                    <td class="py-2.5 px-3 font-bold text-[#0F172A] hover:text-[#DB2777]">
+                    <td class="py-2.5 px-3 font-bold text-[#1E293B] hover:text-[#BE185D] whitespace-nowrap">
                       <a href="#/bowling/players/${b.bowler_id}">${b.bowler_name}</a>
                     </td>
                     <td class="py-2.5 px-3 text-center">${b.matches}</td>
                     <td class="py-2.5 px-3 text-center font-mono">${b.overs.toFixed(1)}</td>
                     <td class="py-2.5 px-3 text-center font-bold">${b.wickets}</td>
                     <td class="py-2.5 px-3 text-center font-mono">${b.economy.toFixed(2)}</td>
-                    <td class="py-2.5 px-3 text-right font-black text-[#2563EB]">${formatBCS(b.total_bcs)}</td>
-                    <td class="py-2.5 px-3 text-right font-mono text-[#0F172A]">${formatBWPA(b.total_bwpa)}</td>
+                    <td class="py-2.5 px-3 text-right font-black text-[#14213D]">${formatBCS(b.total_bcs)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono text-[#1E293B]">${formatBWPA(b.total_bwpa)}</td>
                     <td class="py-2.5 px-3 text-center">
-                      <a href="#/bowling/players/${b.bowler_id}" class="text-[11px] font-bold text-[#DB2777] hover:underline">View &rarr;</a>
+                      <a href="#/bowling/players/${b.bowler_id}" class="text-[11px] font-bold text-[#BE185D] hover:underline">View &rarr;</a>
                     </td>
                   </tr>
                 `).join('')}
@@ -287,19 +288,19 @@ export class BowlingDashboard {
     return `
       <!-- ========================================================================= -->
       <!-- DEDICATED SECTION: Bowling Pressure Contribution Score (PCS)             -->
-      <!-- Deep Navy Accent (#1E3A8A) Harmonized with Pink + Blue Design System     -->
+      <!-- Dark Navy (#14213D) Harmonized with Pink (#EC4899) Design System          -->
       <!-- ========================================================================= -->
-      <div class="space-y-6 pt-4 border-t-2 border-[#E2E8F0]">
+      <div class="space-y-6 pt-5 border-t-2 border-[#E2E8F0]">
         <!-- PCS Section Header -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-r from-[#1E3A8A]/5 via-white to-[#3B82F6]/5 p-5 rounded-2xl border border-[#CBD5E1] shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-r from-[#14213D]/5 via-white to-[#EC4899]/5 p-5 rounded-xl border border-[#CBD5E1] shadow-xs">
           <div>
             <div class="flex items-center gap-2 mb-1.5">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#1E3A8A] text-white">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#14213D] text-white">
                 Independent Analytical Layer
               </span>
-              <span class="text-xs text-[#1E3A8A] font-bold font-mono">B7.5 Certified Production Pipeline</span>
+              <span class="text-xs text-[#14213D] font-bold font-mono">B7.5 Certified Production Pipeline</span>
             </div>
-            <h2 class="text-xl md:text-2xl font-black text-[#0F172A] tracking-tight">
+            <h2 class="text-xl md:text-2xl font-black text-[#14213D] tracking-tight">
               Bowling Pressure Contribution Score (PCS)
             </h2>
             <p class="text-xs text-[#64748B] mt-1 max-w-2xl">
@@ -309,23 +310,23 @@ export class BowlingDashboard {
           </div>
 
           <div class="flex items-center gap-2 self-start md:self-auto">
-            <a href="#/bowling/leaderboard" class="px-3 py-1.5 rounded-lg bg-[#1E3A8A] text-white text-xs font-bold hover:bg-[#1E293B] transition shadow-xs">
+            <a href="#/bowling/leaderboard" class="btn-navy text-xs">
               PCS Leaderboard &rarr;
             </a>
           </div>
         </div>
 
         <!-- Methodology Explainability Card (Section 12) -->
-        <div class="card-base p-5 bg-white border-l-4 border-l-[#1E3A8A] border border-[#E2E8F0] rounded-xl shadow-xs space-y-3">
+        <div class="card-base p-5 bg-white border-l-4 border-l-[#14213D] border border-[#E2E8F0] rounded-xl shadow-xs space-y-3">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
-            <div class="font-bold text-sm text-[#0F172A] flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#1E3A8A] shrink-0"></span>
+            <div class="font-bold text-sm text-[#1E293B] flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#14213D] shrink-0"></span>
               <span>What is PCS? (Bipolar 0–100 Pressure Contribution Scale — Not a Win Probability)</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-              <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">BCS = Runs-Equivalent</span>
-              <span class="px-2 py-0.5 rounded bg-pink-50 text-pink-700 border border-pink-200">bWPA = Win Probability</span>
-              <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1E3A8A] border border-[#BFDBFE]">PCS = Pressure Control</span>
+              <span class="px-2 py-0.5 rounded bg-[#E8EEF8] text-[#14213D] border border-[#CBD5E1]">BCS = Runs-Equivalent</span>
+              <span class="px-2 py-0.5 rounded bg-[#FCE7F3] text-[#BE185D] border border-[#FBCFE8]">bWPA = Win Probability</span>
+              <span class="px-2 py-0.5 rounded bg-[#14213D] text-white border border-[#14213D]">PCS = Pressure Control</span>
             </div>
           </div>
           <p class="text-xs text-[#475569] leading-relaxed">
@@ -344,7 +345,7 @@ export class BowlingDashboard {
             value: formatPCS(avgSpellPCS),
             unit: 'Scale [0-100]',
             subtitle: `Neutral = 50.00 (Low: ${formatPCS(worstSpell ? worstSpell.pcs_spell : 9.31)})`,
-            accent: 'deep-blue',
+            accent: 'navy',
             tooltip: 'Mean Bowling Pressure Contribution Score across 9,482 match spells',
           })}
           ${renderMetricCard({
@@ -352,7 +353,7 @@ export class BowlingDashboard {
             value: formatPCS(bestSpell ? bestSpell.pcs_spell : 98.02),
             unit: 'PCS',
             subtitle: bestSpell ? `${bestSpell.bowler_name}` : 'Record spell',
-            accent: 'blue',
+            accent: 'pink',
             tooltip: 'Highest single-spell pressure generation recorded in corpus',
           })}
           ${renderMetricCard({
@@ -360,7 +361,7 @@ export class BowlingDashboard {
             value: formatPCS(bestCareerBowler ? bestCareerBowler.pcs_career_shrunk : 64.14),
             unit: 'Shrunk',
             subtitle: bestCareerBowler ? `${bestCareerBowler.bowler_name} (#1)` : 'Top career',
-            accent: 'deep-blue',
+            accent: 'navy',
             tooltip: 'Top Empirical Bayes shrunk career PCS across all qualified bowlers',
           })}
           ${renderMetricCard({
@@ -376,7 +377,7 @@ export class BowlingDashboard {
             value: formatNumber(dist.positive_spells_count || 0),
             unit: `(${dist.positive_spells_pct}%)`,
             subtitle: 'Spells > 50.00 baseline',
-            accent: 'blue',
+            accent: 'navy',
             tooltip: 'Count and percentage of bowling spells generating positive net pressure',
           })}
           ${renderMetricCard({
@@ -390,15 +391,15 @@ export class BowlingDashboard {
         </div>
 
         <!-- PCS Distribution & Season Progression Visualizations -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- Bipolar Histogram Chart -->
-          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm lg:col-span-2">
+          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-xl shadow-xs lg:col-span-2">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-sm font-bold text-[#0F172A]">PCS Spell Distribution (Bipolar 0–100 Scale)</h3>
+                <h3 class="text-sm font-bold text-[#14213D]">PCS Spell Distribution (Bipolar 0–100 Scale)</h3>
                 <span class="text-xs text-[#64748B]">Mean: ${dist.mean.toFixed(2)} &bull; Median: ${dist.median.toFixed(2)} &bull; Std: ${dist.std.toFixed(2)} &bull; Neutral: 50.00</span>
               </div>
-              <span class="px-2.5 py-1 rounded text-xs font-bold bg-[#1E3A8A] text-white">N = 9,482 Spells</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#14213D] text-white">N = 9,482 Spells</span>
             </div>
             <div class="h-64 relative">
               <canvas id="pcs-dist-chart"></canvas>
@@ -406,18 +407,18 @@ export class BowlingDashboard {
           </div>
 
           <!-- Pressure Outcome Share Doughnut -->
-          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm flex flex-col justify-between">
+          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-xl shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-2">
-                <h3 class="text-sm font-bold text-[#0F172A]">Pressure Spell Outcomes</h3>
-                <span class="badge-blue">Ternary Split</span>
+                <h3 class="text-sm font-bold text-[#14213D]">Pressure Spell Outcomes</h3>
+                <span class="badge-navy">Ternary Split</span>
               </div>
               <p class="text-xs text-[#64748B] mb-4">Distribution of spells by positive, neutral, and negative pressure impact.</p>
               <div class="h-48 relative">
                 <canvas id="pcs-share-chart"></canvas>
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-1 text-center text-xs pt-3 border-t border-[#F1F5F9]">
+            <div class="grid grid-cols-3 gap-1 text-center text-xs pt-3 border-t border-[#E2E8F0] tabular-nums">
               <div>
                 <span class="text-[9px] font-bold text-[#16A34A] uppercase block">Positive (&gt;50)</span>
                 <span class="text-xs font-black text-[#16A34A]">${dist.positive_spells_pct}%</span>
@@ -436,13 +437,13 @@ export class BowlingDashboard {
 
         <!-- Season PCS Progression & Pressure Contribution Trends -->
         ${seasonTrends.length > 0 ? `
-          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm">
+          <div class="card-base p-5 bg-white border border-[#E2E8F0] rounded-xl shadow-xs">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h3 class="text-sm font-bold text-[#0F172A]">Season PCS Progression &amp; Positive Pressure Trend</h3>
+                <h3 class="text-sm font-bold text-[#14213D]">Season PCS Progression &amp; Positive Pressure Trend</h3>
                 <span class="text-xs text-[#64748B]">Average spell PCS and positive pressure spell share across T20 seasons (2022–2026)</span>
               </div>
-              <span class="px-2.5 py-1 rounded text-xs font-bold bg-[#EFF6FF] text-[#1E3A8A] border border-[#BFDBFE]">Multi-Season Trend</span>
+              <span class="badge-navy">Multi-Season Trend</span>
             </div>
             <div class="h-60 relative">
               <canvas id="pcs-season-trend-chart"></canvas>
@@ -451,10 +452,10 @@ export class BowlingDashboard {
         ` : ''}
 
         <!-- Top 10 Career Pressure Contributors Table -->
-        <div class="card-base p-5 bg-white border border-[#CBD5E1] rounded-2xl shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div class="card-base bg-white border border-[#CBD5E1] rounded-xl shadow-xs overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="text-sm font-black text-[#0F172A]">Top 10 Career Pressure Contributors (PCS)</h3>
+              <h3 class="text-sm font-black text-[#14213D]">Top 10 Career Pressure Contributors (PCS)</h3>
               <span class="text-xs text-[#64748B]">Ranked by Empirical Bayes Shrunk Career PCS &bull; Neutral anchor = 50.00</span>
             </div>
             <a href="#/bowling/leaderboard" class="btn-secondary text-xs px-3 py-1.5 self-start sm:self-auto">
@@ -462,28 +463,29 @@ export class BowlingDashboard {
             </a>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left">
-              <thead class="bg-[#F8FAFC] text-[#64748B] font-bold uppercase text-[10px] border-b border-[#E2E8F0]">
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Top 10 Career Pressure Contributors">
+            <table class="text-xs text-left">
+              <caption class="visually-hidden">Top 10 career bowlers ranked by Empirical Bayes Shrunk PCS</caption>
+              <thead class="table-navy-head">
                 <tr>
-                  <th class="py-2.5 px-3 text-center">Rank</th>
-                  <th class="py-2.5 px-3">Bowler Name</th>
-                  <th class="py-2.5 px-3">Team</th>
-                  <th class="py-2.5 px-3 text-center">Spells</th>
-                  <th class="py-2.5 px-3 text-center">Balls</th>
-                  <th class="py-2.5 px-3 text-center">Wickets</th>
-                  <th class="py-2.5 px-3 text-center">Economy</th>
-                  <th class="py-2.5 px-3 text-right">Raw PCS</th>
-                  <th class="py-2.5 px-3 text-right font-black text-[#1E3A8A]">Shrunk PCS</th>
-                  <th class="py-2.5 px-3 text-center">Status</th>
-                  <th class="py-2.5 px-3 text-center">Action</th>
+                  <th scope="col" class="py-3 px-3 text-center">Rank</th>
+                  <th scope="col" class="py-3 px-3">Bowler Name</th>
+                  <th scope="col" class="py-3 px-3">Team</th>
+                  <th scope="col" class="py-3 px-3 text-center">Spells</th>
+                  <th scope="col" class="py-3 px-3 text-center">Balls</th>
+                  <th scope="col" class="py-3 px-3 text-center">Wickets</th>
+                  <th scope="col" class="py-3 px-3 text-center">Economy</th>
+                  <th scope="col" class="py-3 px-3 text-right">Raw PCS</th>
+                  <th scope="col" class="py-3 px-3 text-right text-[#F9A8D4]">Shrunk PCS</th>
+                  <th scope="col" class="py-3 px-3 text-center">Status</th>
+                  <th scope="col" class="py-3 px-3 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#F1F5F9] font-medium text-[#0F172A]">
+              <tbody class="divide-y divide-[#E2E8F0] font-medium text-[#1E293B] tabular-nums">
                 ${topCareer.map((b, idx) => `
-                  <tr class="hover:bg-[#EFF6FF]/50 transition cursor-pointer" onclick="window.location.hash='#/bowling/players/${b.bowler_id}'">
+                  <tr class="hover:bg-[#FCE7F3]/35 transition cursor-pointer" onclick="window.location.hash='#/bowling/players/${b.bowler_id}'">
                     <td class="py-2.5 px-3 text-center font-bold text-[#64748B]">${b.rank || idx + 1}</td>
-                    <td class="py-2.5 px-3 font-bold text-[#0F172A] hover:text-[#1E3A8A] whitespace-nowrap">
+                    <td class="py-2.5 px-3 font-bold text-[#1E293B] hover:text-[#BE185D] whitespace-nowrap">
                       <a href="#/bowling/players/${b.bowler_id}">${b.bowler_name}</a>
                     </td>
                     <td class="py-2.5 px-3 text-[#64748B] whitespace-nowrap">${b.team_name || '—'}</td>
@@ -492,14 +494,14 @@ export class BowlingDashboard {
                     <td class="py-2.5 px-3 text-center font-bold">${b.wickets}</td>
                     <td class="py-2.5 px-3 text-center font-mono">${formatEconomy(b.economy)}</td>
                     <td class="py-2.5 px-3 text-right font-mono text-[#64748B]">${formatPCS(b.pcs_career_raw)}</td>
-                    <td class="py-2.5 px-3 text-right font-black text-[#1E3A8A] text-sm">${formatPCS(b.pcs_career_shrunk)}</td>
+                    <td class="py-2.5 px-3 text-right font-black text-[#14213D] text-sm">${formatPCS(b.pcs_career_shrunk)}</td>
                     <td class="py-2.5 px-3 text-center">
                       <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${getPCSBadgeClass(b.pcs_career_shrunk)}">
                         ${b.pcs_career_shrunk > 50.00 ? '+Pressure' : b.pcs_career_shrunk < 50.00 ? '-Leakage' : 'Neutral'}
                       </span>
                     </td>
                     <td class="py-2.5 px-3 text-center">
-                      <a href="#/bowling/players/${b.bowler_id}" class="text-[11px] font-bold text-[#1E3A8A] hover:underline">Profile &rarr;</a>
+                      <a href="#/bowling/players/${b.bowler_id}" class="text-[11px] font-bold text-[#BE185D] hover:underline">Profile &rarr;</a>
                     </td>
                   </tr>
                 `).join('')}
@@ -520,8 +522,8 @@ export class BowlingDashboard {
       {
         label: 'Spells Count',
         data: counts,
-        backgroundColor: buckets.map((b) => (b.includes('-') ? '#FCA5A5' : '#93C5FD')),
-        borderColor: buckets.map((b) => (b.includes('-') ? '#DC2626' : '#2563EB')),
+        backgroundColor: buckets.map((b) => (b.includes('-') ? '#FCA5A5' : '#14213D')),
+        borderColor: buckets.map((b) => (b.includes('-') ? '#DC2626' : '#14213D')),
         borderWidth: 1.5,
         borderRadius: 4,
       },
@@ -583,8 +585,8 @@ export class BowlingDashboard {
           {
             label: 'Avg Spell PCS [0–100]',
             data: trends.map((t) => t.avg_spell_pcs),
-            borderColor: '#1E3A8A',
-            backgroundColor: 'rgba(30, 58, 138, 0.08)',
+            borderColor: '#14213D',
+            backgroundColor: 'rgba(20, 33, 61, 0.08)',
             fill: true,
             tension: 0.3,
             borderWidth: 2.5,
@@ -593,7 +595,7 @@ export class BowlingDashboard {
           {
             label: 'Positive Pressure Spells %',
             data: trends.map((t) => t.positive_spells_pct),
-            borderColor: '#16A34A',
+            borderColor: '#EC4899',
             backgroundColor: 'transparent',
             fill: false,
             tension: 0.3,

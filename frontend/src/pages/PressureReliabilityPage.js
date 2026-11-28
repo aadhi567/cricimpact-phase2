@@ -134,7 +134,7 @@ export async function renderPressureReliabilityPage(container, params = {}) {
   // Loading Skeleton
   container.innerHTML = `
     <div class="space-y-6 animate-fadeIn">
-      <div class="h-28 rounded-2xl bg-gradient-to-r from-[#EFF6FF] via-white to-[#FDF2F8] border border-[#E2E8F0] animate-pulse"></div>
+      <div class="h-28 rounded-2xl bg-gradient-to-r from-[#E8EEF8] via-white to-[#FCE7F3] border border-[#E2E8F0] animate-pulse"></div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="h-44 rounded-2xl bg-white border border-[#E2E8F0] animate-pulse"></div>
         <div class="h-44 rounded-2xl bg-white border border-[#E2E8F0] animate-pulse"></div>
@@ -181,33 +181,33 @@ function renderOverviewCards(overview) {
     <section aria-label="Corpus-Level Pressure Reliability Overview" class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-xs font-black uppercase tracking-wider text-[#1E3A8A]">Corpus-Level Summary Statistics</h2>
+          <h2 class="text-xs font-black uppercase tracking-wider text-[#14213D]">Corpus-Level Summary Statistics</h2>
           <p class="text-[11px] text-[#64748B]">Dataset-wide aggregates across ${formatNumber(bat.total_matches || 798)} T20 matches (2022–2026) — <strong>not individual player ratings</strong>. Batting and bowling are evaluated independently.</p>
         </div>
-        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#F1F5F9] text-[#334155] border border-[#CBD5E1]">
+        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#E8EEF8] text-[#14213D] border border-[#CBD5E1]">
           Unshrunk &bull; No Composite Score &bull; Dual-Axis
         </span>
       </div>
 
-      <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-        <!-- Batting Overview Panel (Blue Accent) -->
-        <div class="bg-white rounded-2xl border border-[#BFDBFE] border-t-4 border-t-[#3B82F6] p-4 sm:p-5 shadow-sm">
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 tabular-nums">
+        <!-- Batting Overview Panel (Dark Navy Accent) -->
+        <div class="card-base bg-white rounded-xl border border-[#CBD5E1] border-t-4 border-t-[#14213D] p-4 sm:p-5 shadow-xs">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#3B82F6]"></span>
-              <h3 class="text-sm font-black text-[#1E3A8A]">Batting Reliability Corpus (T10)</h3>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#14213D]"></span>
+              <h3 class="text-sm font-black text-[#14213D]">Batting Reliability Corpus (T10)</h3>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">mean_p &ge; 40 OR peak_p &ge; 60</span>
+            <span class="badge-navy">mean_p &ge; 40 OR peak_p &ge; 60</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <div class="text-[10px] font-bold uppercase text-[#64748B]">Pressure Innings</div>
-              <div class="text-lg font-black text-[#0F172A] mt-0.5">${formatNumber(bat.total_qualifying_pressure_innings)}</div>
+              <div class="text-lg font-black text-[#14213D] mt-0.5">${formatNumber(bat.total_qualifying_pressure_innings)}</div>
               <div class="text-[10px] text-[#64748B]">DNB strictly excluded</div>
             </div>
             <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <div class="text-[10px] font-bold uppercase text-[#64748B]">Evaluated Batters</div>
-              <div class="text-lg font-black text-[#2563EB] mt-0.5">${formatNumber(bat.evaluated_batters)}</div>
+              <div class="text-lg font-black text-[#14213D] mt-0.5">${formatNumber(bat.evaluated_batters)}</div>
               <div class="text-[10px] text-[#64748B]">of ${formatNumber(bat.total_career_batters)} career</div>
             </div>
             <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
@@ -234,23 +234,23 @@ function renderOverviewCards(overview) {
         </div>
 
         <!-- Bowling Overview Panel (Pink Accent) -->
-        <div class="bg-white rounded-2xl border border-[#FBCFE8] border-t-4 border-t-[#EC4899] p-4 sm:p-5 shadow-sm">
+        <div class="card-base bg-white rounded-xl border border-[#FBCFE8] border-t-4 border-t-[#EC4899] p-4 sm:p-5 shadow-xs">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-[#EC4899]"></span>
-              <h3 class="text-sm font-black text-[#9D174D]">Bowling Reliability Corpus (EXO_2)</h3>
+              <h3 class="text-sm font-black text-[#BE185D]">Bowling Reliability Corpus (EXO_2)</h3>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FDF2F8] text-[#DB2777] border border-[#FBCFE8]">entry_pti &ge; 35 AND balls &ge; 12</span>
+            <span class="badge-pink">entry_pti &ge; 35 AND balls &ge; 12</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <div class="text-[10px] font-bold uppercase text-[#64748B]">Pressure Spells</div>
-              <div class="text-lg font-black text-[#0F172A] mt-0.5">${formatNumber(bowl.total_qualifying_pressure_spells)}</div>
+              <div class="text-lg font-black text-[#14213D] mt-0.5">${formatNumber(bowl.total_qualifying_pressure_spells)}</div>
               <div class="text-[10px] text-[#64748B]">Exogenous pre-over</div>
             </div>
             <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <div class="text-[10px] font-bold uppercase text-[#64748B]">Evaluated Bowlers</div>
-              <div class="text-lg font-black text-[#DB2777] mt-0.5">${formatNumber(bowl.evaluated_bowlers)}</div>
+              <div class="text-lg font-black text-[#BE185D] mt-0.5">${formatNumber(bowl.evaluated_bowlers)}</div>
               <div class="text-[10px] text-[#64748B]">of ${formatNumber(bowl.total_career_bowlers)} career</div>
             </div>
             <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
@@ -260,7 +260,7 @@ function renderOverviewCards(overview) {
             </div>
             <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <div class="text-[10px] font-bold uppercase text-[#64748B]">Avg PCS (Pressure)</div>
-              <div class="text-lg font-black text-[#1E3A8A] mt-0.5">${Number(bowl.avg_pcs_under_pressure || 50).toFixed(2)}</div>
+              <div class="text-lg font-black text-[#14213D] mt-0.5">${Number(bowl.avg_pcs_under_pressure || 50).toFixed(2)}</div>
               <div class="text-[10px] text-[#64748B]">50.00 = neutral</div>
             </div>
             <div class="p-2.5 rounded-xl bg-[#F0FDF4] border border-[#BBF7D0]">
@@ -290,9 +290,9 @@ function renderPageShell(container, state) {
 
   const title = isBat ? 'Most Reliable Batters Under Pressure' : 'Most Reliable Bowlers Under Pressure';
   const minLabel = isBat ? 'Minimum Pressure Innings' : 'Minimum Pressure Spells';
-  const accentBorder = isBat ? 'border-[#3B82F6]' : 'border-[#EC4899]';
-  const accentText = isBat ? 'text-[#1E3A8A]' : 'text-[#9D174D]';
-  const accentBgSoft = isBat ? 'bg-[#EFF6FF]' : 'bg-[#FDF2F8]';
+  const accentBorder = isBat ? 'border-[#14213D]' : 'border-[#EC4899]';
+  const accentText = isBat ? 'text-[#14213D]' : 'text-[#BE185D]';
+  const accentBgSoft = isBat ? 'bg-[#E8EEF8]' : 'bg-[#FCE7F3]';
   const sortOptions = isBat
     ? [
         { val: 'positive_hpc_pct', label: 'Positive Reliability % (Default)' },
@@ -310,34 +310,34 @@ function renderPageShell(container, state) {
   container.innerHTML = `
     <div class="space-y-6 animate-fadeIn pb-10">
       <!-- Page Header -->
-      <div class="hero-gradient rounded-2xl p-5 sm:p-7 shadow-md">
+      <section class="hero-navy rounded-2xl p-5 sm:p-7 shadow-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="max-w-3xl">
             <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/20 text-white">Pressure Reliability Index (PRI)</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-white">Zero Shrinkage &bull; Dual-Axis</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EC4899] text-white">Pressure Reliability Index (PRI)</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white border border-white/20">Zero Shrinkage &bull; Dual-Axis</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Pressure Reliability</h1>
-            <p class="text-xs sm:text-sm text-white/90 mt-1.5 leading-relaxed">
+            <h1 id="page-main-heading" tabindex="-1" class="text-2xl sm:text-3xl font-black text-white tracking-tight">Pressure Reliability</h1>
+            <p class="text-xs sm:text-sm text-[#E2E8F0] mt-1.5 leading-relaxed">
               Identify which batters and bowlers consistently deliver positive contributions when facing genuinely difficult match situations.
               Reliability Rate and Contribution Quality are always reported separately with zero shrinkage.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
-            <a href="#/settings?section=pri-metric-guide" id="pri-metric-guide-link" class="px-3.5 py-2 rounded-xl bg-white text-[#1E3A8A] text-xs font-extrabold hover:bg-[#EFF6FF] shadow-sm transition inline-flex items-center gap-1.5">
+            <a href="#/settings?section=pri-metric-guide" id="pri-metric-guide-link" class="px-3.5 py-2 rounded-lg bg-white text-[#14213D] text-xs font-extrabold hover:bg-[#E8EEF8] shadow-xs transition inline-flex items-center gap-1.5">
               <span>Metric Guide</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- Corpus-Level Overview -->
       ${renderOverviewCards(state.overview)}
 
       <!-- Independent Batting / Bowling Tabs -->
-      <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
-        <div class="border-b border-[#E2E8F0] px-4 sm:px-6 pt-4 flex flex-wrap items-center justify-between gap-3 bg-[#F8FAFC]/60">
+      <div class="card-base bg-white rounded-xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+        <div class="border-b border-[#E2E8F0] px-4 sm:px-6 pt-3 flex flex-wrap items-center justify-between gap-3 bg-[#F8FAFC]">
           <div role="tablist" aria-label="Pressure Reliability Domains" class="flex items-center gap-2">
             <button
               role="tab"
@@ -346,8 +346,8 @@ function renderPageShell(container, state) {
               aria-controls="pri-tab-panel"
               class="px-4 py-2.5 text-xs sm:text-sm font-extrabold rounded-t-xl border-b-2 transition cursor-pointer ${
                 isBat
-                  ? 'bg-white text-[#1E3A8A] border-[#3B82F6] shadow-xs'
-                  : 'text-[#64748B] border-transparent hover:text-[#0F172A] hover:bg-white/60'
+                  ? 'bg-white text-[#14213D] border-[#14213D] shadow-xs'
+                  : 'text-[#64748B] border-transparent hover:text-[#14213D] hover:bg-white/60'
               }"
             >
               Batting Reliability
@@ -359,8 +359,8 @@ function renderPageShell(container, state) {
               aria-controls="pri-tab-panel"
               class="px-4 py-2.5 text-xs sm:text-sm font-extrabold rounded-t-xl border-b-2 transition cursor-pointer ${
                 !isBat
-                  ? 'bg-white text-[#9D174D] border-[#EC4899] shadow-xs'
-                  : 'text-[#64748B] border-transparent hover:text-[#0F172A] hover:bg-white/60'
+                  ? 'bg-white text-[#BE185D] border-[#EC4899] shadow-xs'
+                  : 'text-[#64748B] border-transparent hover:text-[#14213D] hover:bg-white/60'
               }"
             >
               Bowling Reliability
@@ -379,19 +379,19 @@ function renderPageShell(container, state) {
           <!-- Leaderboard Title & Scope Switcher -->
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg sm:text-xl font-black text-[#0F172A]">${title}</h2>
+              <h2 class="text-lg sm:text-xl font-black text-[#14213D]">${title}</h2>
               <p class="text-xs text-[#64748B] mt-0.5">
                 Default overall leaderboards apply the Stage B8 visibility policy. Click any player name to inspect their full pressure reliability profile.
               </p>
             </div>
             <!-- Scope Buttons: Career / Season / Tournament -->
-            <div class="inline-flex rounded-xl bg-[#F1F5F9] p-1 border border-[#E2E8F0] self-start" role="group" aria-label="Aggregation Scope">
+            <div class="tab-pill-group self-start" role="group" aria-label="Aggregation Scope">
               ${['career', 'season', 'tournament']
                 .map((sc) => {
                   const active = domainState.scope === sc;
-                  const activeCls = isBat ? 'bg-[#3B82F6] text-white shadow-xs' : 'bg-[#EC4899] text-white shadow-xs';
+                  const activeCls = isBat ? 'bg-[#14213D] text-white shadow-xs' : 'bg-[#EC4899] text-white shadow-xs';
                   return `<button data-pri-scope="${sc}" class="px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition cursor-pointer ${
-                    active ? activeCls : 'text-[#475569] hover:text-[#0F172A]'
+                    active ? activeCls : 'text-[#475569] hover:text-[#14213D]'
                   }">${sc}</button>`;
                 })
                 .join('')}
@@ -399,11 +399,11 @@ function renderPageShell(container, state) {
           </div>
 
           <!-- Filter Bar (Custom Numeric Min Input + Season/Tournament + Team + Search + Sort) -->
-          <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3">
+          <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
               <!-- Custom Minimum Opportunity Input (NO fixed preset dropdown!) -->
               <div class="lg:col-span-3">
-                <label for="pri-min-opp-input" class="block text-[11px] font-extrabold text-[#1E3A8A] mb-1">
+                <label for="pri-min-opp-input" class="block text-[11px] font-extrabold text-[#14213D] mb-1">
                   ${minLabel}
                 </label>
                 <div class="flex items-center gap-1.5">
@@ -416,11 +416,11 @@ function renderPageShell(container, state) {
                     placeholder="e.g. 0, 12, 18"
                     aria-describedby="pri-min-opp-help"
                     class="w-full px-3 py-2 text-xs font-bold rounded-lg bg-white border ${
-                      domainState.minError ? 'border-[#DC2626] ring-1 ring-[#DC2626]' : 'border-[#CBD5E1] focus:border-[#3B82F6]'
-                    } text-[#0F172A] focus:outline-none"
+                      domainState.minError ? 'border-[#DC2626] ring-1 ring-[#DC2626]' : 'border-[#CBD5E1] focus:border-[#EC4899]'
+                    } text-[#1E293B] focus:outline-none"
                   />
                   <button id="pri-min-opp-apply" class="px-3 py-2 rounded-lg text-xs font-bold text-white cursor-pointer transition ${
-                    isBat ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#EC4899] hover:bg-[#DB2777]'
+                    isBat ? 'bg-[#14213D] hover:bg-[#1D2D50]' : 'bg-[#EC4899] hover:bg-[#DB2777]'
                   }">Apply</button>
                 </div>
                 <p id="pri-min-opp-help" class="text-[10px] mt-1 ${domainState.minError ? 'text-[#DC2626] font-bold' : 'text-[#64748B]'}">
@@ -652,7 +652,7 @@ function attachPageEvents(container, state) {
     domainState.minError = null;
     domainState.minValidValue = check.value;
     domainState.page = 1;
-    if (minInputEl) minInputEl.className = 'w-full px-3 py-2 text-xs font-bold rounded-lg bg-white border border-[#CBD5E1] focus:border-[#3B82F6] text-[#0F172A] focus:outline-none';
+    if (minInputEl) minInputEl.className = 'w-full px-3 py-2 text-xs font-bold rounded-lg bg-white border border-[#CBD5E1] focus:border-[#14213D] text-[#1E293B] focus:outline-none';
     if (minHelpEl) {
       minHelpEl.className = 'text-[10px] mt-1 text-[#64748B]';
       minHelpEl.textContent = check.value === 0 ? 'Showing all evaluated players (no minimum restriction)' : `Filtering for ≥ ${check.value} qualifying pressure ${isBat ? 'innings' : 'spells'}`;
@@ -810,9 +810,9 @@ async function loadActiveLeaderboard(container, state) {
         : 'Scope';
 
   tableBox.innerHTML = `
-    <div class="overflow-x-auto rounded-xl border border-[#E2E8F0]">
-      <table class="w-full text-left border-collapse text-xs">
-        <thead class="${isBat ? 'bg-[#EFF6FF] text-[#1E3A8A]' : 'bg-[#FDF2F8] text-[#9D174D]'} text-[11px] uppercase font-extrabold">
+    <div class="table-wrapper rounded-xl border border-[#E2E8F0]" tabindex="0" role="region" aria-label="Pressure Reliability Leaderboard Table">
+      <table class="text-left border-collapse text-xs">
+        <thead class="table-navy-head">
           ${
             isBat
               ? `
@@ -825,9 +825,9 @@ async function loadActiveLeaderboard(container, state) {
                   <th class="py-3 px-3.5 text-right whitespace-nowrap">POS REL</th>
                   <th class="py-3 px-3 text-right whitespace-nowrap">Pressure Innings</th>
                   <th class="py-3 px-3.5 text-right whitespace-nowrap">Avg HPC</th>
-                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#15803D]">Pos HPC</th>
-                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#B91C1C]">Neg HPC</th>
-                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#64748B]">Neu HPC</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#86EFAC]">Pos HPC</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#FCA5A5]">Neg HPC</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#CBD5E1]">Neu HPC</th>
                 </tr>
               `
               : `
@@ -837,9 +837,9 @@ async function loadActiveLeaderboard(container, state) {
                   <th class="py-3 px-3 whitespace-nowrap">Team</th>
                   <th class="py-3 px-3 whitespace-nowrap">${scopeColHeader}</th>
                   <th class="py-3 px-3 text-right whitespace-nowrap">Pressure Spells</th>
-                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#15803D]">Pos PCS</th>
-                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#B91C1C]">Neg PCS</th>
-                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#64748B]">Neu PCS</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#86EFAC]">Pos PCS</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#FCA5A5]">Neg PCS</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap text-[#CBD5E1]">Neu PCS</th>
                   <th class="py-3 px-3.5 text-right whitespace-nowrap">POS REL</th>
                   <th class="py-3 px-3.5 text-right whitespace-nowrap">Avg PCS</th>
                   <th class="py-3 px-3.5 text-right whitespace-nowrap">Total Contrib (RPE)</th>
@@ -847,7 +847,7 @@ async function loadActiveLeaderboard(container, state) {
               `
           }
         </thead>
-        <tbody class="divide-y divide-[#F1F5F9] bg-white">
+        <tbody class="divide-y divide-[#E2E8F0] bg-white tabular-nums">
           ${items
             .map((r) => {
               const pid = isBat ? r.player_id : r.bowler_id;
@@ -878,7 +878,7 @@ async function loadActiveLeaderboard(container, state) {
               const playerCell = `
                 <td class="py-2.5 px-3 whitespace-nowrap">
                   <div class="flex items-center gap-2">
-                    <a href="${profileHref}" class="font-extrabold ${isBat ? 'text-[#1E3A8A] hover:text-[#3B82F6]' : 'text-[#9D174D] hover:text-[#EC4899]'} hover:underline">
+                    <a href="${profileHref}" class="font-extrabold ${isBat ? 'text-[#14213D] hover:text-[#EC4899]' : 'text-[#BE185D] hover:text-[#14213D]'} hover:underline">
                       ${escapeHtml(pname)}
                     </a>
                     <button
@@ -887,7 +887,7 @@ async function loadActiveLeaderboard(container, state) {
                       class="text-[10px] px-1.5 py-0.5 rounded border cursor-pointer transition ${
                         inCompare
                           ? 'bg-[#DCFCE7] text-[#15803D] border-[#86EFAC] font-bold'
-                          : 'bg-white text-[#64748B] border-[#CBD5E1] hover:border-[#3B82F6] hover:text-[#1E3A8A]'
+                          : 'bg-white text-[#64748B] border-[#CBD5E1] hover:border-[#EC4899] hover:text-[#14213D]'
                       }"
                     >${inCompare ? '✓' : '+Cmp'}</button>
                   </div>
@@ -1031,12 +1031,12 @@ function renderAnalyticsCharts(container, state) {
           {
             label: isBat ? 'Positive HPC %' : 'Positive PCS %',
             data: rateSeries,
-            borderColor: isBat ? '#3B82F6' : '#EC4899',
-            backgroundColor: isBat ? 'rgba(59, 130, 246, 0.14)' : 'rgba(236, 72, 153, 0.14)',
+            borderColor: isBat ? '#14213D' : '#EC4899',
+            backgroundColor: isBat ? 'rgba(20, 33, 61, 0.12)' : 'rgba(236, 72, 153, 0.14)',
             fill: true,
             tension: 0.3,
             pointRadius: 4,
-            pointBackgroundColor: isBat ? '#1E3A8A' : '#DB2777',
+            pointBackgroundColor: isBat ? '#14213D' : '#BE185D',
           },
         ],
       },
@@ -1106,7 +1106,7 @@ function renderAnalyticsCharts(container, state) {
           {
             label: isBat ? 'Total HPC' : 'Total Pressure Contribution (RPE)',
             data: totSeries,
-            backgroundColor: totSeries.map((v) => (v >= 0 ? (isBat ? '#3B82F6' : '#EC4899') : '#DC2626')),
+            backgroundColor: totSeries.map((v) => (v >= 0 ? (isBat ? '#14213D' : '#EC4899') : '#DC2626')),
             borderRadius: 6,
           },
         ],
@@ -1140,8 +1140,8 @@ function renderAnalyticsCharts(container, state) {
           {
             label: isBat ? 'Batters (≥ 3 Pressure Inns)' : 'Bowlers (≥ 3 Pressure Spells)',
             data: pts,
-            backgroundColor: isBat ? 'rgba(59, 130, 246, 0.55)' : 'rgba(236, 72, 153, 0.55)',
-            borderColor: isBat ? '#1E3A8A' : '#DB2777',
+            backgroundColor: isBat ? 'rgba(20, 33, 61, 0.60)' : 'rgba(236, 72, 153, 0.60)',
+            borderColor: isBat ? '#14213D' : '#BE185D',
             pointRadius: 4,
             pointHoverRadius: 6,
           },
@@ -1211,7 +1211,7 @@ function renderComparisonSection(container, state) {
       const nm = isBat ? p.batter_name : p.bowler_name;
       return `
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
-          isBat ? 'bg-[#EFF6FF] text-[#1E3A8A] border border-[#BFDBFE]' : 'bg-[#FDF2F8] text-[#9D174D] border border-[#FBCFE8]'
+          isBat ? 'bg-[#E8EEF8] text-[#14213D] border border-[#CBD5E1]' : 'bg-[#FCE7F3] text-[#BE185D] border border-[#FBCFE8]'
         }">
           <span>${escapeHtml(nm)}</span>
           <button data-pri-compare-remove="${id}" class="hover:text-[#DC2626] font-black cursor-pointer" aria-label="Remove ${escapeHtml(nm)}">&times;</button>
@@ -1255,8 +1255,8 @@ function renderComparisonSection(container, state) {
 
           if (isBat) {
             return `
-              <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
-                <a href="${href}" class="text-xs font-black text-[#1E3A8A] hover:underline block truncate">${escapeHtml(nm)}</a>
+              <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 tabular-nums">
+                <a href="${href}" class="text-xs font-black text-[#14213D] hover:underline block truncate">${escapeHtml(nm)}</a>
                 <div class="grid grid-cols-2 gap-2 text-[11px]">
                   <div>
                     <div class="text-[10px] text-[#64748B] font-semibold">Total HPC</div>
@@ -1268,11 +1268,11 @@ function renderComparisonSection(container, state) {
                   </div>
                   <div>
                     <div class="text-[10px] text-[#64748B] font-semibold">Pressure Innings</div>
-                    <div class="font-extrabold text-[#0F172A]">${opps}</div>
+                    <div class="font-extrabold text-[#14213D]">${opps}</div>
                   </div>
                   <div>
                     <div class="text-[10px] text-[#64748B] font-semibold">Avg HPC</div>
-                    <div class="font-extrabold text-[#0F172A]">${avg !== null ? formatSigned(avg, 2) : '—'}</div>
+                    <div class="font-extrabold text-[#14213D]">${avg !== null ? formatSigned(avg, 2) : '—'}</div>
                   </div>
                 </div>
               </div>
@@ -1280,8 +1280,8 @@ function renderComparisonSection(container, state) {
           }
 
           return `
-            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
-              <a href="${href}" class="text-xs font-black text-[#9D174D] hover:underline block truncate">${escapeHtml(nm)}</a>
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 tabular-nums">
+              <a href="${href}" class="text-xs font-black text-[#BE185D] hover:underline block truncate">${escapeHtml(nm)}</a>
               <div class="grid grid-cols-2 gap-2 text-[11px]">
                 <div>
                   <div class="text-[10px] text-[#64748B] font-semibold">POS REL</div>
@@ -1289,11 +1289,11 @@ function renderComparisonSection(container, state) {
                 </div>
                 <div>
                   <div class="text-[10px] text-[#64748B] font-semibold">Avg PCS</div>
-                  <div class="text-sm font-black text-[#0F172A]">${avg !== null ? Number(avg).toFixed(2) : '—'}</div>
+                  <div class="text-sm font-black text-[#14213D]">${avg !== null ? Number(avg).toFixed(2) : '—'}</div>
                 </div>
                 <div>
                   <div class="text-[10px] text-[#64748B] font-semibold">Pressure Spells</div>
-                  <div class="font-extrabold text-[#0F172A]">${opps}</div>
+                  <div class="font-extrabold text-[#14213D]">${opps}</div>
                 </div>
                 <div>
                   <div class="text-[10px] text-[#64748B] font-semibold">Total RPE</div>
@@ -1334,8 +1334,8 @@ function renderComparisonSection(container, state) {
               label: isBat ? 'Pressure Innings' : 'Pressure Spells',
               data: oppsVals,
               type: 'line',
-              borderColor: isBat ? '#1E3A8A' : '#DB2777',
-              backgroundColor: isBat ? '#1E3A8A' : '#DB2777',
+              borderColor: isBat ? '#14213D' : '#BE185D',
+              backgroundColor: isBat ? '#14213D' : '#BE185D',
               tension: 0.2,
               pointRadius: 5,
               yAxisID: 'yOpps',

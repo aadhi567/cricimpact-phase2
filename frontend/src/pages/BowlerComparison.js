@@ -22,13 +22,13 @@ import { createBarChart, createRadarChart, createLineChart } from '../components
 import { renderLoadingSkeleton } from '../components/LoadingSkeleton.js';
 import { renderErrorState } from '../components/ErrorState.js';
 
-// Consistent distinct palette for up to 5 comparison bowlers
+// Consistent distinct palette for up to 5 comparison bowlers (Pink + Dark Navy primary pair)
 const BOWLER_COLORS = [
-  { main: '#3B82F6', light: '#EFF6FF', border: '#BFDBFE', text: 'text-blue-700', bg: 'bg-blue-50' },   // Bowler 1: Blue
-  { main: '#EC4899', light: '#FDF2F8', border: '#FBCFE8', text: 'text-pink-700', bg: 'bg-pink-50' },   // Bowler 2: Pink
-  { main: '#8B5CF6', light: '#F5F3FF', border: '#DDD6FE', text: 'text-purple-700', bg: 'bg-purple-50' }, // Bowler 3: Purple
-  { main: '#10B981', light: '#ECFDF5', border: '#A7F3D0', text: 'text-emerald-700', bg: 'bg-emerald-50' }, // Bowler 4: Emerald
-  { main: '#F59E0B', light: '#FFFBEB', border: '#FDE68A', text: 'text-amber-700', bg: 'bg-amber-50' },  // Bowler 5: Amber
+  { main: '#EC4899', light: '#FCE7F3', border: '#FBCFE8', text: 'text-[#BE185D]', bg: 'bg-[#FCE7F3]' }, // Bowler 1: Pink
+  { main: '#14213D', light: '#E8EEF8', border: '#CBD5E1', text: 'text-[#14213D]', bg: 'bg-[#E8EEF8]' }, // Bowler 2: Dark Navy
+  { main: '#7C3AED', light: '#F5F3FF', border: '#DDD6FE', text: 'text-purple-700', bg: 'bg-purple-50' }, // Bowler 3: Purple
+  { main: '#0D9488', light: '#CCFBF1', border: '#99F6E4', text: 'text-teal-700', bg: 'bg-teal-50' },     // Bowler 4: Teal
+  { main: '#334B80', light: '#E8EEF8', border: '#CBD5E1', text: 'text-[#1D2D50]', bg: 'bg-[#E8EEF8]' }, // Bowler 5: Slate Navy
 ];
 
 export async function renderBowlerComparison(container, params = {}) {
@@ -44,10 +44,10 @@ export async function renderBowlerComparison(container, params = {}) {
 
   container.innerHTML = `
     <div class="space-y-6">
-      <div class="flex items-center space-x-2 text-sm text-slate-500 mb-2">
-        <a href="#/bowling/dashboard" class="hover:text-blue-600">Bowling</a>
+      <div class="flex items-center space-x-2 text-sm text-[#64748B] mb-2">
+        <a href="#/bowling/dashboard" class="hover:text-[#EC4899]">Bowling</a>
         <span>/</span>
-        <span class="text-slate-800 font-medium">Head-to-Head Comparison</span>
+        <span class="text-[#14213D] font-medium">Head-to-Head Comparison</span>
       </div>
       ${renderLoadingSkeleton('table')}
     </div>
@@ -85,43 +85,42 @@ async function loadAndRenderComparison(container, selectedIds) {
 
     // Main layout
     container.innerHTML = `
-      <div class="space-y-8 animate-fadeIn">
+      <div class="space-y-6 animate-fadeIn">
         <!-- Header -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <section class="hero-navy rounded-2xl p-5 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div class="flex items-center space-x-2 text-xs font-bold text-pink-600 uppercase tracking-wider mb-1">
-              <span>Multi-Player Analytics</span>
-              <span>&bull;</span>
-              <span>BCM + PCS Layers</span>
+            <div class="flex items-center space-x-2 text-[10px] font-black uppercase tracking-wider mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EC4899] text-white">Multi-Player Analytics</span>
+              <span class="text-[#CBD5E1] font-mono">BCM + PCS Layers</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Bowler Head-to-Head Comparison</h1>
-            <p class="text-slate-500 text-sm mt-1">
+            <h1 id="page-main-heading" tabindex="-1" class="text-2xl sm:text-3xl font-black text-white tracking-tight">Bowler Head-to-Head Comparison</h1>
+            <p class="text-[#E2E8F0] text-xs sm:text-sm mt-1">
               Compare career contribution (BCS runs), win probability added (bWPA), and match-context pressure generation (PCS).
             </p>
           </div>
 
           <!-- Quick Action: Reset to Canonical Trio -->
-          <div class="flex items-center space-x-2">
-            <button id="reset-canonical-btn" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors shadow-sm">
+          <div class="flex items-center space-x-2 shrink-0">
+            <button id="reset-canonical-btn" class="px-3.5 py-2 text-xs font-bold text-white bg-white/10 border border-white/25 rounded-lg hover:bg-white/20 transition-colors shadow-xs">
               Canonical Trio (Rashid, Bumrah, Varun)
             </button>
           </div>
-        </div>
+        </section>
 
         <!-- Bowler Selector & Chips Bar -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="card-base bg-white p-5 rounded-xl border border-[#E2E8F0] shadow-xs space-y-4">
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div class="flex items-center space-x-2">
-              <span class="text-sm font-bold text-slate-800">Selected Bowlers:</span>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${bowlers.length >= 5 ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'}">
+              <span class="text-sm font-bold text-[#14213D]">Selected Bowlers:</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${bowlers.length >= 5 ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-[#FCE7F3] text-[#BE185D] border border-[#FBCFE8]'}">
                 ${bowlers.length} / 5 Selected
               </span>
             </div>
 
             <!-- Add Bowler Dropdown -->
             <div class="flex items-center space-x-2">
-              <label for="add-bowler-select" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Add Bowler:</label>
-              <select id="add-bowler-select" class="text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-pink-500 focus:outline-none" ${bowlers.length >= 5 ? 'disabled' : ''}>
+              <label for="add-bowler-select" class="text-xs font-bold text-[#64748B] uppercase tracking-wider">Add Bowler:</label>
+              <select id="add-bowler-select" class="text-sm bg-white border border-[#CBD5E1] rounded-lg px-3 py-1.5 text-[#1E293B] font-medium focus:ring-2 focus:ring-[#EC4899] focus:outline-none" ${bowlers.length >= 5 ? 'disabled' : ''}>
                 <option value="">-- Choose to Add --</option>
                 ${CANONICAL_BOWLERS.filter((b) => !selectedIds.includes(b.id)).map((b) => `
                   <option value="${b.id}">${b.name}</option>
@@ -131,15 +130,15 @@ async function loadAndRenderComparison(container, selectedIds) {
           </div>
 
           <!-- Active Bowler Chips -->
-          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#E2E8F0]">
             ${bowlers.map((b, idx) => {
               const theme = BOWLER_COLORS[idx % BOWLER_COLORS.length];
               return `
-                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-xl border text-xs font-semibold shadow-xs ${theme.bg} ${theme.text} ${theme.border}">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-bold shadow-xs" style="background-color: ${theme.light}; border-color: ${theme.border}; color: ${theme.main};">
                   <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${theme.main};"></span>
                   <span>${b.bowler_name}</span>
                   ${bowlers.length > 2 ? `
-                    <button class="remove-bowler-btn hover:opacity-75 transition-opacity ml-1 font-bold text-sm" data-id="${b.bowler_id}" title="Remove bowler">&times;</button>
+                    <button class="remove-bowler-btn hover:opacity-75 transition-opacity ml-1 font-bold text-sm" data-id="${b.bowler_id}" title="Remove bowler" aria-label="Remove ${b.bowler_name}">&times;</button>
                   ` : ''}
                 </div>
               `;
@@ -148,141 +147,142 @@ async function loadAndRenderComparison(container, selectedIds) {
         </div>
 
         <!-- Comparative Metrics Table -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="p-5 border-b border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="card-base bg-white rounded-xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="font-bold text-slate-900 text-sm">Side-by-Side Analytical Matrix</h3>
-              <p class="text-xs text-slate-500">Cross-evaluating conventional stats, BCM runs/bWPA, and PCS pressure [0–100 scale]</p>
+              <h3 class="font-bold text-[#14213D] text-sm">Side-by-Side Analytical Matrix</h3>
+              <p class="text-xs text-[#64748B]">Cross-evaluating conventional stats, BCM runs/bWPA, and PCS pressure [0–100 scale]</p>
             </div>
-            <span class="text-xs px-2.5 py-1 rounded-full font-bold bg-slate-100 text-slate-700">Comparative View</span>
+            <span class="badge-navy">Comparative View</span>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs text-slate-600">
-              <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 uppercase tracking-wider text-[11px]">
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Bowler Comparison Matrix">
+            <table class="text-left text-xs text-[#1E293B]">
+              <thead class="table-navy-head">
                 <tr>
-                  <th class="px-5 py-3 w-1/4">Metric Category</th>
+                  <th scope="col" class="px-5 py-3 w-1/4">Metric Category</th>
                   ${bowlers.map((b, idx) => {
                     const theme = BOWLER_COLORS[idx % BOWLER_COLORS.length];
+                    const dotColor = theme.main === '#14213D' ? '#F9A8D4' : theme.main;
                     return `
-                      <th class="px-4 py-3 text-center" style="border-top: 3px solid ${theme.main};">
-                        <div class="font-extrabold text-sm ${theme.text}">${b.bowler_name}</div>
-                        <div class="text-[10px] text-slate-400 font-normal">Rank #${b.career_summary.rank}</div>
+                      <th scope="col" class="px-4 py-3 text-center" style="border-top: 3px solid ${dotColor};">
+                        <div class="font-extrabold text-sm text-white">${b.bowler_name}</div>
+                        <div class="text-[10px] text-[#CBD5E1] font-normal">Rank #${b.career_summary.rank}</div>
                       </th>
                     `;
                   }).join('')}
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
+              <tbody class="divide-y divide-[#E2E8F0] font-mono text-[11px] tabular-nums">
                 <!-- Conventional Stats Section -->
-                <tr class="bg-slate-50/70 font-semibold text-slate-800 text-[10px] uppercase tracking-wider font-sans">
+                <tr class="bg-[#F8FAFC] font-bold text-[#14213D] text-[10px] uppercase tracking-wider font-sans">
                   <td colspan="${bowlers.length + 1}" class="px-5 py-2">Conventional Statistics</td>
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Matches</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Matches</td>
                   ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-bold">${b.career_summary.matches}</td>`).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Overs Bowled</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Overs Bowled</td>
                   ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center">${b.career_summary.overs_formatted}</td>`).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Wickets</td>
-                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-black text-slate-900">${b.career_summary.wickets}</td>`).join('')}
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Wickets</td>
+                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-black text-[#14213D]">${b.career_summary.wickets}</td>`).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Economy</td>
-                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-semibold text-slate-800">${formatEconomy(b.career_summary.economy)}</td>`).join('')}
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Economy</td>
+                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-semibold text-[#1E293B]">${formatEconomy(b.career_summary.economy)}</td>`).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Dot Ball %</td>
-                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-medium text-blue-600">${formatPercent(b.career_summary.dot_pct)}</td>`).join('')}
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Dot Ball %</td>
+                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-semibold text-[#14213D]">${formatPercent(b.career_summary.dot_pct)}</td>`).join('')}
                 </tr>
 
                 <!-- BCM Contribution Section -->
-                <tr class="bg-slate-50/70 font-semibold text-slate-800 text-[10px] uppercase tracking-wider font-sans">
-                  <td colspan="${bowlers.length + 1}" class="px-5 py-2">BCM Contribution Analytics (Runs & Win Prob)</td>
+                <tr class="bg-[#E8EEF8]/70 font-bold text-[#14213D] text-[10px] uppercase tracking-wider font-sans">
+                  <td colspan="${bowlers.length + 1}" class="px-5 py-2">BCM Contribution Analytics (Runs &amp; Win Prob)</td>
                 </tr>
-                <tr class="bg-blue-50/20">
-                  <td class="px-5 py-2.5 font-bold text-blue-900 font-sans">
+                <tr class="bg-[#E8EEF8]/25">
+                  <td class="px-5 py-2.5 font-bold text-[#14213D] font-sans">
                     <div>Total BCS (Raw)</div>
-                    <div class="text-[10px] text-slate-400 font-normal">Cumulative runs value</div>
+                    <div class="text-[10px] text-[#64748B] font-normal">Cumulative runs value</div>
                   </td>
-                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-black text-blue-600 text-sm">${formatBCS(b.career_summary.total_bcs)}</td>`).join('')}
+                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-black text-[#14213D] text-sm">${formatBCS(b.career_summary.total_bcs)}</td>`).join('')}
                 </tr>
-                <tr class="bg-pink-50/20">
-                  <td class="px-5 py-2.5 font-bold text-pink-900 font-sans">
+                <tr class="bg-[#FCE7F3]/35">
+                  <td class="px-5 py-2.5 font-bold text-[#BE185D] font-sans">
                     <div>Shrunk BCS</div>
-                    <div class="text-[10px] text-slate-400 font-normal">Empirical Bayes normalized</div>
+                    <div class="text-[10px] text-[#64748B] font-normal">Empirical Bayes normalized</div>
                   </td>
-                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-black text-pink-600 text-sm">${formatBCS(b.career_summary.total_bcs_shrunk ?? b.career_summary.shrunk_bcs)}</td>`).join('')}
+                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-black text-[#BE185D] text-sm">${formatBCS(b.career_summary.total_bcs_shrunk ?? b.career_summary.shrunk_bcs)}</td>`).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">BCS / Over</td>
-                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-bold text-slate-800">${formatRate(b.career_summary.bcs_per_over)}</td>`).join('')}
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">BCS / Over</td>
+                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-bold text-[#1E293B]">${formatRate(b.career_summary.bcs_per_over)}</td>`).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Total bWPA</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Total bWPA</td>
                   ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-bold ${b.career_summary.total_bwpa >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatBWPA(b.career_summary.total_bwpa)}</td>`).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Runs Prevented (ERP)</td>
-                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-medium text-blue-700">${formatBCS(b.career_summary.total_erp)}</td>`).join('')}
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Runs Prevented (ERP)</td>
+                  ${bowlers.map((b) => `<td class="px-4 py-2.5 text-center font-semibold text-[#14213D]">${formatBCS(b.career_summary.total_erp)}</td>`).join('')}
                 </tr>
 
                 <!-- PCS Pressure Analytics Section -->
-                <tr class="bg-gradient-to-r from-[#1E3A8A]/10 to-transparent font-semibold text-[#1E3A8A] text-[10px] uppercase tracking-wider font-sans">
+                <tr class="bg-[#14213D]/10 font-bold text-[#14213D] text-[10px] uppercase tracking-wider font-sans">
                   <td colspan="${bowlers.length + 1}" class="px-5 py-2">
                     ★ PCS Pressure Analytics (Bipolar 0–100 Scale, Neutral 50.00)
                   </td>
                 </tr>
-                <tr class="bg-[#1E3A8A]/5">
-                  <td class="px-5 py-2.5 font-bold text-[#1E3A8A] font-sans">
+                <tr class="bg-[#14213D]/5">
+                  <td class="px-5 py-2.5 font-bold text-[#14213D] font-sans">
                     <div>Career Shrunk PCS</div>
-                    <div class="text-[10px] text-slate-400 font-normal">Stabilized match pressure</div>
+                    <div class="text-[10px] text-[#64748B] font-normal">Stabilized match pressure</div>
                   </td>
                   ${bowlers.map((b) => {
                     const p = pcsMap[b.bowler_id] || {};
                     const val = p.pcs_career_shrunk ?? p.career_summary?.pcs_career_shrunk;
                     return `
-                      <td class="px-4 py-2.5 text-center font-black text-[#1E3A8A] text-sm">
+                      <td class="px-4 py-2.5 text-center font-black text-[#14213D] text-sm">
                         ${formatPCS(val)}
                       </td>
                     `;
                   }).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Career Raw PCS</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Career Raw PCS</td>
                   ${bowlers.map((b) => {
                     const p = pcsMap[b.bowler_id] || {};
                     const val = p.pcs_career_raw ?? p.career_summary?.pcs_career_raw;
-                    return `<td class="px-4 py-2.5 text-center font-mono text-slate-600">${formatPCS(val)}</td>`;
+                    return `<td class="px-4 py-2.5 text-center font-mono text-[#64748B]">${formatPCS(val)}</td>`;
                   }).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Average Spell PCS</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Average Spell PCS</td>
                   ${bowlers.map((b) => {
                     const p = pcsMap[b.bowler_id] || {};
-                    return `<td class="px-4 py-2.5 text-center font-mono font-bold text-[#1E3A8A]">${formatPCS(p.avg_spell_pcs)}</td>`;
+                    return `<td class="px-4 py-2.5 text-center font-mono font-bold text-[#14213D]">${formatPCS(p.avg_spell_pcs)}</td>`;
                   }).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Best Spell PCS</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Best Spell PCS</td>
                   ${bowlers.map((b) => {
                     const p = pcsMap[b.bowler_id] || {};
                     return `<td class="px-4 py-2.5 text-center font-mono font-bold text-emerald-700">${formatPCS(p.best_spell_pcs)}</td>`;
                   }).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Total Runs Pressure Equiv (RPE)</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Total Runs Pressure Equiv (RPE)</td>
                   ${bowlers.map((b) => {
                     const p = pcsMap[b.bowler_id] || {};
                     const val = p.total_rpe ?? p.career_summary?.total_rpe;
-                    return `<td class="px-4 py-2.5 text-center font-bold ${val >= 0 ? 'text-blue-700' : 'text-rose-700'}">${val !== undefined && val !== null ? (val >= 0 ? '+' : '') + val.toFixed(2) : '—'}</td>`;
+                    return `<td class="px-4 py-2.5 text-center font-bold ${val >= 0 ? 'text-[#14213D]' : 'text-rose-700'}">${val !== undefined && val !== null ? (val >= 0 ? '+' : '') + val.toFixed(2) : '—'}</td>`;
                   }).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Positive Pressure Spells</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Positive Pressure Spells</td>
                   ${bowlers.map((b) => {
                     const p = pcsMap[b.bowler_id] || {};
                     const val = p.positive_spells_pct ?? p.tactical_breakdown?.positive_spells_pct;
@@ -291,7 +291,7 @@ async function loadAndRenderComparison(container, selectedIds) {
                   }).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Negative Leakage Spells</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Negative Leakage Spells</td>
                   ${bowlers.map((b) => {
                     const p = pcsMap[b.bowler_id] || {};
                     const val = p.negative_spells_pct ?? p.tactical_breakdown?.negative_spells_pct;
@@ -300,19 +300,19 @@ async function loadAndRenderComparison(container, selectedIds) {
                   }).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Stand Suppression (Mean Sup)</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Stand Suppression (Mean Sup)</td>
                   ${bowlers.map((b) => {
                     const p = pcsMap[b.bowler_id] || {};
                     const val = p.avg_sup ?? p.tactical_breakdown?.mean_sup;
-                    return `<td class="px-4 py-2.5 text-center font-mono text-slate-700">${val !== undefined && val !== null ? '+' + Number(val).toFixed(2) : '—'}</td>`;
+                    return `<td class="px-4 py-2.5 text-center font-mono text-[#334155]">${val !== undefined && val !== null ? '+' + Number(val).toFixed(2) : '—'}</td>`;
                   }).join('')}
                 </tr>
                 <tr>
-                  <td class="px-5 py-2.5 font-medium text-slate-800 font-sans">Situational Wicket Threat (Mean SWI)</td>
+                  <td class="px-5 py-2.5 font-medium text-[#1E293B] font-sans">Situational Wicket Threat (Mean SWI)</td>
                   ${bowlers.map((b) => {
                     const p = pcsMap[b.bowler_id] || {};
                     const val = p.avg_swi ?? p.tactical_breakdown?.mean_swi;
-                    return `<td class="px-4 py-2.5 text-center font-mono text-slate-700">${val !== undefined && val !== null ? Number(val).toFixed(2) : '—'}</td>`;
+                    return `<td class="px-4 py-2.5 text-center font-mono text-[#334155]">${val !== undefined && val !== null ? Number(val).toFixed(2) : '—'}</td>`;
                   }).join('')}
                 </tr>
               </tbody>
@@ -321,15 +321,15 @@ async function loadAndRenderComparison(container, selectedIds) {
         </div>
 
         <!-- Comparative Visualizations: Grouped Bar & Radar -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- PCS Comparison Bar Chart (0-100 scale) -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+          <div class="card-base bg-white rounded-xl p-5 border border-[#E2E8F0] shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Pressure Contribution Score (PCS)</h3>
-                <p class="text-xs text-slate-500">Career Shrunk PCS on the bipolar 0–100 scale (50 = neutral)</p>
+                <h3 class="font-bold text-[#14213D] text-sm">Pressure Contribution Score (PCS)</h3>
+                <p class="text-xs text-[#64748B]">Career Shrunk PCS on the bipolar 0–100 scale (50 = neutral)</p>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded font-bold bg-[#1E3A8A] text-white">PCS Scale</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#14213D] text-white">PCS Scale</span>
             </div>
             <div class="relative flex-1 min-h-[260px]">
               <canvas id="pcs-comparison-bar-chart"></canvas>
@@ -337,13 +337,13 @@ async function loadAndRenderComparison(container, selectedIds) {
           </div>
 
           <!-- Multi-Dimensional Radar Profile -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+          <div class="card-base bg-white rounded-xl p-5 border border-[#E2E8F0] shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Multi-Dimensional Profile Radar</h3>
-                <p class="text-xs text-slate-500">Normalized across 5 independent analytical dimensions</p>
+                <h3 class="font-bold text-[#14213D] text-sm">Multi-Dimensional Profile Radar</h3>
+                <p class="text-xs text-[#64748B]">Normalized across 5 independent analytical dimensions</p>
               </div>
-              <span class="text-xs px-2 py-0.5 rounded font-semibold bg-slate-100 text-slate-700">Dimensions</span>
+              <span class="badge-pink">Dimensions</span>
             </div>
             <div class="relative flex-1 min-h-[260px]">
               <canvas id="radar-comparison-chart"></canvas>
@@ -351,13 +351,13 @@ async function loadAndRenderComparison(container, selectedIds) {
           </div>
 
           <!-- Season PCS Trend Comparison (Section 9) -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+          <div class="card-base bg-white rounded-xl p-5 border border-[#E2E8F0] shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Season PCS Trend Comparison</h3>
-                <p class="text-xs text-slate-500">Season-by-season Empirical Bayes Shrunk PCS vs 50.00 neutral anchor</p>
+                <h3 class="font-bold text-[#14213D] text-sm">Season PCS Trend Comparison</h3>
+                <p class="text-xs text-[#64748B]">Season-by-season Empirical Bayes Shrunk PCS vs 50.00 neutral anchor</p>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded font-bold bg-[#EFF6FF] text-[#1E3A8A] border border-[#BFDBFE]">Season Trend</span>
+              <span class="badge-navy">Season Trend</span>
             </div>
             <div class="relative flex-1 min-h-[260px]">
               <canvas id="pcs-season-trend-comparison-chart"></canvas>
@@ -365,13 +365,13 @@ async function loadAndRenderComparison(container, selectedIds) {
           </div>
 
           <!-- Positive vs Negative Pressure Spell Distribution (Section 9) -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+          <div class="card-base bg-white rounded-xl p-5 border border-[#E2E8F0] shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Positive vs Negative Pressure Spells</h3>
-                <p class="text-xs text-slate-500">Share of spells generating positive pressure (&gt;50) vs pressure leakage (&lt;50)</p>
+                <h3 class="font-bold text-[#14213D] text-sm">Positive vs Negative Pressure Spells</h3>
+                <p class="text-xs text-[#64748B]">Share of spells generating positive pressure (&gt;50) vs pressure leakage (&lt;50)</p>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Spell Split</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Spell Split</span>
             </div>
             <div class="relative flex-1 min-h-[260px]">
               <canvas id="pcs-posneg-comparison-chart"></canvas>
@@ -380,39 +380,39 @@ async function loadAndRenderComparison(container, selectedIds) {
         </div>
 
         <!-- Analytical Independence Note -->
-        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs text-slate-600">
-          <strong class="text-[#1E3A8A]">Metric Independence:</strong> BCS (runs-equivalent), bWPA (win probability), and PCS (0–100 pressure control) are independent dimensions. CricImpact never combines them into a single blended score or automatically declares one bowler superior from PCS alone.
+        <div class="p-4 rounded-xl bg-[#E8EEF8]/60 border border-[#CBD5E1] text-xs text-[#1E293B]">
+          <strong class="text-[#14213D]">Metric Independence:</strong> BCS (runs-equivalent), bWPA (win probability), and PCS (0–100 pressure control) are independent dimensions. CricImpact never combines them into a single blended score or automatically declares one bowler superior from PCS alone.
         </div>
 
         <!-- Phase Comparison Cards -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="card-base bg-white rounded-xl p-6 border border-[#E2E8F0] shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
             <div>
-              <h3 class="text-base font-bold text-slate-900">Phase Specialization Breakdown</h3>
-              <p class="text-xs text-slate-500">Comparison of overs bowled and BCS generated per phase</p>
+              <h3 class="text-base font-bold text-[#14213D]">Phase Specialization Breakdown</h3>
+              <p class="text-xs text-[#64748B]">Comparison of overs bowled and BCS generated per phase</p>
             </div>
             <div class="flex items-center space-x-2 text-xs">
-              <span class="inline-flex items-center px-2 py-0.5 rounded font-semibold bg-blue-100 text-blue-800">Powerplay</span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded font-semibold bg-pink-100 text-pink-800">Middle</span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded font-semibold bg-indigo-100 text-indigo-800">Death</span>
+              <span class="badge-navy">Powerplay</span>
+              <span class="badge-pink">Middle</span>
+              <span class="badge-navy">Death</span>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             ${['Powerplay', 'Middle', 'Death'].map((phase) => `
-              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                <div class="font-bold text-slate-900 text-sm border-b border-slate-200 pb-1.5 flex items-center justify-between">
+              <div class="bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8F0] space-y-3">
+                <div class="font-bold text-[#14213D] text-sm border-b border-[#E2E8F0] pb-1.5 flex items-center justify-between">
                   <span>${phase}</span>
-                  <span class="text-[10px] text-slate-400 font-normal">Overs / Econ / BCS</span>
+                  <span class="text-[10px] text-[#64748B] font-normal">Overs / Econ / BCS</span>
                 </div>
-                <div class="space-y-2">
+                <div class="space-y-2 tabular-nums">
                   ${bowlers.map((b, idx) => {
                     const theme = BOWLER_COLORS[idx % BOWLER_COLORS.length];
                     const ps = (b.phase_splits || []).find((p) => p.phase.toLowerCase() === phase.toLowerCase()) || {};
                     return `
                       <div class="flex items-center justify-between text-xs">
-                        <span class="font-semibold ${theme.text}">${b.bowler_name}</span>
-                        <span class="text-slate-600 font-mono">${ps.overs_formatted || '0.0'} ov | <strong class="text-slate-900">${formatEconomy(ps.economy)}</strong> | <span class="font-bold text-blue-600">${formatBCS(ps.total_bcs || 0)}</span></span>
+                        <span class="font-bold" style="color: ${theme.main};">${b.bowler_name}</span>
+                        <span class="text-[#64748B] font-mono">${ps.overs_formatted || '0.0'} ov | <strong class="text-[#14213D]">${formatEconomy(ps.economy)}</strong> | <span class="font-bold text-[#BE185D]">${formatBCS(ps.total_bcs || 0)}</span></span>
                       </div>
                     `;
                   }).join('')}

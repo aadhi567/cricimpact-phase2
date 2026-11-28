@@ -93,28 +93,28 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
     <div class="space-y-6 animate-fadeIn pb-10">
       <!-- Top Breadcrumb & Actions -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <a href="#/pressure-reliability/${isBat ? 'batting' : 'bowling'}" class="inline-flex items-center gap-1.5 font-bold ${isBat ? 'text-[#2563EB]' : 'text-[#DB2777]'} hover:underline">
+        <a href="#/pressure-reliability/${isBat ? 'batting' : 'bowling'}" class="inline-flex items-center gap-1.5 font-bold ${isBat ? 'text-[#14213D]' : 'text-[#BE185D]'} hover:underline">
           <span>&larr; Back to ${isBat ? 'Batting' : 'Bowling'} Pressure Reliability</span>
         </a>
         <div class="flex items-center gap-2">
-          <a href="${crossProfileHref}" class="px-3 py-1.5 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] font-bold hover:bg-[#F8FAFC] transition">
+          <a href="${crossProfileHref}" class="btn-secondary text-xs px-3 py-1.5">
             Open Full ${isBat ? 'HPP Batter' : 'BCM + PCS Bowler'} Profile &rarr;
           </a>
-          <a href="#/settings?section=pri-metric-guide" class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A8A] font-bold hover:bg-[#DBEAFE] transition">
+          <a href="#/settings?section=pri-metric-guide" class="px-3 py-1.5 rounded-lg bg-[#E8EEF8] border border-[#CBD5E1] text-[#14213D] font-bold hover:bg-[#D5E0F2] transition">
             Metric Guide
           </a>
         </div>
       </div>
 
       <!-- Profile Hero Banner -->
-      <div class="bg-white rounded-2xl border border-[#E2E8F0] border-t-4 ${isBat ? 'border-t-[#3B82F6]' : 'border-t-[#EC4899]'} p-5 sm:p-6 shadow-sm">
+      <section class="hero-navy rounded-2xl p-5 sm:p-6 shadow-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${isBat ? 'bg-[#EFF6FF] text-[#1E3A8A]' : 'bg-[#FDF2F8] text-[#9D174D]'}">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${isBat ? 'bg-[#EC4899] text-white' : 'bg-[#EC4899] text-white'}">
                 ${isBat ? 'Batting PRI (T10)' : 'Bowling PRI (EXO_2)'}
               </span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F1F5F9] text-[#475569]">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white border border-white/20">
                 ${escapeHtml(c.primary_team || 'Team N/A')} &bull; ${c.total_matches || 0} Matches
               </span>
               ${
@@ -123,24 +123,24 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
                   : ''
               }
             </div>
-            <h1 class="text-2xl sm:text-3xl font-black text-[#0F172A] tracking-tight">${escapeHtml(playerName)}</h1>
-            <p class="text-xs text-[#64748B] mt-1">
+            <h1 id="page-main-heading" tabindex="-1" class="text-2xl sm:text-3xl font-black text-white tracking-tight">${escapeHtml(playerName)}</h1>
+            <p class="text-xs text-[#E2E8F0] mt-1">
               ${
                 isBat
-                  ? `Evaluated across <strong>${opps}</strong> qualifying T10 pressure innings out of ${c.total_batted_innings} batted innings (${c.dnb_innings || 0} DNB strictly excluded).`
-                  : `Evaluated across <strong>${opps}</strong> qualifying EXO_2 pressure spells out of ${c.total_spells} total spells.`
+                  ? `Evaluated across <strong class="text-white">${opps}</strong> qualifying T10 pressure innings out of ${c.total_batted_innings} batted innings (${c.dnb_innings || 0} DNB strictly excluded).`
+                  : `Evaluated across <strong class="text-white">${opps}</strong> qualifying EXO_2 pressure spells out of ${c.total_spells} total spells.`
               }
             </p>
           </div>
 
           <!-- Highlighted Reliability Gauge -->
-          <div class="p-4 rounded-2xl ${isBat ? 'bg-[#EFF6FF] border border-[#BFDBFE]' : 'bg-[#FDF2F8] border border-[#FBCFE8]'} min-w-[220px]">
+          <div class="p-4 rounded-xl bg-white border border-[#E2E8F0] min-w-[220px] shadow-xs tabular-nums">
             <div class="text-[10px] font-black uppercase tracking-wider text-[#64748B]">Observed Positive Reliability</div>
             ${
               hasOpps
                 ? `
                   <div class="text-3xl font-black ${getPosRelTextClass(relPct)} mt-0.5">${Number(relPct).toFixed(2)}%</div>
-                  <div class="text-xs font-bold text-[#334155] mt-1">
+                  <div class="text-xs font-bold text-[#14213D] mt-1">
                     ${posN} Positive of <strong>${opps}</strong> ${isBat ? 'Pressure Innings' : 'Pressure Spells'}
                   </div>
                 `
@@ -156,22 +156,22 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
           hasOpps
             ? `
             <!-- Pressure Outcome Polarity Split -->
-            <div class="mt-5 pt-5 border-t border-[#F1F5F9]">
+            <div class="mt-5 pt-4 border-t border-white/15">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-xs font-bold text-[#334155]">
+                <div class="flex items-center justify-between text-xs font-bold text-[#E2E8F0]">
                   <span>Pressure Outcome Breakdown</span>
-                  <span>
-                    <span class="text-[#16A34A]">${posN} Pos</span> &bull;
-                    <span class="text-[#DC2626]">${negN} Neg</span> &bull;
-                    <span class="text-[#64748B]">${neuN} Neu</span>
+                  <span class="tabular-nums">
+                    <span class="text-[#86EFAC]">${posN} Pos</span> &bull;
+                    <span class="text-[#FCA5A5]">${negN} Neg</span> &bull;
+                    <span class="text-[#CBD5E1]">${neuN} Neu</span>
                   </span>
                 </div>
-                <div class="h-3 rounded-full overflow-hidden flex bg-[#E2E8F0]">
+                <div class="h-3 rounded-full overflow-hidden flex bg-[#0E172B]">
                   <div class="bg-[#16A34A]" style="width:${posBarPct}%" title="Positive: ${posN}"></div>
                   <div class="bg-[#94A3B8]" style="width:${neuBarPct}%" title="Neutral: ${neuN}"></div>
                   <div class="bg-[#DC2626]" style="width:${negBarPct}%" title="Negative: ${negN}"></div>
                 </div>
-                <p class="text-[11px] text-[#64748B]">
+                <p class="text-[11px] text-[#CBD5E1]">
                   ${isBat ? 'Positive: HPC > 0 | Negative: HPC < 0 | Neutral: HPC = 0 (not counted positive).' : 'Positive: PCS > 50 | Negative: PCS < 50 | Neutral: PCS = 50 (not counted positive).'}
                 </p>
               </div>
@@ -179,27 +179,27 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
           `
             : ''
         }
-      </div>
+      </section>
 
       <!-- Career KPI Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 tabular-nums">
+        <div class="card-base bg-white rounded-xl border border-[#E2E8F0] border-t-3 border-t-[#14213D] p-3.5 shadow-xs">
           <div class="text-[10px] font-bold uppercase text-[#64748B]">${isBat ? 'Pressure Innings' : 'Pressure Spells'}</div>
-          <div class="text-xl font-black text-[#0F172A] mt-0.5">${opps}</div>
+          <div class="text-xl font-black text-[#14213D] mt-0.5">${opps}</div>
         </div>
-        <div class="bg-white rounded-xl border border-[#BBF7D0] p-3.5 shadow-xs">
+        <div class="card-base bg-white rounded-xl border border-[#BBF7D0] border-t-3 border-t-[#16A34A] p-3.5 shadow-xs">
           <div class="text-[10px] font-bold uppercase text-[#15803D]">${isBat ? 'Positive HPC' : 'Positive PCS'}</div>
           <div class="text-xl font-black text-[#16A34A] mt-0.5">${posN}</div>
         </div>
-        <div class="bg-white rounded-xl border border-[#FECACA] p-3.5 shadow-xs">
+        <div class="card-base bg-white rounded-xl border border-[#FECACA] border-t-3 border-t-[#DC2626] p-3.5 shadow-xs">
           <div class="text-[10px] font-bold uppercase text-[#B91C1C]">${isBat ? 'Negative HPC' : 'Negative PCS'}</div>
           <div class="text-xl font-black text-[#DC2626] mt-0.5">${negN}</div>
         </div>
-        <div class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-xs">
+        <div class="card-base bg-white rounded-xl border border-[#E2E8F0] border-t-3 border-t-[#64748B] p-3.5 shadow-xs">
           <div class="text-[10px] font-bold uppercase text-[#64748B]">${isBat ? 'Neutral HPC' : 'Neutral PCS'}</div>
           <div class="text-xl font-black text-[#475569] mt-0.5">${neuN}</div>
         </div>
-        <div class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-xs">
+        <div class="card-base bg-white rounded-xl border border-[#E2E8F0] border-t-3 border-t-[#EC4899] p-3.5 shadow-xs">
           <div class="text-[10px] font-bold uppercase text-[#64748B]">${isBat ? 'Avg HPC' : 'Avg PCS'}</div>
           <div class="text-xl font-black ${
             !hasOpps
@@ -213,7 +213,7 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
                     : 'text-[#64748B]'
           } mt-0.5">${hasOpps ? (isBat ? formatSigned(avgVal, 2) : Number(avgVal).toFixed(2)) : '—'}</div>
         </div>
-        <div class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-xs">
+        <div class="card-base bg-white rounded-xl border border-[#E2E8F0] border-t-3 border-t-[#14213D] p-3.5 shadow-xs">
           <div class="text-[10px] font-bold uppercase text-[#64748B]">${isBat ? 'Total HPC' : 'Total Contrib (RPE)'}</div>
           <div class="text-xl font-black ${hasOpps ? getSignedColorClass(totVal) : 'text-[#94A3B8]'} mt-0.5">${hasOpps ? formatSigned(totVal, 2) : '—'}</div>
         </div>
@@ -221,11 +221,11 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
 
       <!-- Season-Wise Reliability (Table + Chart) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-3">
-          <h2 class="text-sm font-black text-[#0F172A]">Season-Wise Pressure Reliability</h2>
-          <div class="overflow-x-auto rounded-xl border border-[#E2E8F0]">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-[#F8FAFC] text-[#475569] text-[10px] uppercase font-extrabold">
+        <div class="lg:col-span-7 card-base bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-xs space-y-3">
+          <h2 class="text-sm font-black text-[#14213D]">Season-Wise Pressure Reliability</h2>
+          <div class="table-wrapper rounded-xl border border-[#E2E8F0]" tabindex="0" role="region" aria-label="Season-Wise Pressure Reliability">
+            <table class="text-left border-collapse text-xs">
+              <thead class="table-navy-head">
                 ${
                   isBat
                     ? `
@@ -235,8 +235,8 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
                         <th class="py-2.5 px-3 text-right">POS REL</th>
                         <th class="py-2.5 px-3 text-right">Pressure Inns</th>
                         <th class="py-2.5 px-3 text-right">Avg HPC</th>
-                        <th class="py-2.5 px-3 text-right text-[#15803D]">Pos</th>
-                        <th class="py-2.5 px-3 text-right text-[#B91C1C]">Neg</th>
+                        <th class="py-2.5 px-3 text-right text-[#86EFAC]">Pos</th>
+                        <th class="py-2.5 px-3 text-right text-[#FCA5A5]">Neg</th>
                         <th class="py-2.5 px-3 text-right">Neu</th>
                       </tr>
                     `
@@ -244,8 +244,8 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
                       <tr>
                         <th class="py-2.5 px-3">Season</th>
                         <th class="py-2.5 px-3 text-right">Opps</th>
-                        <th class="py-2.5 px-3 text-right text-[#15803D]">Pos</th>
-                        <th class="py-2.5 px-3 text-right text-[#B91C1C]">Neg</th>
+                        <th class="py-2.5 px-3 text-right text-[#86EFAC]">Pos</th>
+                        <th class="py-2.5 px-3 text-right text-[#FCA5A5]">Neg</th>
                         <th class="py-2.5 px-3 text-right">Neu</th>
                         <th class="py-2.5 px-3 text-right">POS REL</th>
                         <th class="py-2.5 px-3 text-right">Avg PCS</th>
@@ -253,7 +253,7 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
                     `
                 }
               </thead>
-              <tbody class="divide-y divide-[#F1F5F9]">
+              <tbody class="divide-y divide-[#E2E8F0] tabular-nums">
                 ${seasons
                   .map((s) => {
                     const n = isBat ? s.pressure_innings : s.pressure_spells;
@@ -298,21 +298,21 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
           </div>
         </div>
 
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-3">
-          <h2 class="text-sm font-black text-[#0F172A]">Seasonal Reliability Trajectory</h2>
+        <div class="lg:col-span-5 card-base bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-xs space-y-3">
+          <h2 class="text-sm font-black text-[#14213D]">Seasonal Reliability Trajectory</h2>
           <div class="h-56 relative"><canvas id="pri-profile-season-chart"></canvas></div>
         </div>
       </div>
 
       <!-- Tournament-Wise Reliability Table -->
-      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-3">
+      <div class="card-base bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-xs space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black text-[#0F172A]">Tournament-Wise Pressure Reliability</h2>
+          <h2 class="text-sm font-black text-[#14213D]">Tournament-Wise Pressure Reliability</h2>
           <span class="text-[11px] text-[#64748B]">${tournaments.length} competitions (strictly separate per tournament)</span>
         </div>
-        <div class="overflow-x-auto rounded-xl border border-[#E2E8F0]">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-[#F8FAFC] text-[#475569] text-[10px] uppercase font-extrabold">
+        <div class="table-wrapper rounded-xl border border-[#E2E8F0]" tabindex="0" role="region" aria-label="Tournament-Wise Pressure Reliability">
+          <table class="text-left border-collapse text-xs">
+            <thead class="table-navy-head">
               ${
                 isBat
                   ? `
@@ -323,8 +323,8 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
                       <th class="py-2.5 px-3 text-right">POS REL</th>
                       <th class="py-2.5 px-3 text-right">Pressure Inns</th>
                       <th class="py-2.5 px-3 text-right">Avg HPC</th>
-                      <th class="py-2.5 px-3 text-right text-[#15803D]">Pos</th>
-                      <th class="py-2.5 px-3 text-right text-[#B91C1C]">Neg</th>
+                      <th class="py-2.5 px-3 text-right text-[#86EFAC]">Pos</th>
+                      <th class="py-2.5 px-3 text-right text-[#FCA5A5]">Neg</th>
                       <th class="py-2.5 px-3 text-right">Neu</th>
                     </tr>
                   `
@@ -333,8 +333,8 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
                       <th class="py-2.5 px-3">Tournament</th>
                       <th class="py-2.5 px-3">Season</th>
                       <th class="py-2.5 px-3 text-right">Opps</th>
-                      <th class="py-2.5 px-3 text-right text-[#15803D]">Pos</th>
-                      <th class="py-2.5 px-3 text-right text-[#B91C1C]">Neg</th>
+                      <th class="py-2.5 px-3 text-right text-[#86EFAC]">Pos</th>
+                      <th class="py-2.5 px-3 text-right text-[#FCA5A5]">Neg</th>
                       <th class="py-2.5 px-3 text-right">Neu</th>
                       <th class="py-2.5 px-3 text-right">POS REL</th>
                       <th class="py-2.5 px-3 text-right">Avg PCS</th>
@@ -343,7 +343,7 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
                   `
               }
             </thead>
-            <tbody class="divide-y divide-[#F1F5F9]">
+            <tbody class="divide-y divide-[#E2E8F0] tabular-nums">
               ${tournaments
                 .map((t) => {
                   const n = isBat ? t.pressure_innings : t.pressure_spells;
@@ -392,18 +392,18 @@ export async function renderPRIPlayerProfile(container, params = {}, domain = 'b
       </div>
 
       <!-- Match-Wise Qualifying Pressure Opportunities -->
-      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-3">
+      <div class="card-base bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-xs space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black text-[#0F172A]">Match-Wise Qualifying Pressure ${isBat ? 'Innings (T10)' : 'Spells (EXO_2)'}</h2>
+          <h2 class="text-sm font-black text-[#14213D]">Match-Wise Qualifying Pressure ${isBat ? 'Innings (T10)' : 'Spells (EXO_2)'}</h2>
           <span class="text-[11px] text-[#64748B]">${matchRows.length} qualifying pressure appearances</span>
         </div>
         ${
           matchRows.length === 0
             ? `<div class="p-6 text-center rounded-xl bg-[#F8FAFC] border border-dashed border-[#CBD5E1] text-xs text-[#64748B]">No qualifying pressure ${isBat ? 'innings' : 'spells'} recorded for this player.</div>`
             : `
-            <div class="overflow-x-auto rounded-xl border border-[#E2E8F0]">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-[#F8FAFC] text-[#475569] text-[10px] uppercase font-extrabold">
+            <div class="table-wrapper rounded-xl border border-[#E2E8F0]" tabindex="0" role="region" aria-label="Match-Wise Qualifying Pressure Opportunities">
+              <table class="text-left border-collapse text-xs">
+                <thead class="table-navy-head">
                   <tr>
                     <th class="py-2.5 px-3">Date</th>
                     <th class="py-2.5 px-3">Tournament</th>

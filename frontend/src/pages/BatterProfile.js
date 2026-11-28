@@ -115,29 +115,29 @@ export class BatterProfile {
     this.container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
         <!-- Profile Hero & Player Switcher -->
-        <section class="hero-gradient-batting rounded-2xl p-5 sm:p-7 shadow-md">
+        <section class="hero-navy rounded-2xl p-5 sm:p-7 shadow-md">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-white/20 text-white">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EC4899] text-white">
                   Batter HPP Profile
                 </span>
-                ${summary.teams.slice(0, 3).map((tm) => `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#1E3A8A]/60 text-white border border-white/20">${escapeHtml(tm)}</span>`).join('')}
-                ${summary.dnb_count > 0 ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/15 text-white border border-white/25">${summary.dnb_count} Not Batted (DNB)</span>` : ''}
+                ${summary.teams.slice(0, 3).map((tm) => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white border border-white/20">${escapeHtml(tm)}</span>`).join('')}
+                ${summary.dnb_count > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-[#F9A8D4] border border-white/25">${summary.dnb_count} Not Batted (DNB)</span>` : ''}
               </div>
               <h1 id="page-main-heading" tabindex="-1" class="hero-title-fluid font-black text-white tracking-tight">
                 ${escapeHtml(summary.batter_name)}
               </h1>
-              <p class="text-xs text-white/90 mt-1">
-                ${summary.total_matches} Matches &bull; ${summary.innings_batted} Innings Batted &bull; ${formatNumber(summary.actual_runs)} Runs (${formatNumber(summary.balls_faced)} Balls) &bull; Total HPC: <strong>${formatSigned(summary.total_hpc, 2)}</strong>
+              <p class="text-xs text-[#E2E8F0] mt-1 tabular-nums">
+                ${summary.total_matches} Matches &bull; ${summary.innings_batted} Innings Batted &bull; ${formatNumber(summary.actual_runs)} Runs (${formatNumber(summary.balls_faced)} Balls) &bull; Total HPC: <strong class="text-white">${formatSigned(summary.total_hpc, 2)}</strong>
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <a href="#/batting/compare?players=${encodeURIComponent(summary.batter_name)},Suryakumar%20Yadav" class="px-3.5 py-2 rounded-xl bg-white text-[#1E3A8A] hover:bg-[#EFF6FF] font-bold text-xs shadow-sm transition">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a href="#/batting/compare?players=${encodeURIComponent(summary.batter_name)},Suryakumar%20Yadav" class="btn-primary text-xs px-3.5 py-2">
                 Compare Batter &rarr;
               </a>
-              <a href="#/batting/explorer" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs transition">
+              <a href="#/batting/explorer" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs transition">
                 Back to Explorer
               </a>
             </div>
@@ -146,20 +146,20 @@ export class BatterProfile {
           <!-- Switcher & Scope Controls -->
           <div class="mt-5 pt-4 border-t border-white/20 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label for="bp-player-select" class="block text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1">Switch Batter (880 Players)</label>
-              <select id="bp-player-select" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#0F172A] rounded-xl border-0 shadow-sm">
+              <label for="bp-player-select" class="block text-[10px] font-bold uppercase tracking-wider text-[#CBD5E1] mb-1">Switch Batter (880 Players)</label>
+              <select id="bp-player-select" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#1E293B] rounded-lg border-0 shadow-xs">
                 ${playerOptions}
               </select>
             </div>
             <div>
-              <label for="bp-season-select" class="block text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1">Season Scope</label>
-              <select id="bp-season-select" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#0F172A] rounded-xl border-0 shadow-sm">
+              <label for="bp-season-select" class="block text-[10px] font-bold uppercase tracking-wider text-[#CBD5E1] mb-1">Season Scope</label>
+              <select id="bp-season-select" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#1E293B] rounded-lg border-0 shadow-xs">
                 ${seasonOptions}
               </select>
             </div>
             <div>
-              <label for="bp-tourney-select" class="block text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1">Tournament Scope</label>
-              <select id="bp-tourney-select" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#0F172A] rounded-xl border-0 shadow-sm">
+              <label for="bp-tourney-select" class="block text-[10px] font-bold uppercase tracking-wider text-[#CBD5E1] mb-1">Tournament Scope</label>
+              <select id="bp-tourney-select" class="w-full px-3 py-2 text-xs font-semibold bg-white text-[#1E293B] rounded-lg border-0 shadow-xs">
                 ${tourneyOptions}
               </select>
             </div>
@@ -167,46 +167,46 @@ export class BatterProfile {
         </section>
 
         <!-- SECTION 1: BATTING SUMMARY -->
-        <section class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm space-y-4" aria-label="Batting Summary">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-2.5">
-            <h2 class="text-sm font-black uppercase tracking-wider text-[#0F172A] flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#3B82F6]"></span>
+        <section class="card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs space-y-4" aria-label="Batting Summary">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
+            <h2 class="text-sm font-black uppercase tracking-wider text-[#14213D] flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#14213D]"></span>
               1. Batting Summary
             </h2>
             <span class="text-[11px] text-[#64748B]">DNB innings (${summary.dnb_count}) are excluded from averages &amp; strike rates</span>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-            ${this._miniStat('Runs', formatNumber(summary.actual_runs), 'text-[#0F172A]', 'blue')}
-            ${this._miniStat('Innings', `${summary.innings_batted}${summary.dnb_count > 0 ? ` (${summary.dnb_count} DNB)` : ''}`, 'text-[#0F172A]', 'slate')}
-            ${this._miniStat('Average', summary.batting_average !== null ? summary.batting_average.toFixed(2) : '—', 'text-[#1E3A8A]', 'blue')}
-            ${this._miniStat('Strike Rate', summary.strike_rate !== null ? summary.strike_rate.toFixed(1) : '—', 'text-[#DB2777]', 'pink')}
-            ${this._miniStat('Balls Faced', formatNumber(summary.balls_faced), 'text-[#0F172A]', 'slate')}
-            ${this._miniStat('4s / 6s', `${summary.fours} / ${summary.sixes}`, 'text-[#2563EB]', 'blue')}
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 tabular-nums">
+            ${this._miniStat('Runs', formatNumber(summary.actual_runs), 'text-[#14213D]', 'navy')}
+            ${this._miniStat('Innings', `${summary.innings_batted}${summary.dnb_count > 0 ? ` (${summary.dnb_count} DNB)` : ''}`, 'text-[#14213D]', 'slate')}
+            ${this._miniStat('Average', summary.batting_average !== null ? summary.batting_average.toFixed(2) : '—', 'text-[#14213D]', 'navy')}
+            ${this._miniStat('Strike Rate', summary.strike_rate !== null ? summary.strike_rate.toFixed(1) : '—', 'text-[#BE185D]', 'pink')}
+            ${this._miniStat('Balls Faced', formatNumber(summary.balls_faced), 'text-[#14213D]', 'slate')}
+            ${this._miniStat('4s / 6s', `${summary.fours} / ${summary.sixes}`, 'text-[#14213D]', 'navy')}
             ${this._miniStat('Expected Runs', summary.expected_runs !== null ? summary.expected_runs.toFixed(1) : '—', 'text-[#475569]', 'slate')}
             ${this._miniStat('Total HPC', formatSigned(summary.total_hpc, 2), getSignedColorClass(summary.total_hpc), 'pink')}
           </div>
         </section>
 
         <!-- SECTION 2: CONTRIBUTION ANALYSIS -->
-        <section class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm space-y-5" aria-label="Contribution Analysis">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-2.5">
-            <h2 class="text-sm font-black uppercase tracking-wider text-[#0F172A] flex items-center gap-2">
+        <section class="card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs space-y-5" aria-label="Contribution Analysis">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
+            <h2 class="text-sm font-black uppercase tracking-wider text-[#14213D] flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-[#EC4899]"></span>
               2. Contribution Analysis (HPC, RAE &amp; Context)
             </h2>
-            <span class="text-[11px] font-semibold text-[#64748B]">Avg Pressure Faced: <strong class="text-[#1E3A8A]">${summary.avg_pressure_faced !== null ? summary.avg_pressure_faced.toFixed(2) : '—'} / 100</strong></span>
+            <span class="text-[11px] font-semibold text-[#64748B]">Avg Pressure Faced: <strong class="text-[#14213D]">${summary.avg_pressure_faced !== null ? summary.avg_pressure_faced.toFixed(2) : '—'} / 100</strong></span>
           </div>
 
           <!-- Core Contribution KPIs -->
-          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-            <div class="p-3.5 rounded-xl bg-[#FDF2F8]/70 border border-[#FBCFE8]">
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 tabular-nums">
+            <div class="p-3.5 rounded-xl bg-[#FCE7F3]/65 border border-[#FBCFE8]">
               <div class="text-[10px] font-bold uppercase text-[#BE185D]">Total RAE</div>
               <div class="text-xl font-black mt-1 ${getSignedColorClass(summary.total_rae)}">${formatSigned(summary.total_rae, 2)}</div>
               <div class="text-[11px] text-[#64748B] mt-0.5">Mean: ${formatSigned(summary.mean_rae, 2)} / inn</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-[#EFF6FF]/70 border border-[#BFDBFE]">
-              <div class="text-[10px] font-bold uppercase text-[#1E3A8A]">Total HPC</div>
+            <div class="p-3.5 rounded-xl bg-[#E8EEF8]/70 border border-[#CBD5E1]">
+              <div class="text-[10px] font-bold uppercase text-[#14213D]">Total HPC</div>
               <div class="text-xl font-black mt-1 ${getSignedColorClass(summary.total_hpc)}">${formatSigned(summary.total_hpc, 2)}</div>
               <div class="text-[11px] text-[#64748B] mt-0.5">+${summary.pos_hpc_sum !== null ? summary.pos_hpc_sum.toFixed(1) : '0.0'} pos / ${summary.neg_hpc_sum !== null ? summary.neg_hpc_sum.toFixed(1) : '0.0'} neg</div>
             </div>
@@ -217,10 +217,10 @@ export class BatterProfile {
             </div>
             <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <div class="text-[10px] font-bold uppercase text-[#64748B]">Positive Contrib %</div>
-              <div class="text-xl font-black mt-1 text-[#1E3A8A]">${summary.positive_contribution_pct !== null ? summary.positive_contribution_pct.toFixed(1) + '%' : '—'}</div>
+              <div class="text-xl font-black mt-1 text-[#14213D]">${summary.positive_contribution_pct !== null ? summary.positive_contribution_pct.toFixed(1) + '%' : '—'}</div>
               <div class="text-[11px] text-[#64748B] mt-0.5">${summary.positive_innings} pos / ${summary.negative_innings} neg</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-[#FEF3C7]/40 border border-[#FDE68A]">
+            <div class="p-3.5 rounded-xl bg-[#FEF3C7]/45 border border-[#FDE68A]">
               <div class="text-[10px] font-bold uppercase text-[#B45309]">Crisis HPC (High+Ext)</div>
               <div class="text-xl font-black mt-1 ${getSignedColorClass(summary.crisis_total_hpc)}">${formatSigned(summary.crisis_total_hpc, 2)}</div>
               <div class="text-[11px] text-[#64748B] mt-0.5">${summary.crisis_innings} high-pressure inns</div>
@@ -228,13 +228,13 @@ export class BatterProfile {
           </div>
 
           <!-- Contribution by Innings + Contribution by Pressure Tier -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 tabular-nums">
             <div class="space-y-2.5">
               <h3 class="text-xs font-black uppercase tracking-wider text-[#475569]">Contribution by Innings</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 ${by_innings.map((inn) => `
-                  <div class="p-3.5 rounded-xl border ${inn.innings === 1 ? 'bg-[#EFF6FF]/50 border-[#BFDBFE]' : 'bg-[#FDF2F8]/50 border-[#FBCFE8]'}">
-                    <div class="text-xs font-black ${inn.innings === 1 ? 'text-[#1E3A8A]' : 'text-[#BE185D]'}">${escapeHtml(inn.label)}</div>
+                  <div class="p-3.5 rounded-xl border ${inn.innings === 1 ? 'bg-[#E8EEF8]/55 border-[#CBD5E1]' : 'bg-[#FCE7F3]/55 border-[#FBCFE8]'}">
+                    <div class="text-xs font-black ${inn.innings === 1 ? 'text-[#14213D]' : 'text-[#BE185D]'}">${escapeHtml(inn.label)}</div>
                     <div class="text-[11px] text-[#64748B] mb-2">${inn.innings_batted} inns &bull; ${formatNumber(inn.runs)} runs (SR ${inn.strike_rate !== null ? inn.strike_rate.toFixed(1) : '—'})</div>
                     <div class="grid grid-cols-3 gap-2 text-xs">
                       <div>
@@ -247,7 +247,7 @@ export class BatterProfile {
                       </div>
                       <div>
                         <span class="text-[10px] text-[#64748B] block">Avg P</span>
-                        <strong class="text-[#0F172A]">${inn.avg_pressure !== null ? inn.avg_pressure.toFixed(1) : '—'}</strong>
+                        <strong class="text-[#14213D]">${inn.avg_pressure !== null ? inn.avg_pressure.toFixed(1) : '—'}</strong>
                       </div>
                     </div>
                   </div>
@@ -273,15 +273,15 @@ export class BatterProfile {
 
         <!-- SECTION 3: 5 PERFORMANCE GRAPHS -->
         <section class="space-y-4" aria-label="Performance Graphs">
-          <h2 class="text-sm font-black uppercase tracking-wider text-[#0F172A] flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#1E3A8A]"></span>
+          <h2 class="text-sm font-black uppercase tracking-wider text-[#14213D] flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#14213D]"></span>
             3. Performance Graphs
           </h2>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <!-- Graph 1: Career Contribution Graph -->
-            <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm">
-              <h3 class="text-sm font-black text-[#0F172A]">Career Cumulative Contribution</h3>
+            <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs">
+              <h3 class="text-sm font-black text-[#14213D]">Career Cumulative Contribution</h3>
               <p class="text-[11px] text-[#64748B] mb-3">Cumulative HPC trajectory across batted innings</p>
               <div class="relative h-60 w-full">
                 <canvas id="chart-bp-career-cum" aria-label="Career Cumulative HPC Graph" role="img"></canvas>
@@ -289,8 +289,8 @@ export class BatterProfile {
             </div>
 
             <!-- Graph 2: Season-wise HPC Trend -->
-            <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm">
-              <h3 class="text-sm font-black text-[#0F172A]">Season-Wise HPC Trend</h3>
+            <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs">
+              <h3 class="text-sm font-black text-[#14213D]">Season-Wise HPC Trend</h3>
               <p class="text-[11px] text-[#64748B] mb-3">Total HPC &amp; Mean HPC per season</p>
               <div class="relative h-60 w-full">
                 <canvas id="chart-bp-season-trend" aria-label="Season-wise HPC Trend Chart" role="img"></canvas>
@@ -298,8 +298,8 @@ export class BatterProfile {
             </div>
 
             <!-- Graph 3: Runs vs Expected Runs -->
-            <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm">
-              <h3 class="text-sm font-black text-[#0F172A]">Runs vs Expected Runs</h3>
+            <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs">
+              <h3 class="text-sm font-black text-[#14213D]">Runs vs Expected Runs</h3>
               <p class="text-[11px] text-[#64748B] mb-3">Actual runs scored compared to match-state expected runs (latest 30 batted innings)</p>
               <div class="relative h-60 w-full">
                 <canvas id="chart-bp-runs-exp" aria-label="Runs versus Expected Runs Chart" role="img"></canvas>
@@ -307,8 +307,8 @@ export class BatterProfile {
             </div>
 
             <!-- Graph 4: Pressure vs Contribution -->
-            <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm">
-              <h3 class="text-sm font-black text-[#0F172A]">Pressure vs Contribution</h3>
+            <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs">
+              <h3 class="text-sm font-black text-[#14213D]">Pressure vs Contribution</h3>
               <p class="text-[11px] text-[#64748B] mb-3">Innings HPC plotted against pre-delivery pressure faced (0–100)</p>
               <div class="relative h-60 w-full">
                 <canvas id="chart-bp-pressure-hpc" aria-label="Pressure versus HPC Scatter Plot" role="img"></canvas>
@@ -317,9 +317,9 @@ export class BatterProfile {
           </div>
 
           <!-- Graph 5: Match-by-Match Contribution -->
-          <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm">
-            <h3 class="text-sm font-black text-[#0F172A]">Match-by-Match HPC Contribution</h3>
-            <p class="text-[11px] text-[#64748B] mb-3">Individual innings contribution (blue = positive, pink = negative; DNB matches excluded from chart bars)</p>
+          <div class="card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs">
+            <h3 class="text-sm font-black text-[#14213D]">Match-by-Match HPC Contribution</h3>
+            <p class="text-[11px] text-[#64748B] mb-3">Individual innings contribution (navy = positive, pink = negative; DNB matches excluded from chart bars)</p>
             <div class="relative h-60 w-full">
               <canvas id="chart-bp-match-hpc" aria-label="Match-by-Match Contribution Bar Chart" role="img"></canvas>
             </div>
@@ -327,18 +327,18 @@ export class BatterProfile {
         </section>
 
         <!-- SECTION 4: MATCH BREAKDOWN & INSPECTOR -->
-        <section class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm space-y-4" aria-label="Match Breakdown">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F1F5F9] pb-3">
+        <section class="card-base bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs space-y-4" aria-label="Match Breakdown">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
             <div>
-              <h2 class="text-sm font-black uppercase tracking-wider text-[#0F172A] flex items-center gap-2">
+              <h2 class="text-sm font-black uppercase tracking-wider text-[#14213D] flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#EC4899]"></span>
                 4. Match-by-Match Breakdown
               </h2>
               <p class="text-xs text-[#64748B] mt-0.5">Select any match row to inspect the batter's contribution card or launch its Win Probability Worm Graph.</p>
             </div>
             <div class="flex items-center gap-3">
-              <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#334155] cursor-pointer">
-                <input id="bp-show-dnb" type="checkbox" ${this.showDnb ? 'checked' : ''} class="rounded border-[#CBD5E1] text-[#EC4899]">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#1E293B] cursor-pointer">
+                <input id="bp-show-dnb" type="checkbox" ${this.showDnb ? 'checked' : ''} class="rounded border-[#CBD5E1] accent-[#EC4899]">
                 <span>Show Not Batted (DNB: ${summary.dnb_count})</span>
               </label>
             </div>
@@ -351,7 +351,7 @@ export class BatterProfile {
           <div class="table-wrapper rounded-xl border border-[#E2E8F0]" tabindex="0" role="region" aria-label="Batter Match Log Table">
             <table class="text-xs text-left">
               <caption class="visually-hidden">Chronological match-by-match batting contribution log for ${escapeHtml(summary.batter_name)}</caption>
-              <thead class="bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-wider text-[#64748B] border-b border-[#E2E8F0]">
+              <thead class="table-navy-head">
                 <tr>
                   <th scope="col" class="py-2.5 px-3">Date</th>
                   <th scope="col" class="py-2.5 px-3">Tournament</th>
@@ -368,13 +368,13 @@ export class BatterProfile {
                   <th scope="col" class="py-2.5 px-3 text-center">Worm</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#F1F5F9]">
+              <tbody class="divide-y divide-[#E2E8F0] tabular-nums">
                 ${visibleLog.slice().reverse().map((m) => {
                   const origIdx = match_log.indexOf(m);
                   const isSel = origIdx === this.selectedMatchIdx;
                   if (m.is_dnb) {
                     return `
-                      <tr data-match-idx="${origIdx}" class="cursor-pointer transition ${isSel ? 'bg-[#EFF6FF]' : 'bg-[#F8FAFC]/70 hover:bg-[#F1F5F9]'}">
+                      <tr data-match-idx="${origIdx}" class="cursor-pointer transition ${isSel ? 'bg-[#E8EEF8]' : 'bg-[#F8FAFC]/70 hover:bg-[#F1F5F9]'}">
                         <td class="py-2.5 px-3 font-mono text-[#64748B] whitespace-nowrap">${escapeHtml(m.date || '—')}</td>
                         <td class="py-2.5 px-3 text-[#475569] max-w-[180px] truncate">${escapeHtml(m.comp_name)}</td>
                         <th scope="row" class="py-2.5 px-3 font-semibold text-[#334155] whitespace-nowrap">${escapeHtml(m.teams)}</th>
@@ -388,27 +388,27 @@ export class BatterProfile {
                         <td class="py-2.5 px-3 text-center text-[#64748B] font-semibold">Not Batted</td>
                         <td class="py-2.5 px-3 text-right font-mono text-[#94A3B8]">—</td>
                         <td class="py-2.5 px-3 text-center">
-                          <a href="#/batting/worm_graph?match=${encodeURIComponent(m.match_id)}" class="text-[#2563EB] hover:text-[#1E3A8A] font-bold text-[11px]" onclick="event.stopPropagation()">View &rarr;</a>
+                          <a href="#/batting/worm_graph?match=${encodeURIComponent(m.match_id)}" class="text-[#BE185D] hover:underline font-bold text-[11px]" onclick="event.stopPropagation()">View &rarr;</a>
                         </td>
                       </tr>
                     `;
                   }
                   return `
-                    <tr data-match-idx="${origIdx}" class="cursor-pointer transition ${isSel ? 'bg-[#EFF6FF]' : 'hover:bg-[#F8FAFC]'}">
+                    <tr data-match-idx="${origIdx}" class="cursor-pointer transition ${isSel ? 'bg-[#E8EEF8]' : 'hover:bg-[#FCE7F3]/25'}">
                       <td class="py-2.5 px-3 font-mono text-[#64748B] whitespace-nowrap">${escapeHtml(m.date || '—')}</td>
-                      <td class="py-2.5 px-3 text-[#3B82F6] font-medium max-w-[180px] truncate">${escapeHtml(m.comp_name)}</td>
-                      <th scope="row" class="py-2.5 px-3 font-semibold text-[#0F172A] whitespace-nowrap">${escapeHtml(m.teams)}</th>
+                      <td class="py-2.5 px-3 text-[#14213D] font-medium max-w-[180px] truncate">${escapeHtml(m.comp_name)}</td>
+                      <th scope="row" class="py-2.5 px-3 font-semibold text-[#14213D] whitespace-nowrap">${escapeHtml(m.teams)}</th>
                       <td class="py-2.5 px-3 text-center font-mono text-[#475569]">Inn ${m.inn}</td>
-                      <td class="py-2.5 px-3 text-right font-mono font-bold text-[#0F172A] whitespace-nowrap">${m.runs} <span class="text-[#64748B] font-normal">(${m.balls})</span></td>
+                      <td class="py-2.5 px-3 text-right font-mono font-bold text-[#14213D] whitespace-nowrap">${m.runs} <span class="text-[#64748B] font-normal">(${m.balls})</span></td>
                       <td class="py-2.5 px-3 text-center font-mono text-[#475569]">${m.fours} / ${m.sixes}</td>
                       <td class="py-2.5 px-3 text-right font-mono text-[#64748B]">${m.exp_runs !== null ? m.exp_runs.toFixed(1) : '—'}</td>
                       <td class="py-2.5 px-3 text-right font-mono font-semibold ${getSignedColorClass(m.rae)}">${formatSigned(m.rae, 2)}</td>
-                      <td class="py-2.5 px-3 text-right font-mono text-[#1E3A8A]">${m.mean_p !== null ? m.mean_p.toFixed(1) : '—'}</td>
+                      <td class="py-2.5 px-3 text-right font-mono text-[#14213D]">${m.mean_p !== null ? m.mean_p.toFixed(1) : '—'}</td>
                       <td class="py-2.5 px-3 text-center">${getPressureTierBadge(m.tier)}</td>
                       <td class="py-2.5 px-3 text-center text-[#64748B] whitespace-nowrap">${m.is_out ? escapeHtml(m.dismissal_type || 'Out') : 'Not Out'}</td>
                       <td class="py-2.5 px-3 text-right font-mono font-black ${getSignedColorClass(m.hpc)}">${formatSigned(m.hpc, 2)}</td>
                       <td class="py-2.5 px-3 text-center">
-                        <a href="#/batting/worm_graph?match=${encodeURIComponent(m.match_id)}" class="text-[#2563EB] hover:text-[#1E3A8A] font-bold text-[11px]" onclick="event.stopPropagation()">View &rarr;</a>
+                        <a href="#/batting/worm_graph?match=${encodeURIComponent(m.match_id)}" class="text-[#BE185D] hover:underline font-bold text-[11px]" onclick="event.stopPropagation()">View &rarr;</a>
                       </td>
                     </tr>
                   `;
@@ -427,7 +427,7 @@ export class BatterProfile {
   }
 
   _miniStat(label, value, colorClass, tone) {
-    const borderTone = tone === 'pink' ? 'border-t-[#EC4899]' : (tone === 'blue' ? 'border-t-[#3B82F6]' : 'border-t-[#CBD5E1]');
+    const borderTone = tone === 'pink' ? 'border-t-[#EC4899]' : (tone === 'navy' || tone === 'blue' ? 'border-t-[#14213D]' : 'border-t-[#CBD5E1]');
     return `
       <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] border-t-2 ${borderTone}">
         <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">${label}</div>
@@ -443,13 +443,13 @@ export class BatterProfile {
           <div>
             <div class="flex items-center gap-2 mb-1">
               ${getPressureTierBadge('DNB')}
-              <span class="text-xs font-bold text-[#0F172A]">${escapeHtml(m.teams)} (${escapeHtml(m.date)})</span>
+              <span class="text-xs font-bold text-[#14213D]">${escapeHtml(m.teams)} (${escapeHtml(m.date)})</span>
             </div>
             <p class="text-xs text-[#64748B]">
               <strong>Not Batted:</strong> Did not face a delivery in ${escapeHtml(m.comp_name)}. Explicitly excluded from runs, average, pressure, and HPC calculations.
             </p>
           </div>
-          <a href="#/batting/worm_graph?match=${encodeURIComponent(m.match_id)}" class="px-3.5 py-2 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold hover:bg-[#1E40AF] whitespace-nowrap transition">
+          <a href="#/batting/worm_graph?match=${encodeURIComponent(m.match_id)}" class="btn-navy text-xs px-3.5 py-2 whitespace-nowrap">
             Inspect Match Worm &rarr;
           </a>
         </div>
@@ -457,22 +457,22 @@ export class BatterProfile {
     }
 
     return `
-      <div class="p-4 rounded-xl bg-gradient-to-r from-[#EFF6FF] to-[#FDF2F8] border border-[#BFDBFE] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="p-4 rounded-xl bg-gradient-to-r from-[#E8EEF8] to-[#FCE7F3] border border-[#CBD5E1] flex flex-col lg:flex-row lg:items-center justify-between gap-4 tabular-nums">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="badge-blue">${escapeHtml(m.comp_name)}</span>
+            <span class="badge-navy">${escapeHtml(m.comp_name)}</span>
             ${getPressureTierBadge(m.tier)}
             <span class="text-xs font-mono text-[#64748B]">${escapeHtml(m.date)} &bull; Inn ${m.inn}</span>
           </div>
-          <div class="text-sm font-black text-[#0F172A]">${escapeHtml(m.teams)} <span class="font-medium text-xs text-[#64748B]">(${escapeHtml(m.result || m.venue)})</span></div>
+          <div class="text-sm font-black text-[#14213D]">${escapeHtml(m.teams)} <span class="font-medium text-xs text-[#64748B]">(${escapeHtml(m.result || m.venue)})</span></div>
         </div>
         <div class="flex flex-wrap items-center gap-4 text-xs">
-          <div><span class="text-[10px] uppercase font-bold text-[#64748B] block">Score</span><strong class="text-[#0F172A]">${m.runs} (${m.balls}b)</strong></div>
+          <div><span class="text-[10px] uppercase font-bold text-[#64748B] block">Score</span><strong class="text-[#14213D]">${m.runs} (${m.balls}b)</strong></div>
           <div><span class="text-[10px] uppercase font-bold text-[#64748B] block">Expected</span><strong class="text-[#475569]">${m.exp_runs !== null ? m.exp_runs.toFixed(1) : '—'}</strong></div>
           <div><span class="text-[10px] uppercase font-bold text-[#64748B] block">RAE</span><strong class="${getSignedColorClass(m.rae)}">${formatSigned(m.rae, 2)}</strong></div>
-          <div><span class="text-[10px] uppercase font-bold text-[#64748B] block">Pressure</span><strong class="text-[#1E3A8A]">${m.mean_p !== null ? m.mean_p.toFixed(1) : '—'} (Peak ${m.peak_p !== null ? m.peak_p.toFixed(0) : '—'})</strong></div>
+          <div><span class="text-[10px] uppercase font-bold text-[#64748B] block">Pressure</span><strong class="text-[#14213D]">${m.mean_p !== null ? m.mean_p.toFixed(1) : '—'} (Peak ${m.peak_p !== null ? m.peak_p.toFixed(0) : '—'})</strong></div>
           <div><span class="text-[10px] uppercase font-bold text-[#64748B] block">HPC</span><strong class="text-sm font-black ${getSignedColorClass(m.hpc)}">${formatSigned(m.hpc, 2)}</strong></div>
-          <a href="#/batting/worm_graph?match=${encodeURIComponent(m.match_id)}" class="px-3.5 py-2 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold hover:bg-[#1E40AF] transition">
+          <a href="#/batting/worm_graph?match=${encodeURIComponent(m.match_id)}" class="btn-navy text-xs px-3.5 py-2 whitespace-nowrap">
             Open Worm Graph &rarr;
           </a>
         </div>
@@ -535,8 +535,8 @@ export class BatterProfile {
           datasets: [{
             label: 'Cumulative HPC',
             data: batted.map((m) => m.cumulative_hpc),
-            borderColor: '#1E3A8A',
-            backgroundColor: 'rgba(59, 130, 246, 0.12)',
+            borderColor: '#14213D',
+            backgroundColor: 'rgba(20, 33, 61, 0.10)',
             fill: true,
             tension: 0.25,
             pointRadius: batted.length > 50 ? 1.5 : 3,
@@ -546,10 +546,10 @@ export class BatterProfile {
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: { legend: { display: false }, tooltip: { backgroundColor: '#14213D' } },
           scales: {
             x: { ticks: { maxTicksLimit: 8, color: '#64748B', font: { size: 10 } }, grid: { display: false } },
-            y: { grid: { color: '#F1F5F9' }, ticks: { color: '#64748B', font: { size: 10 } } },
+            y: { grid: { color: '#E2E8F0' }, ticks: { color: '#64748B', font: { size: 10 } } },
           },
         },
       });
@@ -566,7 +566,7 @@ export class BatterProfile {
             {
               label: 'Total HPC',
               data: seasonBreakdown.map((s) => s.total_hpc ?? 0),
-              backgroundColor: seasonBreakdown.map((s) => ((s.total_hpc ?? 0) >= 0 ? '#3B82F6' : '#EC4899')),
+              backgroundColor: seasonBreakdown.map((s) => ((s.total_hpc ?? 0) >= 0 ? '#14213D' : '#EC4899')),
               borderRadius: 6,
             },
           ],
@@ -577,6 +577,7 @@ export class BatterProfile {
           plugins: {
             legend: { display: false },
             tooltip: {
+              backgroundColor: '#14213D',
               callbacks: {
                 afterLabel: (ctx) => {
                   const s = seasonBreakdown[ctx.dataIndex];
@@ -587,7 +588,7 @@ export class BatterProfile {
           },
           scales: {
             x: { grid: { display: false }, ticks: { color: '#64748B', font: { size: 11 } } },
-            y: { grid: { color: '#F1F5F9' }, ticks: { color: '#64748B', font: { size: 10 } } },
+            y: { grid: { color: '#E2E8F0' }, ticks: { color: '#64748B', font: { size: 10 } } },
           },
         },
       });
@@ -602,17 +603,17 @@ export class BatterProfile {
         data: {
           labels: recent.map((m) => m.date.slice(5)),
           datasets: [
-            { label: 'Actual Runs', data: recent.map((m) => m.runs), backgroundColor: '#3B82F6', borderRadius: 4 },
+            { label: 'Actual Runs', data: recent.map((m) => m.runs), backgroundColor: '#14213D', borderRadius: 4 },
             { label: 'Expected Runs', data: recent.map((m) => m.exp_runs), backgroundColor: '#CBD5E1', borderRadius: 4 },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } },
+          plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 }, color: '#1E293B' } }, tooltip: { backgroundColor: '#14213D' } },
           scales: {
             x: { grid: { display: false }, ticks: { maxTicksLimit: 10, color: '#64748B', font: { size: 9 } } },
-            y: { grid: { color: '#F1F5F9' }, ticks: { color: '#64748B', font: { size: 10 } } },
+            y: { grid: { color: '#E2E8F0' }, ticks: { color: '#64748B', font: { size: 10 } } },
           },
         },
       });
@@ -636,7 +637,7 @@ export class BatterProfile {
             backgroundColor: pts.map((pt) => {
               if (pt.tier === 'Extreme') return '#EC4899';
               if (pt.tier === 'High') return '#D97706';
-              if (pt.tier === 'Medium') return '#3B82F6';
+              if (pt.tier === 'Medium') return '#14213D';
               return '#64748B';
             }),
             pointRadius: 4.5,
@@ -649,14 +650,15 @@ export class BatterProfile {
           plugins: {
             legend: { display: false },
             tooltip: {
+              backgroundColor: '#14213D',
               callbacks: {
                 label: (ctx) => `${ctx.raw.label}: P=${ctx.raw.x}, HPC=${formatSigned(ctx.raw.y, 2)}`,
               },
             },
           },
           scales: {
-            x: { min: 0, max: 100, title: { display: true, text: 'Mean Pressure (0–100)', font: { size: 10 }, color: '#64748B' }, grid: { color: '#F1F5F9' } },
-            y: { title: { display: true, text: 'Innings HPC', font: { size: 10 }, color: '#64748B' }, grid: { color: '#F1F5F9' } },
+            x: { min: 0, max: 100, title: { display: true, text: 'Mean Pressure (0–100)', font: { size: 10 }, color: '#64748B' }, grid: { color: '#E2E8F0' } },
+            y: { title: { display: true, text: 'Innings HPC', font: { size: 10 }, color: '#64748B' }, grid: { color: '#E2E8F0' } },
           },
         },
       });
@@ -672,7 +674,7 @@ export class BatterProfile {
           datasets: [{
             label: 'Innings HPC',
             data: batted.map((m) => m.hpc),
-            backgroundColor: batted.map((m) => ((m.hpc ?? 0) >= 0 ? '#3B82F6' : '#EC4899')),
+            backgroundColor: batted.map((m) => ((m.hpc ?? 0) >= 0 ? '#14213D' : '#EC4899')),
             borderRadius: 3,
           }],
         },
@@ -682,6 +684,7 @@ export class BatterProfile {
           plugins: {
             legend: { display: false },
             tooltip: {
+              backgroundColor: '#14213D',
               callbacks: {
                 label: (ctx) => {
                   const m = batted[ctx.dataIndex];
@@ -692,7 +695,7 @@ export class BatterProfile {
           },
           scales: {
             x: { ticks: { maxTicksLimit: 12, color: '#64748B', font: { size: 9 } }, grid: { display: false } },
-            y: { grid: { color: '#F1F5F9' }, ticks: { color: '#64748B', font: { size: 10 } } },
+            y: { grid: { color: '#E2E8F0' }, ticks: { color: '#64748B', font: { size: 10 } } },
           },
         },
       });

@@ -30,10 +30,10 @@ export async function renderBowlerProfile(container, params = {}) {
   // Show loading skeleton
   container.innerHTML = `
     <div class="space-y-6">
-      <div class="flex items-center space-x-2 text-sm text-slate-500 mb-2">
-        <a href="#/bowling/leaderboard" class="hover:text-blue-600">Bowling Leaderboard</a>
+      <div class="flex items-center space-x-2 text-sm text-[#64748B] mb-2">
+        <a href="#/bowling/leaderboard" class="hover:text-[#EC4899]">Bowling Leaderboard</a>
         <span>/</span>
-        <span class="text-slate-800 font-medium">Bowler Profile</span>
+        <span class="text-[#14213D] font-medium">Bowler Profile</span>
       </div>
       ${renderLoadingSkeleton('profile')}
     </div>
@@ -59,18 +59,18 @@ export async function renderBowlerProfile(container, params = {}) {
     container.innerHTML = `
       <div class="space-y-8 animate-fadeIn">
         <!-- Breadcrumbs & Quick Bowler Switcher -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
-          <div class="flex items-center space-x-2 text-sm text-slate-500">
-            <a href="#/bowling/dashboard" class="hover:text-pink-600 transition-colors">Bowling</a>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2.5 border-b border-[#E2E8F0]">
+          <div class="flex items-center space-x-2 text-sm text-[#64748B]">
+            <a href="#/bowling/dashboard" class="hover:text-[#EC4899] transition-colors">Bowling</a>
             <span>/</span>
-            <a href="#/bowling/leaderboard" class="hover:text-pink-600 transition-colors">Leaderboard</a>
+            <a href="#/bowling/leaderboard" class="hover:text-[#EC4899] transition-colors">Leaderboard</a>
             <span>/</span>
-            <span class="text-slate-900 font-semibold">${data.bowler_name}</span>
+            <span class="text-[#14213D] font-bold">${data.bowler_name}</span>
           </div>
 
           <div class="flex items-center space-x-2 self-end sm:self-auto">
-            <label for="bowler-quick-select" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Quick Switch:</label>
-            <select id="bowler-quick-select" class="text-sm bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-pink-500 focus:outline-none">
+            <label for="bowler-quick-select" class="text-xs font-bold text-[#64748B] uppercase tracking-wider">Quick Switch:</label>
+            <select id="bowler-quick-select" class="text-sm bg-white border border-[#CBD5E1] rounded-lg px-3 py-1.5 text-[#1E293B] font-semibold focus:ring-2 focus:ring-[#EC4899] focus:outline-none">
               ${CANONICAL_BOWLERS.map((b) => `
                 <option value="${b.id}" ${b.id === bowlerId ? 'selected' : ''}>${b.name}</option>
               `).join('')}
@@ -78,65 +78,63 @@ export async function renderBowlerProfile(container, params = {}) {
           </div>
         </div>
 
-        <!-- Bowler Hero Header -->
-        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 relative overflow-hidden">
-          <div class="absolute -top-12 -right-12 w-48 h-48 bg-gradient-to-br from-pink-100 to-blue-100 rounded-full blur-2xl opacity-60 pointer-events-none"></div>
-          
+        <!-- Bowler Hero Header — Phase 1 Profile Banner in Dark Navy & Pink -->
+        <section class="hero-navy rounded-2xl p-6 sm:p-7 shadow-md relative overflow-hidden">
           <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="space-y-3">
-              <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">${data.bowler_name}</h1>
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 id="page-main-heading" tabindex="-1" class="text-3xl sm:text-4xl font-black text-white tracking-tight">${data.bowler_name}</h1>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/15 text-white border border-white/20">
                   ID: ${data.bowler_id}
                 </span>
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-pink-700 border border-pink-200">
+                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-black bg-[#EC4899] text-white shadow-xs">
                   Rank #${c.rank} Overall
                 </span>
                 ${(() => {
                   const pc = pcsData?.career || pcsData?.career_summary;
                   if (!pc) return '';
                   return `
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#1E3A8A] text-white shadow-xs">
+                    <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-[#0E172B] text-[#F9A8D4] border border-[#EC4899]/40">
                       PCS: ${formatPCS(pc.pcs_career_shrunk)} (Rank #${pc.rank || '—'})
                     </span>
                   `;
                 })()}
               </div>
-              <p class="text-slate-600 text-sm max-w-2xl">
-                Independent Bowling Contribution Model (BCM) career evaluation across ${c.matches} matches and ${c.overs_formatted} overs.
+              <p class="text-[#E2E8F0] text-sm max-w-2xl">
+                Independent Bowling Contribution Model (BCM) career evaluation across <strong class="text-white">${c.matches}</strong> matches and <strong class="text-white">${c.overs_formatted}</strong> overs.
               </p>
             </div>
 
             <!-- Header Quick Stats Pill -->
-            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#0E172B]/80 p-4 rounded-xl border border-white/15 text-center tabular-nums shrink-0">
               <div>
-                <div class="text-xs text-slate-500 font-semibold uppercase">Matches</div>
-                <div class="text-lg font-bold text-slate-800">${c.matches}</div>
+                <div class="text-[10px] text-[#94A3B8] font-bold uppercase tracking-wider">Matches</div>
+                <div class="text-lg font-black text-white">${c.matches}</div>
               </div>
               <div>
-                <div class="text-xs text-slate-500 font-semibold uppercase">Overs</div>
-                <div class="text-lg font-bold text-slate-800 font-mono">${c.overs_formatted}</div>
+                <div class="text-[10px] text-[#94A3B8] font-bold uppercase tracking-wider">Overs</div>
+                <div class="text-lg font-black text-[#F9A8D4] font-mono">${c.overs_formatted}</div>
               </div>
               <div>
-                <div class="text-xs text-slate-500 font-semibold uppercase">Wickets</div>
-                <div class="text-lg font-bold text-slate-800">${c.wickets}</div>
+                <div class="text-[10px] text-[#94A3B8] font-bold uppercase tracking-wider">Wickets</div>
+                <div class="text-lg font-black text-white">${c.wickets}</div>
               </div>
-              <div class="hidden sm:block">
-                <div class="text-xs text-slate-500 font-semibold uppercase">Economy</div>
-                <div class="text-lg font-bold text-slate-800 font-mono">${formatEconomy(c.economy)}</div>
+              <div>
+                <div class="text-[10px] text-[#94A3B8] font-bold uppercase tracking-wider">Economy</div>
+                <div class="text-lg font-black text-white font-mono">${formatEconomy(c.economy)}</div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         <!-- BCM Contribution Telemetry (6 Core Cards) -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-[#EC4899]"></span>
+            <h2 class="text-base font-black text-[#14213D] uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#EC4899]"></span>
               <span>BCM Career Contribution Scorecard</span>
             </h2>
-            <span class="text-xs text-slate-500">Dual-Scale Architecture (Runs vs Win Probability)</span>
+            <span class="text-xs text-[#64748B]">Dual-Scale Architecture (Runs vs Win Probability)</span>
           </div>
 
           <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -144,7 +142,7 @@ export async function renderBowlerProfile(container, params = {}) {
               title: 'Total BCS (Raw)',
               value: formatBCS(c.total_bcs),
               subtitle: 'Cumulative runs value',
-              accent: 'blue',
+              accent: 'navy',
               badge: 'Raw Contribution',
               tooltip: 'Unshrunk cumulative runs saved above expectation across career.',
             })}
@@ -162,7 +160,7 @@ export async function renderBowlerProfile(container, params = {}) {
               title: 'BCS / Over',
               value: formatRate(c.bcs_per_over),
               subtitle: 'Runs saved per 6 balls',
-              accent: 'blue',
+              accent: 'navy',
               badge: 'Efficiency',
               tooltip: 'Rate metric: raw BCS divided by overs bowled.',
             })}
@@ -180,7 +178,7 @@ export async function renderBowlerProfile(container, params = {}) {
               title: 'Total bWPA',
               value: formatBWPA(c.total_bwpa),
               subtitle: 'Win Probability Added',
-              accent: c.total_bwpa >= 0 ? 'green' : 'red',
+              accent: c.total_bwpa >= 0 ? 'green' : 'amber',
               badge: 'Win Impact',
               tooltip: 'Sum of delivery-level bowler win probability changes. Plotted strictly on separate [-1, +1] scale.',
             })}
@@ -189,7 +187,7 @@ export async function renderBowlerProfile(container, params = {}) {
               title: 'Runs Prevented (ERP)',
               value: formatBCS(c.total_erp),
               subtitle: 'Expected vs actual runs',
-              accent: 'blue',
+              accent: 'navy',
               badge: 'Run Prevention',
               tooltip: 'Total expected runs prevented based on venue and match situation baselines.',
             })}
@@ -197,27 +195,27 @@ export async function renderBowlerProfile(container, params = {}) {
         </div>
 
         <!-- Metric Explanation Callout -->
-        <div class="bg-gradient-to-r from-blue-50/60 to-pink-50/60 rounded-xl p-4 border border-slate-200/80 text-xs text-slate-700 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div class="bg-[#E8EEF8]/65 rounded-xl p-4 border border-[#CBD5E1] text-xs text-[#1E293B] flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
           <div class="flex items-center space-x-2">
-            <span class="flex-shrink-0 w-2 h-2 rounded-full bg-pink-500"></span>
+            <span class="flex-shrink-0 w-2 h-2 rounded-full bg-[#EC4899]"></span>
             <span><strong>Model Architecture Insight:</strong> BCS evaluates bowling on a runs scale through Expected Runs Prevented (ERP) + context-dependent Wicket Value weighted by match leverage. bWPA evaluates direct Win Probability shifts. They are complementary, never combined into a single axis.</span>
           </div>
-          <a href="#/bowling/compare?bowlers=${c.bowler_id}" class="text-pink-600 hover:text-pink-700 font-semibold flex-shrink-0 flex items-center space-x-1">
+          <a href="#/bowling/compare?bowlers=${c.bowler_id}" class="btn-pink text-xs shrink-0 flex items-center space-x-1">
             <span>Compare Bowler</span>
             <span>&rarr;</span>
           </a>
         </div>
 
         <!-- Charts Section: Season Progression & Phase Splits -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- Season BCS Trend -->
-          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col">
+          <div class="card-base bg-white rounded-xl p-5 border border-[#E2E8F0] shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Season BCS Progression</h3>
-                <p class="text-xs text-slate-500">Total Bowling Contribution Score by season</p>
+                <h3 class="font-bold text-[#14213D] text-sm">Season BCS Progression</h3>
+                <p class="text-xs text-[#64748B]">Total Bowling Contribution Score by season</p>
               </div>
-              <span class="text-xs px-2 py-0.5 rounded font-semibold bg-blue-50 text-blue-700 border border-blue-200">Runs Scale</span>
+              <span class="badge-navy">Runs Scale</span>
             </div>
             <div class="relative flex-1 min-h-[220px]">
               <canvas id="season-bcs-chart"></canvas>
@@ -225,13 +223,13 @@ export async function renderBowlerProfile(container, params = {}) {
           </div>
 
           <!-- Season bWPA Trend -->
-          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col">
+          <div class="card-base bg-white rounded-xl p-5 border border-[#E2E8F0] shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Season bWPA Progression</h3>
-                <p class="text-xs text-slate-500">Win Probability Added by season (Dual axis separation)</p>
+                <h3 class="font-bold text-[#14213D] text-sm">Season bWPA Progression</h3>
+                <p class="text-xs text-[#64748B]">Win Probability Added by season (Dual axis separation)</p>
               </div>
-              <span class="text-xs px-2 py-0.5 rounded font-semibold bg-pink-50 text-pink-700 border border-pink-200">Probability Scale</span>
+              <span class="badge-pink">Probability Scale</span>
             </div>
             <div class="relative flex-1 min-h-[220px]">
               <canvas id="season-bwpa-chart"></canvas>
@@ -239,13 +237,13 @@ export async function renderBowlerProfile(container, params = {}) {
           </div>
 
           <!-- Phase Share Doughnut -->
-          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col">
+          <div class="card-base bg-white rounded-xl p-5 border border-[#E2E8F0] shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Phase Contribution Share</h3>
-                <p class="text-xs text-slate-500">BCS distribution across match phases</p>
+                <h3 class="font-bold text-[#14213D] text-sm">Phase Contribution Share</h3>
+                <p class="text-xs text-[#64748B]">BCS distribution across match phases</p>
               </div>
-              <span class="text-xs px-2 py-0.5 rounded font-semibold bg-slate-100 text-slate-700">Splits</span>
+              <span class="badge-navy">Splits</span>
             </div>
             <div class="relative flex-1 min-h-[220px]">
               <canvas id="phase-doughnut-chart"></canvas>
@@ -256,8 +254,8 @@ export async function renderBowlerProfile(container, params = {}) {
         <!-- Phase Performance Breakdown -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold text-slate-900">Innings Phase Performance Breakdown</h2>
-            <p class="text-xs text-slate-500">Powerplay (Blue), Middle (Pink), Death (Deep Blue)</p>
+            <h2 class="text-base font-black text-[#14213D]">Innings Phase Performance Breakdown</h2>
+            <p class="text-xs text-[#64748B]">Powerplay (Navy), Middle (Pink), Death (Deep Navy)</p>
           </div>
           ${renderPhaseBreakdown(data.phase_splits)}
         </div>
@@ -268,47 +266,47 @@ export async function renderBowlerProfile(container, params = {}) {
         ${pcsData ? renderPCSProfileSection(pcsData) : ''}
 
         <!-- Match Spells Tables (Top 5 Impact & Recent 5) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- Top 5 Impact Spells -->
-          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="p-5 border-b border-slate-200 bg-slate-50/50 flex items-center justify-between">
+          <div class="card-base bg-white rounded-xl border border-[#E2E8F0] shadow-xs overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Top 5 Impact Match Spells (BCM)</h3>
-                <p class="text-xs text-slate-500">Ranked by single-match Bowling Contribution Score (BCS)</p>
+                <h3 class="font-bold text-[#14213D] text-sm">Top 5 Impact Match Spells (BCM)</h3>
+                <p class="text-xs text-[#64748B]">Ranked by single-match Bowling Contribution Score (BCS)</p>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded-full font-bold bg-blue-100 text-blue-800">Peak Performance</span>
+              <span class="badge-navy">Peak Performance</span>
             </div>
-            <div class="overflow-x-auto flex-1">
-              <table class="w-full text-left text-xs text-slate-600">
-                <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+            <div class="table-wrapper flex-1" tabindex="0" role="region" aria-label="Top 5 Impact Match Spells">
+              <table class="text-left text-xs text-[#1E293B]">
+                <thead class="table-navy-head">
                   <tr>
-                    <th class="px-4 py-2.5">Date / Match</th>
-                    <th class="px-3 py-2.5">Opponent</th>
-                    <th class="px-3 py-2.5 text-center">Overs</th>
-                    <th class="px-3 py-2.5 text-center">W-R</th>
-                    <th class="px-3 py-2.5 text-right">Econ</th>
-                    <th class="px-3 py-2.5 text-right font-bold text-blue-700">BCS</th>
-                    <th class="px-3 py-2.5 text-right">bWPA</th>
-                    <th class="px-3 py-2.5 text-center">Action</th>
+                    <th scope="col" class="px-4 py-2.5">Date / Match</th>
+                    <th scope="col" class="px-3 py-2.5">Opponent</th>
+                    <th scope="col" class="px-3 py-2.5 text-center">Overs</th>
+                    <th scope="col" class="px-3 py-2.5 text-center">W-R</th>
+                    <th scope="col" class="px-3 py-2.5 text-right">Econ</th>
+                    <th scope="col" class="px-3 py-2.5 text-right text-[#F9A8D4]">BCS</th>
+                    <th scope="col" class="px-3 py-2.5 text-right">bWPA</th>
+                    <th scope="col" class="px-3 py-2.5 text-center">Action</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody class="divide-y divide-[#E2E8F0] tabular-nums">
                   ${(data.top_spells || []).slice(0, 5).map((spell) => `
-                    <tr class="hover:bg-blue-50/30 transition-colors">
+                    <tr class="hover:bg-[#E8EEF8]/40 transition-colors">
                       <td class="px-4 py-2.5 whitespace-nowrap">
-                        <div class="font-medium text-slate-800">${spell.match_date || 'Match ' + spell.match_id}</div>
-                        <div class="text-[10px] text-slate-400">Match #${spell.match_id}</div>
+                        <div class="font-semibold text-[#1E293B]">${spell.match_date || 'Match ' + spell.match_id}</div>
+                        <div class="text-[10px] text-[#64748B]">Match #${spell.match_id}</div>
                       </td>
-                      <td class="px-3 py-2.5 font-medium text-slate-700">${spell.opponent || 'N/A'}</td>
-                      <td class="px-3 py-2.5 text-center">${spell.overs_formatted || formatOvers(spell.legal_balls)}</td>
-                      <td class="px-3 py-2.5 text-center font-bold text-slate-900">${spell.wickets}/${spell.bowler_runs}</td>
-                      <td class="px-3 py-2.5 text-right">${formatEconomy(spell.economy)}</td>
-                      <td class="px-3 py-2.5 text-right font-bold text-blue-600">${formatBCS(spell.total_bcs)}</td>
+                      <td class="px-3 py-2.5 font-medium text-[#334155]">${spell.opponent || 'N/A'}</td>
+                      <td class="px-3 py-2.5 text-center font-mono">${spell.overs_formatted || formatOvers(spell.legal_balls)}</td>
+                      <td class="px-3 py-2.5 text-center font-bold text-[#14213D]">${spell.wickets}/${spell.bowler_runs}</td>
+                      <td class="px-3 py-2.5 text-right font-mono">${formatEconomy(spell.economy)}</td>
+                      <td class="px-3 py-2.5 text-right font-bold text-[#14213D]">${formatBCS(spell.total_bcs)}</td>
                       <td class="px-3 py-2.5 text-right ${spell.total_bwpa >= 0 ? 'text-emerald-600' : 'text-rose-600'} font-medium">
                         ${formatBWPA(spell.total_bwpa)}
                       </td>
                       <td class="px-3 py-2.5 text-center">
-                        <a href="#/bowling/match/${spell.match_id}" class="text-blue-600 hover:text-blue-800 font-semibold hover:underline">
+                        <a href="#/bowling/match/${spell.match_id}" class="text-[#BE185D] hover:underline font-bold">
                           View &rarr;
                         </a>
                       </td>
@@ -320,45 +318,45 @@ export async function renderBowlerProfile(container, params = {}) {
           </div>
 
           <!-- Recent 5 Match Spells -->
-          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="p-5 border-b border-slate-200 bg-slate-50/50 flex items-center justify-between">
+          <div class="card-base bg-white rounded-xl border border-[#E2E8F0] shadow-xs overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Recent Match Spells (BCM)</h3>
-                <p class="text-xs text-slate-500">Most recent chronological appearances</p>
+                <h3 class="font-bold text-[#14213D] text-sm">Recent Match Spells (BCM)</h3>
+                <p class="text-xs text-[#64748B]">Most recent chronological appearances</p>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded-full font-bold bg-pink-100 text-pink-800">Form Analysis</span>
+              <span class="badge-pink">Form Analysis</span>
             </div>
-            <div class="overflow-x-auto flex-1">
-              <table class="w-full text-left text-xs text-slate-600">
-                <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+            <div class="table-wrapper flex-1" tabindex="0" role="region" aria-label="Recent Match Spells">
+              <table class="text-left text-xs text-[#1E293B]">
+                <thead class="table-navy-head">
                   <tr>
-                    <th class="px-4 py-2.5">Date / Match</th>
-                    <th class="px-3 py-2.5">Opponent</th>
-                    <th class="px-3 py-2.5 text-center">Overs</th>
-                    <th class="px-3 py-2.5 text-center">W-R</th>
-                    <th class="px-3 py-2.5 text-right">Econ</th>
-                    <th class="px-3 py-2.5 text-right font-bold text-pink-700">BCS</th>
-                    <th class="px-3 py-2.5 text-right">bWPA</th>
-                    <th class="px-3 py-2.5 text-center">Action</th>
+                    <th scope="col" class="px-4 py-2.5">Date / Match</th>
+                    <th scope="col" class="px-3 py-2.5">Opponent</th>
+                    <th scope="col" class="px-3 py-2.5 text-center">Overs</th>
+                    <th scope="col" class="px-3 py-2.5 text-center">W-R</th>
+                    <th scope="col" class="px-3 py-2.5 text-right">Econ</th>
+                    <th scope="col" class="px-3 py-2.5 text-right text-[#F9A8D4]">BCS</th>
+                    <th scope="col" class="px-3 py-2.5 text-right">bWPA</th>
+                    <th scope="col" class="px-3 py-2.5 text-center">Action</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody class="divide-y divide-[#E2E8F0] tabular-nums">
                   ${(data.recent_spells || []).slice(0, 5).map((spell) => `
-                    <tr class="hover:bg-pink-50/30 transition-colors">
+                    <tr class="hover:bg-[#FCE7F3]/40 transition-colors">
                       <td class="px-4 py-2.5 whitespace-nowrap">
-                        <div class="font-medium text-slate-800">${spell.match_date || 'Match ' + spell.match_id}</div>
-                        <div class="text-[10px] text-slate-400">Match #${spell.match_id}</div>
+                        <div class="font-semibold text-[#1E293B]">${spell.match_date || 'Match ' + spell.match_id}</div>
+                        <div class="text-[10px] text-[#64748B]">Match #${spell.match_id}</div>
                       </td>
-                      <td class="px-3 py-2.5 font-medium text-slate-700">${spell.opponent || 'N/A'}</td>
-                      <td class="px-3 py-2.5 text-center">${spell.overs_formatted || formatOvers(spell.legal_balls)}</td>
-                      <td class="px-3 py-2.5 text-center font-bold text-slate-900">${spell.wickets}/${spell.bowler_runs}</td>
-                      <td class="px-3 py-2.5 text-right">${formatEconomy(spell.economy)}</td>
-                      <td class="px-3 py-2.5 text-right font-bold text-pink-600">${formatBCS(spell.total_bcs)}</td>
+                      <td class="px-3 py-2.5 font-medium text-[#334155]">${spell.opponent || 'N/A'}</td>
+                      <td class="px-3 py-2.5 text-center font-mono">${spell.overs_formatted || formatOvers(spell.legal_balls)}</td>
+                      <td class="px-3 py-2.5 text-center font-bold text-[#14213D]">${spell.wickets}/${spell.bowler_runs}</td>
+                      <td class="px-3 py-2.5 text-right font-mono">${formatEconomy(spell.economy)}</td>
+                      <td class="px-3 py-2.5 text-right font-bold text-[#BE185D]">${formatBCS(spell.total_bcs)}</td>
                       <td class="px-3 py-2.5 text-right ${spell.total_bwpa >= 0 ? 'text-emerald-600' : 'text-rose-600'} font-medium">
                         ${formatBWPA(spell.total_bwpa)}
                       </td>
                       <td class="px-3 py-2.5 text-center">
-                        <a href="#/bowling/match/${spell.match_id}" class="text-pink-600 hover:text-pink-800 font-semibold hover:underline">
+                        <a href="#/bowling/match/${spell.match_id}" class="text-[#BE185D] hover:underline font-bold">
                           View &rarr;
                         </a>
                       </td>
@@ -371,34 +369,34 @@ export async function renderBowlerProfile(container, params = {}) {
         </div>
 
         <!-- Explainability Accordion: How This Bowler's Contribution is Formed -->
-        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="card-base bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
             <div>
-              <h3 class="text-base font-bold text-slate-900">Mathematical Attribution Architecture</h3>
-              <p class="text-xs text-slate-500">Deconstructing ${data.bowler_name}'s performance across three independent analytical pillars</p>
+              <h3 class="text-base font-bold text-[#14213D]">Mathematical Attribution Architecture</h3>
+              <p class="text-xs text-[#64748B]">Deconstructing ${data.bowler_name}'s performance across three independent analytical pillars</p>
             </div>
-            <span class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-700">BCM + PCS</span>
+            <span class="badge-navy">BCM + PCS</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-              <div class="font-bold text-slate-800">1. Run Prevention (ERP)</div>
-              <div class="text-slate-600">Generated <strong class="text-blue-600">${formatBCS(c.total_erp)}</strong> runs prevented against expectation based on historical venue & situation baselines.</div>
+            <div class="p-3.5 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] space-y-1">
+              <div class="font-bold text-[#14213D]">1. Run Prevention (ERP)</div>
+              <div class="text-[#64748B]">Generated <strong class="text-[#14213D]">${formatBCS(c.total_erp)}</strong> runs prevented against expectation based on historical venue &amp; situation baselines.</div>
             </div>
 
-            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-              <div class="font-bold text-slate-800">2. Wicket Threat (Mean WQM)</div>
-              <div class="text-slate-600">Average batter threat multiplier of <strong class="text-pink-600">${c.mean_wqm ? c.mean_wqm.toFixed(2) : '1.00'}x</strong>, measuring quality of dismissed batters.</div>
+            <div class="p-3.5 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] space-y-1">
+              <div class="font-bold text-[#14213D]">2. Wicket Threat (Mean WQM)</div>
+              <div class="text-[#64748B]">Average batter threat multiplier of <strong class="text-[#BE185D]">${c.mean_wqm ? c.mean_wqm.toFixed(2) : '1.00'}x</strong>, measuring quality of dismissed batters.</div>
             </div>
 
-            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-              <div class="font-bold text-slate-800">3. Average Match Leverage</div>
-              <div class="text-slate-600">Delivered overs at an average leverage of <strong class="text-slate-900">${c.mean_leverage ? c.mean_leverage.toFixed(2) : '1.00'}x</strong>, quantifying situational pressure.</div>
+            <div class="p-3.5 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] space-y-1">
+              <div class="font-bold text-[#14213D]">3. Average Match Leverage</div>
+              <div class="text-[#64748B]">Delivered overs at an average leverage of <strong class="text-[#14213D]">${c.mean_leverage ? c.mean_leverage.toFixed(2) : '1.00'}x</strong>, quantifying situational pressure.</div>
             </div>
 
-            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-              <div class="font-bold text-slate-800">4. Bayes Shrinkage Effect</div>
-              <div class="text-slate-600">Shrunk from <strong class="text-blue-600">${formatBCS(c.total_bcs)}</strong> to <strong class="text-pink-600">${formatBCS(c.total_bcs_shrunk ?? c.shrunk_bcs)}</strong> (prior M0=48 balls) for cross-era fairness.</div>
+            <div class="p-3.5 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] space-y-1">
+              <div class="font-bold text-[#14213D]">4. Bayes Shrinkage Effect</div>
+              <div class="text-[#64748B]">Shrunk from <strong class="text-[#14213D]">${formatBCS(c.total_bcs)}</strong> to <strong class="text-[#BE185D]">${formatBCS(c.total_bcs_shrunk ?? c.shrunk_bcs)}</strong> (prior M0=48 balls) for cross-era fairness.</div>
             </div>
           </div>
         </div>
@@ -430,9 +428,9 @@ export async function renderBowlerProfile(container, params = {}) {
             summaryBar.classList.remove('hidden');
             summaryBar.innerHTML = `
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="font-bold text-[#1E3A8A]">Season ${seasonInfo.season} PCS Summary:</span>
+                <span class="font-bold text-[#14213D]">Season ${seasonInfo.season} PCS Summary:</span>
                 <div class="flex flex-wrap items-center gap-4 font-mono">
-                  <span>Shrunk PCS: <strong class="text-[#1E3A8A]">${formatPCS(seasonInfo.pcs_shrunk)}</strong></span>
+                  <span>Shrunk PCS: <strong class="text-[#14213D]">${formatPCS(seasonInfo.pcs_shrunk)}</strong></span>
                   <span>Raw PCS: <strong>${formatPCS(seasonInfo.pcs_raw)}</strong></span>
                   <span>Spells: <strong>${seasonInfo.spells}</strong></span>
                   <span>Balls: <strong>${seasonInfo.legal_balls}</strong></span>
@@ -471,7 +469,7 @@ function renderPCSSpellsRows(spells) {
     return `<tr><td colspan="13" class="px-4 py-6 text-center text-slate-400 font-sans">No spells recorded in this season.</td></tr>`;
   }
   return spells.map((s) => `
-    <tr class="hover:bg-[#EFF6FF]/40 transition-colors">
+    <tr class="hover:bg-[#E8EEF8]/40 transition-colors">
       <td class="px-4 py-2.5 whitespace-nowrap font-sans">
         <div class="font-medium text-slate-800">${s.match_date || 'Match ' + s.match_id}</div>
         <div class="text-[10px] text-slate-400">Match #${s.match_id} (${s.season})</div>
@@ -484,15 +482,15 @@ function renderPCSSpellsRows(spells) {
       <td class="px-3 py-2.5 text-right text-slate-600">${s.total_dci !== null ? s.total_dci.toFixed(1) : '—'}</td>
       <td class="px-3 py-2.5 text-right text-slate-600">${s.total_sup !== null ? s.total_sup.toFixed(1) : '—'}</td>
       <td class="px-3 py-2.5 text-right text-rose-600">${s.total_leakage !== null ? s.total_leakage.toFixed(1) : '—'}</td>
-      <td class="px-3 py-2.5 text-right font-bold ${s.total_rpe >= 0 ? 'text-blue-700' : 'text-rose-700'}">${s.total_rpe !== null ? (s.total_rpe >= 0 ? '+' : '') + s.total_rpe.toFixed(2) : '—'}</td>
-      <td class="px-3 py-2.5 text-right font-black text-[#1E3A8A] text-xs">${formatPCS(s.pcs_spell)}</td>
+      <td class="px-3 py-2.5 text-right font-bold ${s.total_rpe >= 0 ? 'text-[#14213D]' : 'text-rose-700'}">${s.total_rpe !== null ? (s.total_rpe >= 0 ? '+' : '') + s.total_rpe.toFixed(2) : '—'}</td>
+      <td class="px-3 py-2.5 text-right font-black text-[#14213D] text-xs">${formatPCS(s.pcs_spell)}</td>
       <td class="px-3 py-2.5 text-center font-sans">
         <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold ${getPCSBadgeClass(s.pcs_spell)}">
           ${s.pressure_category === 'positive' ? '+Pressure' : s.pressure_category === 'negative' ? '-Leakage' : 'Neutral'}
         </span>
       </td>
       <td class="px-3 py-2.5 text-center font-sans">
-        <a href="#/bowling/match/${s.match_id}" class="text-[11px] font-bold text-[#1E3A8A] hover:underline">
+        <a href="#/bowling/match/${s.match_id}" class="text-[11px] font-bold text-[#BE185D] hover:underline">
           Scorecard &rarr;
         </a>
       </td>
@@ -521,16 +519,16 @@ function renderPCSProfileSection(pcsData) {
   return `
     <div class="space-y-6 pt-4 border-t-2 border-[#E2E8F0]">
       <!-- Section Header -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-r from-[#1E3A8A]/10 via-white to-[#3B82F6]/5 p-5 rounded-2xl border border-[#CBD5E1] shadow-xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-r from-[#14213D]/5 via-white to-[#EC4899]/5 p-5 rounded-xl border border-[#CBD5E1] shadow-xs">
         <div>
           <div class="flex items-center gap-2 mb-1">
-            <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#1E3A8A] text-white">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#14213D] text-white">
               Pressure Contribution Score (PCS)
             </span>
-            <span class="text-xs text-[#1E3A8A] font-bold font-mono">${c.matches || 0} Matches &bull; ${c.spells || 0} Spells &bull; ${formatNumber(c.legal_balls || 0)} Balls</span>
+            <span class="text-xs text-[#14213D] font-bold font-mono">${c.matches || 0} Matches &bull; ${c.spells || 0} Spells &bull; ${formatNumber(c.legal_balls || 0)} Balls</span>
           </div>
-          <h2 class="text-xl font-black text-[#0F172A] tracking-tight">
-            Pressure & Containment Dossier
+          <h2 class="text-xl font-black text-[#14213D] tracking-tight">
+            Pressure &amp; Containment Dossier
           </h2>
           <p class="text-xs text-[#64748B] mt-1 max-w-2xl">
             Independent evaluation on a bipolar 0–100 scale (neutral 50.00). Evaluates match-context pressure,
@@ -539,7 +537,7 @@ function renderPCSProfileSection(pcsData) {
         </div>
 
         <div class="flex items-center gap-2">
-          <span class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] text-[#1E3A8A] text-xs font-bold border border-[#BFDBFE]">
+          <span class="px-3 py-1.5 rounded-lg bg-[#E8EEF8] text-[#14213D] text-xs font-bold border border-[#CBD5E1]">
             Shrunk: <strong class="text-sm">${formatPCS(c.pcs_career_shrunk)}</strong> / 100
           </span>
         </div>
@@ -552,7 +550,7 @@ function renderPCSProfileSection(pcsData) {
           value: formatPCS(c.pcs_career_shrunk),
           unit: '0–100',
           subtitle: `Raw PCS: ${formatPCS(c.pcs_career_raw)}`,
-          accent: 'deep-blue',
+          accent: 'navy',
           badge: 'Primary PCS',
           tooltip: 'Empirical Bayes shrunk career score on the bipolar 0–100 scale (neutral 50.00).',
         })}
@@ -562,7 +560,7 @@ function renderPCSProfileSection(pcsData) {
           value: formatPercent(posSpellsPct),
           unit: '',
           subtitle: `${spells.filter((s) => s.pressure_category === 'positive').length} spells > 50`,
-          accent: 'blue',
+          accent: 'pink',
           badge: 'Consistency',
           tooltip: 'Percentage of bowling spells generating positive net match pressure (> 50.00).',
         })}
@@ -572,7 +570,7 @@ function renderPCSProfileSection(pcsData) {
           value: formatPercent(negSpellsPct),
           unit: '',
           subtitle: `${spells.filter((s) => s.pressure_category === 'negative').length} spells < 50`,
-          accent: 'pink',
+          accent: 'navy',
           badge: 'Leakage Rate',
           tooltip: 'Percentage of bowling spells suffering net pressure leakage (< 50.00).',
         })}
@@ -581,7 +579,7 @@ function renderPCSProfileSection(pcsData) {
           title: 'Total RPE',
           value: formatBCS(c.total_rpe),
           subtitle: 'Runs Pressure Equiv',
-          accent: 'deep-blue',
+          accent: 'pink',
           badge: 'Net Pressure',
           tooltip: 'Cumulative Runs Pressure Equivalent across career deliveries.',
         })}
@@ -591,7 +589,7 @@ function renderPCSProfileSection(pcsData) {
           value: formatPercent(dotPct),
           unit: '',
           subtitle: `${formatNumber(c.dot_balls || 0)} dot deliveries`,
-          accent: 'blue',
+          accent: 'navy',
           badge: 'Containment',
           tooltip: 'Career dot-ball ratio generating sequential pressure.',
         })}
@@ -609,54 +607,54 @@ function renderPCSProfileSection(pcsData) {
 
       <!-- Tactical Pressure Breakdown Callout Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2">
+        <div class="card-base p-4 bg-white rounded-xl border border-[#E2E8F0] shadow-xs space-y-2">
           <div class="flex items-center justify-between">
-            <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#1E3A8A]"></span>
-              Stand Control & Suppression
+            <h4 class="font-bold text-[#14213D] flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#14213D]"></span>
+              Stand Control &amp; Suppression
             </h4>
-            <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Containment</span>
+            <span class="badge-navy">Containment</span>
           </div>
-          <p class="text-slate-600 leading-relaxed">
+          <p class="text-[#64748B] leading-relaxed">
             Delivers a mean suppression score of <strong>+${meanSup.toFixed(2)}</strong> per spell against dangerous batting partnerships, maintaining an average dangerous containment index (DCI) of <strong>+${meanDci.toFixed(2)}</strong>.
           </p>
         </div>
 
-        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2">
+        <div class="card-base p-4 bg-white rounded-xl border border-[#E2E8F0] shadow-xs space-y-2">
           <div class="flex items-center justify-between">
-            <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+            <h4 class="font-bold text-[#14213D] flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-[#EC4899]"></span>
               Situational Wicket Threat (SWI)
             </h4>
-            <span class="text-[10px] font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded">High Leverage</span>
+            <span class="badge-pink">High Leverage</span>
           </div>
-          <p class="text-slate-600 leading-relaxed">
+          <p class="text-[#64748B] leading-relaxed">
             Generates a mean Situational Wicket Importance (SWI) of <strong>${meanSwi.toFixed(2)}</strong> per spell, recording <strong>${tb.stand_break_count ?? 0}</strong> dangerous partnership breaks and <strong>${tb.multi_wicket_overs_count ?? 0}</strong> multi-wicket overs across career appearances.
           </p>
         </div>
 
-        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2">
+        <div class="card-base p-4 bg-white rounded-xl border border-[#E2E8F0] shadow-xs space-y-2">
           <div class="flex items-center justify-between">
-            <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+            <h4 class="font-bold text-[#14213D] flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
               Net Pressure Equilibrium
             </h4>
-            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">RPE Metric</span>
+            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">RPE Metric</span>
           </div>
-          <p class="text-slate-600 leading-relaxed">
+          <p class="text-[#64748B] leading-relaxed">
             Averages <strong>${(c.total_rpe && c.spells ? c.total_rpe / c.spells : 0) >= 0 ? '+' : ''}${(c.total_rpe && c.spells ? (c.total_rpe / c.spells).toFixed(2) : '0.00')}</strong> Runs Pressure Equivalent per spell, with an average boundary leakage penalty of <strong>-${Math.abs(meanLeakage).toFixed(2)}</strong>.
           </p>
         </div>
       </div>
 
       <!-- Season PCS Progression Chart -->
-      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col">
+      <div class="card-base bg-white rounded-xl p-5 border border-[#E2E8F0] shadow-xs flex flex-col">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h3 class="font-bold text-slate-900 text-sm">Season PCS Progression (Bipolar Scale [0–100])</h3>
-            <p class="text-xs text-slate-500">Empirical Bayes Shrunk PCS by season relative to 50.00 neutral baseline</p>
+            <h3 class="font-bold text-[#14213D] text-sm">Season PCS Progression (Bipolar Scale [0–100])</h3>
+            <p class="text-xs text-[#64748B]">Empirical Bayes Shrunk PCS by season relative to 50.00 neutral baseline</p>
           </div>
-          <span class="text-xs px-2.5 py-1 rounded font-bold bg-[#1E3A8A] text-white">Neutral = 50.00</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#14213D] text-white">Neutral = 50.00</span>
         </div>
         <div class="relative flex-1 min-h-[220px]">
           <canvas id="season-pcs-chart"></canvas>
@@ -664,16 +662,16 @@ function renderPCSProfileSection(pcsData) {
       </div>
 
       <!-- Match-Wise Spell Pressure Log Table with Interactive Season Filter -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="card-base bg-white rounded-xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+        <div class="px-5 py-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 class="font-bold text-slate-900 text-sm">Match Spells Pressure Log (PCS)</h3>
-            <p class="text-xs text-slate-500">Evaluated match spells with SWI, DCI, Suppression, Leakage, RPE and Spell PCS</p>
+            <h3 class="font-bold text-[#14213D] text-sm">Match Spells Pressure Log (PCS)</h3>
+            <p class="text-xs text-[#64748B]">Evaluated match spells with SWI, DCI, Suppression, Leakage, RPE and Spell PCS</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <div class="flex items-center gap-2">
-              <label for="pcs-profile-season-select" class="text-[11px] font-bold uppercase text-slate-500">Season:</label>
-              <select id="pcs-profile-season-select" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-slate-800">
+              <label for="pcs-profile-season-select" class="text-[11px] font-bold uppercase text-[#64748B]">Season:</label>
+              <select id="pcs-profile-season-select" class="text-xs font-semibold bg-white border border-[#CBD5E1] rounded-lg px-2.5 py-1 text-[#1E293B]">
                 <option value="all">All Seasons (${seasons.length})</option>
                 ${seasons.slice().reverse().map((s) => `<option value="${s}">Season ${s}</option>`).join('')}
               </select>
@@ -681,27 +679,27 @@ function renderPCSProfileSection(pcsData) {
             <span id="pcs-spells-count-label" class="text-xs font-mono text-[#64748B]">Showing ${spells.length} Spells</span>
           </div>
         </div>
-        <div id="pcs-season-selected-summary" class="hidden px-5 py-3 bg-[#EFF6FF] border-b border-[#BFDBFE]"></div>
-        <div class="overflow-x-auto max-h-96">
-          <table class="w-full text-left text-xs text-slate-600">
-            <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200 sticky top-0 z-10 text-[10px] uppercase">
+        <div id="pcs-season-selected-summary" class="hidden px-5 py-3 bg-[#E8EEF8] border-b border-[#CBD5E1]"></div>
+        <div class="table-wrapper max-h-96" tabindex="0" role="region" aria-label="Match Spells Pressure Log">
+          <table class="text-left text-xs text-[#1E293B]">
+            <thead class="table-navy-head">
               <tr>
-                <th class="px-4 py-2.5">Date / Match</th>
-                <th class="px-3 py-2.5">Opponent</th>
-                <th class="px-3 py-2.5 text-center">Overs</th>
-                <th class="px-3 py-2.5 text-center">W-R</th>
-                <th class="px-3 py-2.5 text-right">Econ</th>
-                <th class="px-3 py-2.5 text-right font-mono">SWI</th>
-                <th class="px-3 py-2.5 text-right font-mono">DCI</th>
-                <th class="px-3 py-2.5 text-right font-mono">Sup</th>
-                <th class="px-3 py-2.5 text-right font-mono">Leak</th>
-                <th class="px-3 py-2.5 text-right font-mono">RPE</th>
-                <th class="px-3 py-2.5 text-right font-black text-[#1E3A8A]">Spell PCS</th>
-                <th class="px-3 py-2.5 text-center">Impact</th>
-                <th class="px-3 py-2.5 text-center">Action</th>
+                <th scope="col" class="px-4 py-2.5">Date / Match</th>
+                <th scope="col" class="px-3 py-2.5">Opponent</th>
+                <th scope="col" class="px-3 py-2.5 text-center">Overs</th>
+                <th scope="col" class="px-3 py-2.5 text-center">W-R</th>
+                <th scope="col" class="px-3 py-2.5 text-right">Econ</th>
+                <th scope="col" class="px-3 py-2.5 text-right font-mono">SWI</th>
+                <th scope="col" class="px-3 py-2.5 text-right font-mono">DCI</th>
+                <th scope="col" class="px-3 py-2.5 text-right font-mono">Sup</th>
+                <th scope="col" class="px-3 py-2.5 text-right font-mono">Leak</th>
+                <th scope="col" class="px-3 py-2.5 text-right font-mono">RPE</th>
+                <th scope="col" class="px-3 py-2.5 text-right font-black text-[#F9A8D4]">Spell PCS</th>
+                <th scope="col" class="px-3 py-2.5 text-center">Impact</th>
+                <th scope="col" class="px-3 py-2.5 text-center">Action</th>
               </tr>
             </thead>
-            <tbody id="pcs-spells-log-tbody" class="divide-y divide-slate-100 font-mono text-[11px]">
+            <tbody id="pcs-spells-log-tbody" class="divide-y divide-[#E2E8F0] font-mono text-[11px] tabular-nums">
               ${renderPCSSpellsRows(spells)}
             </tbody>
           </table>
@@ -726,8 +724,8 @@ function renderProfileCharts(data, pcsData) {
           {
             label: 'Season Total BCS',
             data: seasons.map((s) => s.total_bcs),
-            backgroundColor: '#3B82F6', // Blue
-            hoverBackgroundColor: '#2563EB',
+            backgroundColor: '#14213D', // Dark Navy
+            hoverBackgroundColor: '#EC4899',
             borderRadius: 4,
           },
         ],
@@ -789,9 +787,9 @@ function renderProfileCharts(data, pcsData) {
           {
             data: splits.map((s) => Math.max(0, s.total_bcs)),
             backgroundColor: [
-              '#3B82F6', // Powerplay: Blue
+              '#14213D', // Powerplay: Dark Navy
               '#EC4899', // Middle: Pink
-              '#1E3A8A', // Death: Deep Blue
+              '#334B80', // Death: Deep Indigo-Navy
             ],
             borderWidth: 2,
             borderColor: '#FFFFFF',
@@ -820,11 +818,11 @@ function renderProfileCharts(data, pcsData) {
             {
               label: 'Season Shrunk PCS',
               data: sh.map((s) => s.pcs_shrunk),
-              borderColor: '#1E3A8A', // Deep Navy
-              backgroundColor: 'rgba(30, 58, 138, 0.1)',
+              borderColor: '#14213D', // Dark Navy
+              backgroundColor: 'rgba(20, 33, 61, 0.08)',
               fill: true,
               tension: 0.3,
-              pointBackgroundColor: '#1E3A8A',
+              pointBackgroundColor: '#EC4899',
               pointRadius: 5,
               borderWidth: 2.5,
             },

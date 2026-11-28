@@ -11,99 +11,99 @@ import { priApiService } from '../services/priApiService.js';
 
 export async function renderSettingsPage(container, params = {}) {
   container.innerHTML = `
-    <div class="space-y-8 animate-fadeIn max-w-5xl">
+    <div class="space-y-6 animate-fadeIn max-w-5xl">
       <!-- Header -->
-      <div class="pb-4 border-b border-slate-200">
-        <div class="flex items-center space-x-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
-          <span>System Architecture & Verification</span>
+      <section class="hero-navy rounded-2xl p-6 shadow-md">
+        <div class="flex items-center space-x-2 text-[10px] font-black uppercase tracking-wider mb-1.5">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#EC4899] text-white">System Architecture &amp; Verification</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Platform Settings & Methodology</h1>
-        <p class="text-slate-500 text-sm mt-1">
+        <h1 id="page-main-heading" tabindex="-1" class="text-2xl sm:text-3xl font-black text-white tracking-tight">Platform Settings &amp; Methodology</h1>
+        <p class="text-[#E2E8F0] text-sm mt-1">
           CricImpact Phase 2 unified contribution platform configuration, API connectivity, and model parameters.
         </p>
-      </div>
+      </section>
 
       <!-- Health & Connectivity Status -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+      <div class="card-base bg-white rounded-xl p-6 border border-[#E2E8F0] shadow-xs space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+          <h2 class="text-base font-bold text-[#14213D] flex items-center space-x-2">
             <span id="health-indicator" class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
             <span>API Connectivity Status</span>
           </h2>
-          <button id="check-health-btn" class="text-xs font-bold px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700 transition-colors">
+          <button id="check-health-btn" class="btn-secondary text-xs px-3 py-1.5">
             Ping Backend
           </button>
         </div>
 
-        <div id="health-details" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
-          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-            <div class="font-bold text-slate-700">Bowling API Service:</div>
-            <div id="api-status-text" class="text-slate-500 mt-1">Connecting...</div>
+        <div id="health-details" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#64748B]">
+          <div class="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+            <div class="font-bold text-[#14213D]">Bowling API Service:</div>
+            <div id="api-status-text" class="text-[#64748B] mt-1">Connecting...</div>
           </div>
-          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-            <div class="font-bold text-slate-700">Production Records:</div>
-            <div class="text-slate-800 font-semibold mt-1">798 Matches &bull; 190,575 Deliveries</div>
+          <div class="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+            <div class="font-bold text-[#14213D]">Production Records:</div>
+            <div class="text-[#1E293B] font-semibold mt-1">798 Matches &bull; 190,575 Deliveries</div>
           </div>
-          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-            <div class="font-bold text-slate-700">Protected Integrity:</div>
+          <div class="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+            <div class="font-bold text-[#14213D]">Protected Integrity:</div>
             <div class="text-emerald-600 font-bold mt-1">100% SHA-256 Verified</div>
           </div>
         </div>
       </div>
 
       <!-- Pressure Reliability Index (PRI) Metric Guide -->
-      <section id="pri-metric-guide" class="bg-white rounded-2xl p-6 border border-[#BFDBFE] border-t-4 border-t-[#3B82F6] shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <section id="pri-metric-guide" class="card-base bg-white rounded-xl p-6 border border-[#CBD5E1] border-t-4 border-t-[#14213D] shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
           <div>
-            <span class="text-[10px] font-black uppercase tracking-wider text-[#3B82F6]">Metric Guide &bull; Stage PRI-3</span>
-            <h2 class="text-lg font-black text-slate-900 mt-0.5">Pressure Reliability Index (PRI) Explained</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Simple, transparent definitions of how CricImpact identifies consistent performers under match pressure.</p>
+            <span class="text-[10px] font-black uppercase tracking-wider text-[#EC4899]">Metric Guide &bull; Stage PRI-3</span>
+            <h2 class="text-lg font-black text-[#14213D] mt-0.5">Pressure Reliability Index (PRI) Explained</h2>
+            <p class="text-xs text-[#64748B] mt-0.5">Simple, transparent definitions of how CricImpact identifies consistent performers under match pressure.</p>
           </div>
-          <a href="#/pressure-reliability" class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] text-[#1E3A8A] border border-[#BFDBFE] text-xs font-extrabold hover:bg-[#DBEAFE] transition">
+          <a href="#/pressure-reliability" class="btn-navy text-xs">
             Open Pressure Reliability &rarr;
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700">
-          <div class="p-4 rounded-xl bg-[#EFF6FF]/70 border border-[#BFDBFE] space-y-1.5">
-            <div class="font-black text-[#1E3A8A] text-sm">Batting PRI (T10)</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#1E293B]">
+          <div class="p-4 rounded-xl bg-[#E8EEF8]/70 border border-[#CBD5E1] space-y-1.5">
+            <div class="font-black text-[#14213D] text-sm">Batting PRI (T10)</div>
             <p class="leading-relaxed">
               Measures how consistently a batter produces <strong>positive HPC (HPC &gt; 0)</strong> in qualifying pressure innings.
               Neutral innings (HPC = 0) are never counted as positive, and Did Not Bat (DNB) appearances are strictly excluded.
             </p>
-            <code class="block p-2 mt-2 bg-white rounded border border-[#BFDBFE] text-[#1E3A8A] font-mono text-[11px]">
+            <code class="block p-2 mt-2 bg-white rounded border border-[#CBD5E1] text-[#14213D] font-mono text-[11px]">
               Qualifying Innings (T10): mean_p &ge; 40 OR peak_p &ge; 60
             </code>
           </div>
 
-          <div class="p-4 rounded-xl bg-[#FDF2F8]/70 border border-[#FBCFE8] space-y-1.5">
-            <div class="font-black text-[#9D174D] text-sm">Bowling PRI (EXO_2)</div>
+          <div class="p-4 rounded-xl bg-[#FCE7F3]/70 border border-[#FBCFE8] space-y-1.5">
+            <div class="font-black text-[#BE185D] text-sm">Bowling PRI (EXO_2)</div>
             <p class="leading-relaxed">
               Measures how consistently a bowler produces <strong>positive PCS (PCS &gt; 50)</strong> in qualifying pressure spells.
               Evaluated strictly before each over begins so bowlers who break a dangerous partnership early remain credited. Neutral spells (PCS = 50) are never counted as positive.
             </p>
-            <code class="block p-2 mt-2 bg-white rounded border border-[#FBCFE8] text-[#9D174D] font-mono text-[11px]">
+            <code class="block p-2 mt-2 bg-white rounded border border-[#FBCFE8] text-[#BE185D] font-mono text-[11px]">
               Qualifying Spells (EXO_2): max_over_entry_pti &ge; 35 AND legal_balls &ge; 12
             </code>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
             <div class="font-black text-[#16A34A]">Positive Reliability %</div>
-            <p class="text-slate-600 leading-relaxed">
+            <p class="text-[#64748B] leading-relaxed">
               Percentage of qualifying pressure opportunities where the player produced a strictly positive contribution (<code>Positive / Qualifying &times; 100</code>). Never shrunk or adjusted.
             </p>
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <div class="font-black text-[#1E3A8A]">Pressure Quality</div>
-            <p class="text-slate-600 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+            <div class="font-black text-[#14213D]">Pressure Quality</div>
+            <p class="text-[#64748B] leading-relaxed">
               Average contribution magnitude within qualifying pressure opportunities (<strong>Average HPC</strong> for batters, <strong>Average PCS</strong> for bowlers).
             </p>
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <div class="font-black text-[#DB2777]">Min Pressure Innings / Spells</div>
-            <p class="text-slate-600 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+            <div class="font-black text-[#BE185D]">Min Pressure Innings / Spells</div>
+            <p class="text-[#64748B] leading-relaxed">
               A custom whole-number filter controlled directly by you (enter <code>0</code> for no minimum, or any threshold like <code>12</code> or <code>18</code>) without changing any player's stats.
             </p>
           </div>
@@ -121,35 +121,35 @@ export async function renderSettingsPage(container, params = {}) {
       </section>
 
       <!-- Bowling Contribution Model (BCM) Specification -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div class="card-base bg-white rounded-xl p-6 border border-[#E2E8F0] shadow-xs space-y-4">
+        <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Bowling Contribution Model (BCM) Architecture C</h2>
-            <p class="text-xs text-slate-500">Statistically validated production parameters implemented in Stage B4</p>
+            <h2 class="text-base font-bold text-[#14213D]">Bowling Contribution Model (BCM) Architecture C</h2>
+            <p class="text-xs text-[#64748B]">Statistically validated production parameters implemented in Stage B4</p>
           </div>
-          <span class="text-xs font-bold px-2.5 py-1 rounded bg-blue-50 text-blue-700 border border-blue-200">Verified</span>
+          <span class="badge-navy">Verified</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700">
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-            <div class="font-bold text-slate-900 text-sm">1. Core Delivery Equation</div>
-            <code class="block p-2 bg-white rounded border border-slate-200 text-pink-700 font-mono text-[11px]">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#1E293B]">
+          <div class="p-4 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] space-y-2">
+            <div class="font-bold text-[#14213D] text-sm">1. Core Delivery Equation</div>
+            <code class="block p-2 bg-white rounded border border-[#E2E8F0] text-[#BE185D] font-mono text-[11px]">
               BCS = L_d &times; [ERP + WQM &times; V_wkt] + Dot_Adj + RRR_Adj
             </code>
-            <ul class="list-disc list-inside space-y-1 text-slate-600 text-[11px]">
+            <ul class="list-disc list-inside space-y-1 text-[#64748B] text-[11px]">
               <li><strong>ERP:</strong> Expected Runs Prevented (baseline venue/state runs minus actual runs).</li>
-              <li><strong>WQM:</strong> Wicket Quality Multiplier based on dismissed batter career & recent threat.</li>
+              <li><strong>WQM:</strong> Wicket Quality Multiplier based on dismissed batter career &amp; recent threat.</li>
               <li><strong>V_wkt:</strong> Context-dependent wicket resource value (innings 1 par curve vs innings 2 chase).</li>
               <li><strong>L_d:</strong> Match leverage multiplier (Approach D: scaled delivery leverage).</li>
             </ul>
           </div>
 
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-            <div class="font-bold text-slate-900 text-sm">2. Career Normalization (Bayes Shrinkage)</div>
-            <code class="block p-2 bg-white rounded border border-slate-200 text-blue-700 font-mono text-[11px]">
+          <div class="p-4 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] space-y-2">
+            <div class="font-bold text-[#14213D] text-sm">2. Career Normalization (Bayes Shrinkage)</div>
+            <code class="block p-2 bg-white rounded border border-[#E2E8F0] text-[#14213D] font-mono text-[11px]">
               BCS_shrunk = (B &times; BCS_rate + M0 &times; &mu;_prior) / (B + M0) &times; B
             </code>
-            <ul class="list-disc list-inside space-y-1 text-slate-600 text-[11px]">
+            <ul class="list-disc list-inside space-y-1 text-[#64748B] text-[11px]">
               <li><strong>Prior M0:</strong> 48 balls (equivalent to 8 T20 overs).</li>
               <li><strong>Population Mean &mu;_prior:</strong> 0.00 runs/over neutral baseline.</li>
               <li><strong>Sample Size B:</strong> Bowler's total career legal balls bowled.</li>
@@ -160,36 +160,36 @@ export async function renderSettingsPage(container, params = {}) {
       </div>
 
       <!-- Visual Identity & Color Palette -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+      <div class="card-base bg-white rounded-xl p-6 border border-[#E2E8F0] shadow-xs space-y-4">
         <div>
-          <h2 class="text-base font-bold text-slate-900">Visual Identity Design System: Pink + Blue Light Theme</h2>
-          <p class="text-xs text-slate-500">Accessible, high-contrast palette calibrated for cricket analytics</p>
+          <h2 class="text-base font-bold text-[#14213D]">Visual Identity Design System: Pink + Dark Navy Blue</h2>
+          <p class="text-xs text-[#64748B]">Accessible, high-contrast Phase 1 inspired palette calibrated for CricImpact Phase 2</p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 text-center text-xs">
-          <div class="p-3 rounded-xl border border-pink-200 bg-pink-500 text-white font-bold">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 text-center text-xs">
+          <div class="p-3 rounded-xl border border-[#FBCFE8] bg-[#EC4899] text-white font-bold">
             <div>Primary Pink</div>
             <div class="font-mono text-[10px] mt-1">#EC4899</div>
           </div>
-          <div class="p-3 rounded-xl border border-pink-300 bg-pink-600 text-white font-bold">
+          <div class="p-3 rounded-xl border border-[#9D174D] bg-[#BE185D] text-white font-bold">
             <div>Deep Pink</div>
-            <div class="font-mono text-[10px] mt-1">#DB2777</div>
+            <div class="font-mono text-[10px] mt-1">#BE185D</div>
           </div>
-          <div class="p-3 rounded-xl border border-blue-200 bg-blue-500 text-white font-bold">
-            <div>Primary Blue</div>
-            <div class="font-mono text-[10px] mt-1">#3B82F6</div>
+          <div class="p-3 rounded-xl border border-[#0E172B] bg-[#14213D] text-white font-bold">
+            <div>Dark Navy</div>
+            <div class="font-mono text-[10px] mt-1">#14213D</div>
           </div>
-          <div class="p-3 rounded-xl border border-blue-300 bg-blue-600 text-white font-bold">
-            <div>Deep Blue</div>
-            <div class="font-mono text-[10px] mt-1">#2563EB</div>
+          <div class="p-3 rounded-xl border border-[#1D2D50] bg-[#1D2D50] text-white font-bold">
+            <div>Deep Slate Navy</div>
+            <div class="font-mono text-[10px] mt-1">#1D2D50</div>
           </div>
-          <div class="p-3 rounded-xl border border-blue-900 bg-blue-900 text-white font-bold">
-            <div>Navy Blue</div>
-            <div class="font-mono text-[10px] mt-1">#1E3A8A</div>
-          </div>
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 font-bold">
+          <div class="p-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#1E293B] font-bold">
             <div>Light Slate BG</div>
             <div class="font-mono text-[10px] mt-1">#F8FAFC</div>
+          </div>
+          <div class="p-3 rounded-xl border border-[#CBD5E1] bg-white text-[#1E293B] font-bold">
+            <div>Card Surface</div>
+            <div class="font-mono text-[10px] mt-1">#FFFFFF</div>
           </div>
         </div>
       </div>

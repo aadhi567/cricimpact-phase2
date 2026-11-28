@@ -1,35 +1,50 @@
 /* ==========================================================================
-   CricImpact Phase 2 — Premium Pink + Blue Light Theme Design System
+   CricImpact Phase 2 — Pink & Dark Navy Blue Design System (Phase 1 Inspired)
    ========================================================================== */
 
 :root {
-  /* Primary Pink Palette */
-  --primary-pink: #EC4899;
-  --deep-pink: #DB2777;
-  --soft-pink: #FDF2F8;
-  --light-pink: #FCE7F3;
+  /* Core Brand Palette */
+  --primary: #EC4899;
+  --primary-deep: #DB2777;
+  --primary-light: #FCE7F3;
+  --primary-soft: #FDF2F8;
 
-  /* Primary Blue Palette */
-  --primary-blue: #3B82F6;
-  --deep-blue: #2563EB;
-  --navy-blue: #1E3A8A;
-  --soft-blue: #EFF6FF;
-  --light-blue: #DBEAFE;
+  --secondary: #14213D;
+  --secondary-deep: #0E172B;
+  --secondary-hover: #1D2D50;
+  --secondary-light: #E8EEF8;
+  --secondary-soft: #F3F6FC;
 
   /* Surfaces & Backgrounds */
-  --bg-main: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #F1F5F9;
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
 
   /* Typography */
-  --text-primary: #0F172A;
+  --text-primary: #1E293B;
   --text-secondary: #64748B;
   --text-muted: #94A3B8;
 
   /* Borders & Dividers */
-  --border-light: #E2E8F0;
+  --border: #E2E8F0;
   --border-pink: #FBCFE8;
-  --border-blue: #BFDBFE;
+  --border-navy: #C5D3EA;
+
+  /* Backwards-compatible aliases mapped strictly to Pink & Navy */
+  --primary-pink: #EC4899;
+  --deep-pink: #DB2777;
+  --soft-pink: #FDF2F8;
+  --light-pink: #FCE7F3;
+  --primary-blue: #14213D;
+  --deep-blue: #0E172B;
+  --navy-blue: #14213D;
+  --soft-blue: #E8EEF8;
+  --light-blue: #E8EEF8;
+  --bg-main: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --border-light: #E2E8F0;
+  --border-blue: #C5D3EA;
 
   /* Semantic Status Colors */
   --color-positive: #16A34A;
@@ -40,34 +55,34 @@
   --color-warning-bg: #FEF3C7;
 
   /* Phase Accents */
-  --phase-pp: #3B82F6;
-  --phase-pp-bg: #EFF6FF;
+  --phase-pp: #1D2D50;
+  --phase-pp-bg: #E8EEF8;
   --phase-mid: #EC4899;
-  --phase-mid-bg: #FDF2F8;
-  --phase-death: #1E3A8A;
-  --phase-death-bg: #DBEAFE;
-
-  /* Gradients */
-  --grad-hero: linear-gradient(135deg, #EC4899 0%, #3B82F6 100%);
-  --grad-pink-blue-subtle: linear-gradient(135deg, #FDF2F8 0%, #EFF6FF 100%);
-  --grad-accent-btn: linear-gradient(135deg, #2563EB 0%, #DB2777 100%);
+  --phase-mid-bg: #FCE7F3;
+  --phase-death: #14213D;
+  --phase-death-bg: #E8EEF8;
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 1px 2px 0 rgba(20, 33, 61, 0.05);
+  --shadow-md: 0 4px 10px -2px rgba(20, 33, 61, 0.08), 0 2px 4px -1px rgba(20, 33, 61, 0.04);
+  --shadow-lg: 0 10px 18px -4px rgba(20, 33, 61, 0.12), 0 4px 6px -2px rgba(20, 33, 61, 0.04);
   --shadow-pink: 0 4px 14px 0 rgba(236, 72, 153, 0.25);
-  --shadow-blue: 0 4px 14px 0 rgba(59, 130, 246, 0.25);
+  --shadow-navy: 0 4px 14px 0 rgba(20, 33, 61, 0.22);
 }
 
 /* Base Styles */
 body {
-  background-color: var(--bg-main);
+  background-color: var(--background);
   color: var(--text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Custom Scrollbars */
@@ -76,139 +91,232 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: var(--surface-subtle);
 }
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: var(--primary);
 }
 
-/* Card Styles */
-.card-base {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: 1rem;
+/* Phase 1 Inspired Structural Cards */
+.card-base,
+.panel-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease-in-out;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
-.card-base:hover {
+.card-base:hover,
+.panel-card:hover {
+  border-color: #CBD5E1;
   box-shadow: var(--shadow-md);
 }
+.panel-card-subtle {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+}
 
-/* Gradient Hero Container */
-.hero-gradient {
-  background: var(--grad-hero);
+/* Structured Navy Header Container (replaces bright rainbow gradients) */
+.hero-gradient,
+.hero-gradient-batting,
+.hero-navy {
+  background: linear-gradient(135deg, #14213D 0%, #1B2C52 72%, #243866 100%);
   color: #FFFFFF;
+  border: 1px solid #24355B;
 }
 
-/* Sub-card highlights */
+/* Sub-card accent treatments */
 .card-pink-accent {
-  border-top: 3px solid var(--primary-pink);
-  background: linear-gradient(180deg, var(--soft-pink) 0%, #FFFFFF 30%);
+  border-top: 2px solid var(--primary);
+  background: linear-gradient(180deg, var(--primary-soft) 0%, #FFFFFF 28%);
 }
-.card-blue-accent {
-  border-top: 3px solid var(--primary-blue);
-  background: linear-gradient(180deg, var(--soft-blue) 0%, #FFFFFF 30%);
-}
+.card-navy-accent,
+.card-blue-accent,
 .card-deep-blue-accent {
-  border-top: 3px solid var(--navy-blue);
-  background: linear-gradient(180deg, var(--light-blue) 0%, #FFFFFF 30%);
+  border-top: 2px solid var(--secondary);
+  background: linear-gradient(180deg, var(--secondary-soft) 0%, #FFFFFF 28%);
 }
 
 /* Interactive Buttons */
-.btn-primary {
-  background-color: var(--primary-blue);
+.btn-primary,
+.btn-pink {
+  background-color: var(--primary);
   color: #FFFFFF;
   font-weight: 600;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
-  transition: all 0.2s ease;
-  border: none;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.45rem;
 }
-.btn-primary:hover {
-  background-color: var(--deep-blue);
-  box-shadow: var(--shadow-blue);
+.btn-primary:hover,
+.btn-pink:hover {
+  background-color: var(--primary-deep);
+  box-shadow: var(--shadow-pink);
+}
+
+.btn-navy {
+  background-color: var(--secondary);
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.btn-navy:hover {
+  background-color: var(--secondary-hover);
+  box-shadow: var(--shadow-navy);
 }
 
 .btn-secondary {
-  background-color: #FFFFFF;
-  color: var(--deep-blue);
-  border: 1px solid var(--border-blue);
+  background-color: var(--surface);
+  color: var(--secondary);
+  border: 1px solid var(--border-navy);
   font-weight: 600;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.45rem;
 }
 .btn-secondary:hover {
-  background-color: var(--soft-blue);
-  border-color: var(--primary-blue);
-}
-
-.btn-pink {
-  background-color: var(--primary-pink);
-  color: #FFFFFF;
-  font-weight: 600;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
-  transition: all 0.2s ease;
-  border: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.btn-pink:hover {
-  background-color: var(--deep-pink);
-  box-shadow: var(--shadow-pink);
+  background-color: var(--secondary-light);
+  border-color: var(--secondary);
 }
 
 /* Badges */
 .badge-pink {
-  background-color: var(--light-pink);
-  color: var(--deep-pink);
+  background-color: var(--primary-light);
+  color: var(--primary-deep);
+  border: 1px solid var(--border-pink);
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   padding: 0.2rem 0.5rem;
   border-radius: 0.375rem;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
 }
+.badge-navy,
 .badge-blue {
-  background-color: var(--light-blue);
-  color: var(--deep-blue);
+  background-color: var(--secondary-light);
+  color: var(--secondary);
+  border: 1px solid var(--border-navy);
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   padding: 0.2rem 0.5rem;
   border-radius: 0.375rem;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
 }
 .badge-positive {
   background-color: var(--color-positive-bg);
   color: var(--color-positive);
+  border: 1px solid #BBF7D0;
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   padding: 0.2rem 0.5rem;
   border-radius: 0.375rem;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
 }
 .badge-negative {
   background-color: var(--color-negative-bg);
   color: var(--color-negative);
+  border: 1px solid #FECACA;
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   padding: 0.2rem 0.5rem;
   border-radius: 0.375rem;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Phase 1 Segmented Tab Controls (WCAG 1.4.1 non-color underline + active fill) */
+.tab-pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background-color: var(--background);
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+}
+
+.tab-pill-btn {
+  position: relative;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.tab-pill-btn:hover {
+  color: var(--secondary);
+  background-color: var(--surface);
+}
+.tab-pill-btn[aria-selected="true"],
+.tab-pill-btn.is-active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.tab-pill-btn[aria-selected="true"]::after,
+.tab-pill-btn.is-active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  inset-block-end: 0;
+  border-block-end: 2px solid #FFFFFF;
+}
+
+/* Navy Table System */
+.table-navy-head {
+  background-color: var(--secondary);
+  color: #FFFFFF;
+}
+.table-navy-head th {
+  color: #E2E8F0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #24355B;
+}
+
+/* Dark Navy Sidebar Collapsed Support */
+.sidebar-collapsed {
+  width: 4.5rem !important;
+  min-width: 4.5rem !important;
+}
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .nav-section-header,
+.sidebar-collapsed .nav-brand-text,
+.sidebar-collapsed .nav-footer-text {
+  display: none !important;
+}
+.sidebar-collapsed .nav-item {
+  justify-content: center;
+  padding-inline: 0.5rem;
 }
 
 /* Animations */
@@ -216,8 +324,9 @@ body {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.animate-fade-in {
-  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-fade-in,
+.animate-fadeIn {
+  animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes pulseSubtle {
@@ -230,11 +339,7 @@ body {
   border-radius: 0.375rem;
 }
 
-/* ==========================================================================
-   Stage B9 — Accessibility, Responsive Tables & Batting HPP Theme Extensions
-   ========================================================================== */
-
-/* Visually Hidden Utility (opt-out on focus-within / active for skip links) */
+/* Accessibility & Skip Link */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -254,8 +359,9 @@ body {
   z-index: 100;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
-  background-color: var(--navy-blue);
+  background-color: var(--secondary);
   color: #FFFFFF;
+  border: 2px solid var(--primary);
   font-weight: 700;
   font-size: 0.875rem;
   box-shadow: var(--shadow-lg);
@@ -263,7 +369,7 @@ body {
 
 /* Accessible High-Contrast Focus Indicators */
 :where(a:any-link, button, input, select, textarea, [tabindex="0"]):focus-visible {
-  outline: 2px solid var(--deep-pink);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -283,7 +389,7 @@ select,
 
 /* Responsive Hero Title Typography (max <= 2.5x min for 200% zoom WCAG 1.4.4) */
 .hero-title-fluid {
-  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem);
+  font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
   line-height: 1.2;
 }
 
@@ -309,35 +415,29 @@ select,
   z-index: 2;
 }
 
-/* Batting HPP Pressure Tier Badges (Light Theme Pink/Blue/Navy Harmony) */
+/* Batting HPP Pressure Tier Badges (Pink & Dark Navy Harmony) */
 .tier-badge-low {
   background-color: #F1F5F9;
   color: #475569;
   border: 1px solid #CBD5E1;
 }
 .tier-badge-medium {
-  background-color: #EFF6FF;
-  color: #1D4ED8;
-  border: 1px solid #BFDBFE;
+  background-color: #E8EEF8;
+  color: #14213D;
+  border: 1px solid #C5D3EA;
 }
 .tier-badge-high {
-  background-color: #FEF3C7;
-  color: #B45309;
-  border: 1px solid #FDE68A;
-}
-.tier-badge-extreme {
-  background-color: #FDF2F8;
+  background-color: #FCE7F3;
   color: #BE185D;
   border: 1px solid #FBCFE8;
+}
+.tier-badge-extreme {
+  background-color: #EC4899;
+  color: #FFFFFF;
+  border: 1px solid #DB2777;
 }
 .tier-badge-dnb {
   background-color: #F1F5F9;
   color: #64748B;
   border: 1px dashed #94A3B8;
-}
-
-/* Batting Hero Gradient (Blue -> Pink -> Deep Navy accent harmony) */
-.hero-gradient-batting {
-  background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 52%, #EC4899 100%);
-  color: #FFFFFF;
 }
